@@ -48,7 +48,7 @@ Markdown backslash escapes (`\-`, `\:`) were rejected: they show literally insid
 
 ## 2. Display (FR-ATT-02)
 
-- A block with a note shows a note icon, and one with comments a comments icon followed by the number of comments, both dimmed in the headers color and aligned to the right of the row, before its date chips; the flag, star and bookmark stay right after the text ([ui.md §7](ui.md#7-icons-fr-ui-09-fr-ui-10), D-109, D-110). The implementing thread picks the Nerd Font v3 glyphs, each with a Unicode fallback and an ASCII form in the icon table.
+- A block with a note shows a note icon, and one with comments a comments icon followed by the number of comments, both in the headers color, not dimmed, and aligned to the right of the row, before its date chips; the flag, star and bookmark stay right after the text ([ui.md §7](ui.md#7-icons-fr-ui-09-fr-ui-10), D-109, D-110, D-154). The implementing thread picks the Nerd Font v3 glyphs, each with a Unicode fallback and an ASCII form in the icon table.
 - The icons are drawn wherever the block's row is: panes, zoomed title rows and special views. They are hidden while the block is edited, and dimmed like the rest of a done block or one inside a done block (D-40).
 - Attachment content never appears as rows, in counts, the Navigator, the finders, Move to or the special views (FR-SPC-01).
 
@@ -83,4 +83,4 @@ Markdown backslash escapes (`\-`, `\:`) were rejected: they show literally insid
 
 - Parsing and writing: recognition by exact text and `@hidden`; placement after leading text children and before the first task or project; nodes elsewhere left in place; round-trip byte-for-byte; every guard of §1.1 written and removed, including indented code, `- ` list items, `def f():` and trailing tags after a colon; trailing blank lines dropped.
 - Behavior: creating, editing and emptying a note; adding, editing and deleting comments, with timestamps from an injected clock; undo of each; attachments carried by move, copy, paste and delete; settings off hide icons and sections and keep the nodes.
-- UI: dimmed icons at the right before the date chips, with the comment count, hidden while editing; the panel's sections, selection and scrolling, rendered Markdown and editor, via TestBackend.
+- UI: icons in the headers color at the right before the date chips, with the comment count, hidden while editing; the panel's sections, selection and scrolling, rendered Markdown and editor, via TestBackend.
