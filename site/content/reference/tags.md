@@ -98,7 +98,7 @@ Since there are no times, `m` means months, not minutes as in TaskPaper. Dates r
 
 ## Colors
 
-A block can have one color, which tints its row's background with a very dim shade from its marker to the pane's right edge. Text colors stay as they are. The colors, in order, are red, yellow, green and blue, numbered 1 to 4.
+A block can have one color, which tints its row's background with a dim shade of that color from its marker to the pane's right edge. Text colors stay as they are. The colors, in order, are red, yellow, green and blue, numbered 1 to 4.
 
 - `C` removes the color.
 - `mc` opens the color picker, with each color's number. Type a number to choose at once, or type a name to filter.
