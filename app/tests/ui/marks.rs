@@ -24,9 +24,9 @@ fn press(app: &mut Harness, code: KeyCode) {
 }
 
 /// The background a `@red` block's row gets, and the one when it is focused (D-48): dark reds of
-/// the 256 colors in Terminal Dark (D-119).
-const RED_TINT: Color = Color::Indexed(52);
-const FOCUSED_RED_TINT: Color = Color::Indexed(88);
+/// the 256 colors in Terminal Dark (D-119, D-155).
+const RED_TINT: Color = Color::Indexed(88);
+const FOCUSED_RED_TINT: Color = Color::Indexed(124);
 
 /// The background of row `y`'s cells from column `from` to the right edge, if it is the same
 /// throughout.

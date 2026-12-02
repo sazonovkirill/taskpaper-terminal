@@ -140,7 +140,7 @@ The adaptation uses black behind peach text, lilac for project headings and focu
 
 `config.toml` names each theme in lower case with hyphens and without accents or apostrophes, such as `terminal-dark`, `catppuccin-mocha`, `rose-pine-dawn` and `synthwave-84`. The theme picker lists them in the order of the tables above: Terminal Dark and the dark themes under **Dark Themes**, then the light ones under **Light Themes**.
 
-The roles of [the UI spec](../specs/ui.md#3-themes-fr-ui-0608) come from a palette's columns as follows: text and background as named; the palette's Accent is the primary color (projects, the focus and selection markers, keys in menus); Orange is the accent (the focus marker while editing, finder and prompt borders), as Textual's default accent is orange; Violet the headers; Blue the links; Muted the rule lines; Surface the current line; Green the start chips and Red the due and overdue chips and errors; Yellow the `@today` star and warnings; Red, Yellow, Green and Blue the four color tags (D-138). Dim text (notes) is the text color mixed with 25% of the background; text on the current line and on row tints is the text color; a tag's row tint is the background mixed with 15% of the tag's color, 25% on the focused row.
+The roles of [the UI spec](../specs/ui.md#3-themes-fr-ui-0608) come from a palette's columns as follows: text and background as named; the palette's Accent is the primary color (projects, the focus and selection markers, keys in menus); Orange is the accent (the focus marker while editing, finder and prompt borders), as Textual's default accent is orange; Violet the headers; Blue the links; Muted the rule lines; Surface the current line; Green the start chips and Red the due and overdue chips and errors; Yellow the `@today` star and warnings; Red, Yellow, Green and Blue the four color tags (D-138), each made more vivid: given 1.4 times its Oklch chroma, as much of that as sRGB can show, at the same Oklch lightness and hue (D-155). Dim text (notes) is the text color mixed with 25% of the background; text on the current line and on row tints is the text color; a tag's row tint has the WCAG luminance of the background mixed with 15% of the tag's palette color, 25% on the focused row, so text reads on it as on that mix, but the palette color's own Oklch hue and chroma, as much as sRGB shows at that luminance, so the row shows the tag's color rather than a greyed shade of it (D-155).
 
 Terminal Dark, the only 16-color theme (D-63), uses the terminal's ANSI colors, so it follows its palette, except for notes, row tints and the text on the band and tints (D-125): 16 colors have no grey between the default foreground, which many terminals draw as ANSI gray or white, and dark gray, which looks as dim as a done task, so notes take the 256-color grey 248 (D-37):
 
@@ -158,14 +158,14 @@ Terminal Dark, the only 16-color theme (D-63), uses the terminal's ANSI colors, 
 | Red, yellow, green, blue color tags | red, yellow, green, blue |
 | Start, due and overdue chips, errors | green, red, red, red |
 
-Sixteen colors have no dim shades, and text is hard to read on their bright ones, so a color tag's row tint comes from the 256 colors' color cube, like the notes' grey: the darkest shade of the tag's color, and the cube's next step brighter on the focused row (two steps for blue, whose first step is hardly brighter), so focus shows on a tinted row too (D-119):
+Sixteen colors have no dim shades, and text is hard to read on their bright ones, so a color tag's row tint comes from the 256 colors' color cube, like the notes' grey: a dark shade of the tag's color, and the cube's next step brighter on the focused row (two steps for blue, whose first step is hardly brighter), so focus shows on a tinted row too (D-119). Red and blue take the cube's second-darkest shade, as grey 255 text still reads on their focused tints by at least 6:1; yellow and green keep the darkest, as their next step leaves text under 4:1 (D-155):
 
 | Tag | Row tint | Focused row tint |
 |---|---|---|
-| Red | 52 (`#5f0000`) | 88 (`#870000`) |
+| Red | 88 (`#870000`) | 124 (`#af0000`) |
 | Yellow | 58 (`#5f5f00`) | 100 (`#878700`) |
 | Green | 22 (`#005f00`) | 28 (`#008700`) |
-| Blue | 17 (`#00005f`) | 19 (`#0000af`) |
+| Blue | 19 (`#0000af`) | 21 (`#0000ff`) |
 
 On a truecolor terminal that reports its colors when asked, Terminal Dark keeps these roles but draws each in the RGB color the terminal reported for it, and the 256 colors as xterm defines them (`#hex` above), so it looks the same and fades like the truecolor themes ([the UI spec](../specs/ui.md#3-themes-fr-ui-0608), D-128).
 

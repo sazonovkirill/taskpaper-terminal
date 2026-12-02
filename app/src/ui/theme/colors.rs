@@ -3,10 +3,12 @@
 //! FR-UI-06, FR-UI-08, N-UX-03). Hides the palettes and how the roles derive from them.
 
 use std::ffi::OsStr;
+use std::sync::OnceLock;
 
 use ratatui::style::Color;
 
 use super::TerminalColors;
+use super::oklch::{Oklch, relative_luminance};
 use crate::document::TagColor;
 
 /// The colors of a theme, one per part of the screen (ui.md §3).
@@ -48,7 +50,7 @@ pub struct Theme {
     pub error: Color,
     /// The four color tags: red, yellow, green and blue (FR-TAG-05, D-138).
     tags: [Color; 4],
-    /// The row tints of the four color tags, plain and on the focused row (D-48).
+    /// The row tints of the four color tags, plain and on the focused row (D-48, D-155).
     tints: [(Color, Color); 4],
 }
 
@@ -59,8 +61,8 @@ impl Theme {
         pick(self.tags, color)
     }
 
-    /// The background a color tag gives its block's row: a very dim shade of its color, a step
-    /// brighter on the `focused` row (D-48).
+    /// The background a color tag gives its block's row: a dim shade of its color, a step
+    /// brighter on the `focused` row (D-48, D-155).
     #[must_use]
     pub fn tint(&self, color: TagColor, focused: bool) -> Color {
         let (plain, bright) = pick(self.tints, color);
@@ -101,16 +103,18 @@ impl Theme {
     /// which many terminals draw as ANSI gray or white, and dark gray, which looks as dim as a
     /// done block (D-37, D-63). Its row tints are dark shades of the tags' colors from the 256
     /// colors' color cube, as 16 colors have no dim shades and text is unreadable on the bright
-    /// ones; the focused row's is the cube's next step brighter, two steps for blue, whose first
-    /// step barely shows (D-48, D-119). Text on those and on the black band is grey 255, as the
+    /// ones: the darkest for yellow and green, whose next step is too bright for text, and the
+    /// next for red and blue, which stay readable a step brighter. The focused row's is the
+    /// cube's next step brighter, two steps for blue, whose first step barely shows (D-48, D-119,
+    /// D-155). Text on those and on the black band is grey 255, as the
     /// terminal's own text color is dark on a light palette (D-125).
     const fn terminal() -> Self {
         let tags = [Color::Red, Color::Yellow, Color::Green, Color::Blue];
         let tints = [
-            (Color::Indexed(52), Color::Indexed(88)),
+            (Color::Indexed(88), Color::Indexed(124)),
             (Color::Indexed(58), Color::Indexed(100)),
             (Color::Indexed(22), Color::Indexed(28)),
-            (Color::Indexed(17), Color::Indexed(19)),
+            (Color::Indexed(19), Color::Indexed(21)),
         ];
         let primary = Color::LightBlue;
         Self {
@@ -177,9 +181,12 @@ fn pick<T>(values: [T; 4], color: TagColor) -> T {
     }
 }
 
-/// How much of a tag's color its row tint mixes into the background, in percent, plain and on
-/// the focused row (D-48).
+/// How light a tag's row tint is: as light as the background with this much of the tag's color
+/// mixed in, in percent, plain and on the focused row (D-48, D-155).
 const TINT: (u32, u32) = (15, 25);
+
+/// How many times its palette's chroma a tag's color has, so that tags stand out (D-155).
+const VIVID: f64 = 1.4;
 
 /// How much of the background plain text blocks mix into the text color, in percent (D-37).
 const DIMMED: u32 = 25;
@@ -189,8 +196,8 @@ impl Theme {
     /// colors and `hues` its red, orange, yellow, green, blue and violet, each as `0xRRGGBB`: its
     /// accent as the primary color (projects and focus), orange as the accent, as Textual's
     /// default accent is orange, violet for headers, blue for links, the muted color for rules,
-    /// its surface for the current line and red, yellow, green and blue for the color tags
-    /// ([reference/themes.md](../../../../docs/reference/themes.md#names-and-roles)).
+    /// its surface for the current line and red, yellow, green and blue, made more vivid, for the
+    /// color tags ([reference/themes.md](../../../../docs/reference/themes.md#names-and-roles)).
     fn from_palette(base: [u32; 5], hues: [u32; 6]) -> Self {
         let rgb = Color::from_u32;
         let [background, surface, text, muted, accent] = base;
@@ -198,8 +205,8 @@ impl Theme {
         let tags = [red, yellow, green, blue];
         let tint = |tag: u32| {
             (
-                rgb(mix(background, tag, TINT.0)),
-                rgb(mix(background, tag, TINT.1)),
+                rgb(tinted(background, tag, TINT.0)),
+                rgb(tinted(background, tag, TINT.1)),
             )
         };
         Self {
@@ -219,10 +226,27 @@ impl Theme {
             due: rgb(red),
             overdue: rgb(red),
             error: rgb(red),
-            tags: tags.map(rgb),
+            tags: tags.map(|tag| rgb(vivid(tag))),
             tints: tags.map(tint),
         }
     }
+}
+
+/// `color` with [`VIVID`] times its chroma, as light and of the same hue (D-155).
+fn vivid(color: u32) -> u32 {
+    let color = Oklch::from_rgb(color);
+    Oklch {
+        chroma: color.chroma * VIVID,
+        ..color
+    }
+    .to_rgb()
+}
+
+/// The row tint of `tag` on `background`: of the luminance of `background` with `percent`
+/// percent of `tag` mixed in, so text reads on it as on that mix, but in `tag`'s hue and chroma,
+/// so its color shows rather than a greyed shade of it (D-155).
+fn tinted(background: u32, tag: u32, percent: u32) -> u32 {
+    Oklch::from_rgb(tag).to_rgb_of_luminance(relative_luminance(mix(background, tag, percent)))
 }
 
 /// `from` with `percent` percent of `to` mixed in, channel by channel.
@@ -652,6 +676,10 @@ const THEMES: [(&str, &str, ThemeGroup, Source); 37] = [
     ),
 ];
 
+/// Each built-in theme's truecolor colors once worked out, as the screen asks for them on every
+/// frame and making tags vivid takes many steps (D-155).
+static TRUECOLOR: [OnceLock<Theme>; THEMES.len()] = [const { OnceLock::new() }; THEMES.len()];
+
 impl BuiltIn {
     /// The theme used until one is chosen: Terminal Dark (D-63).
     pub const DEFAULT: Self = Self(0);
@@ -710,10 +738,16 @@ impl BuiltIn {
                     Theme::terminal().resolved(terminal)
                 }),
             (_, ColorSupport::Ansi) => Theme::terminal(),
-            (Source::Palette(base, tags), ColorSupport::TrueColor) => {
-                Theme::from_palette(base, tags)
-            }
+            (Source::Palette(base, hues), ColorSupport::TrueColor) => self.truecolor(base, hues),
         }
+    }
+
+    /// The colors of the truecolor palette `base` and `hues`, the theme's, from [`TRUECOLOR`].
+    fn truecolor(self, base: [u32; 5], hues: [u32; 6]) -> Theme {
+        *TRUECOLOR
+            .get(self.0)
+            .expect("a built-in theme is made only from a position in THEMES")
+            .get_or_init(|| Theme::from_palette(base, hues))
     }
 
     /// The theme's row of [`THEMES`].
@@ -974,14 +1008,14 @@ mod tests {
         );
     }
 
-    // FR-TAG-05, D-48, D-119, D-138
+    // FR-TAG-05, D-48, D-119, D-138, D-155
     #[test]
     fn terminal_dark_tints_rows_in_dark_shades_of_the_256_colors() {
         let dark = named("terminal-dark").colors(ColorSupport::Ansi, None);
         let tints = TagColor::ALL.map(|color| (dark.tint(color, false), dark.tint(color, true)));
         assert_eq!(
             tints,
-            [(52, 88), (58, 100), (22, 28), (17, 19)]
+            [(88, 124), (58, 100), (22, 28), (19, 21)]
                 .map(|(plain, focused)| (Color::Indexed(plain), Color::Indexed(focused)))
         );
     }
@@ -1086,16 +1120,88 @@ mod tests {
         assert_eq!(nord.link, rgb(0x81a1c1), "blue");
         assert_eq!(nord.start, rgb(0xa3be8c), "green");
         assert_eq!([nord.due, nord.overdue, nord.error], [rgb(0xbf616a); 3]);
-        assert_eq!(nord.warning(), rgb(0xebcb8b));
-        assert_eq!(nord.tag(TagColor::Green), rgb(0xa3be8c));
+        // The palette's yellow `#ebcb8b` and green `#a3be8c`, more vivid (D-155).
+        assert_eq!(nord.warning(), rgb(0xf6c869));
+        assert_eq!(nord.tag(TagColor::Green), rgb(0x9cc27a));
         // A quarter of the way from the text to the background, rounded.
         assert_eq!(nord.dim_text, rgb(0xaeb4bf));
-        // 15% and 25% of the way from the background to the tag's color.
-        assert_eq!(nord.tint(TagColor::Red, false), rgb(0x443b46));
-        assert_eq!(nord.tint(TagColor::Red, true), rgb(0x523f4b));
+        // The palette's red `#bf616a` as dark as the background with 15% and 25% of it mixed in,
+        // `#443b46` and `#523f4b` (D-155).
+        assert_eq!(nord.tint(TagColor::Red, false), rgb(0x751d2c));
+        assert_eq!(nord.tint(TagColor::Red, true), rgb(0x7d2533));
         let latte = named("catppuccin-latte").colors(ColorSupport::TrueColor, None);
         assert_eq!(latte.background, rgb(0xeff1f5));
-        assert_eq!(latte.tag(TagColor::Blue), rgb(0x1e66f5));
+        assert_eq!(
+            latte.tag(TagColor::Blue),
+            rgb(0x1262ff),
+            "#1e66f5, more vivid"
+        );
+    }
+
+    /// The chroma and Oklch hue of `color`, an RGB color.
+    fn chroma_and_hue(color: Color) -> (f64, f64) {
+        let Color::Rgb(r, g, b) = color else { panic!() };
+        let color = Oklch::from_rgb(u32::from_be_bytes([0, r, g, b]));
+        (color.chroma, color.hue)
+    }
+
+    // D-155: tags are more vivid than their palette's colors, as light and of the same hue, and
+    // row tints show their tag's color rather than a greyed shade of it, with text reading on
+    // them as on a plain mix of the background and the tag.
+    #[test]
+    fn every_truecolor_theme_draws_its_tags_and_tints_vivid() {
+        let contrast = |a: Color, b: Color| {
+            let (a, b) = (luminance(a), luminance(b));
+            (a.max(b) + 0.05) / (a.min(b) + 0.05)
+        };
+        let rgb = Color::from_u32;
+        let (mut vivid, mut tags, mut gain) = (0, 0, 0.0);
+        for (id, _, _, source) in THEMES {
+            let Source::Palette([background, ..], [red, _, yellow, green, blue, _]) = source else {
+                continue;
+            };
+            let colors = named(id).colors(ColorSupport::TrueColor, None);
+            for (color, palette) in TagColor::ALL.into_iter().zip([red, yellow, green, blue]) {
+                let tag = colors.tag(color);
+                let (tag_chroma, tag_hue) = chroma_and_hue(tag);
+                let (palette_chroma, palette_hue) = chroma_and_hue(rgb(palette));
+                let at = format!("{id} {color:?}");
+                assert!(tag_chroma > palette_chroma - 0.002, "{at}: {tag:?}");
+                vivid += usize::from(tag_chroma > palette_chroma * 1.1);
+                tags += 1;
+                assert!(tag_chroma < palette_chroma * VIVID + 0.01, "{at}: {tag:?}");
+                assert!((tag_hue - palette_hue).abs() < 0.05, "{at}: {tag:?}");
+                assert!(
+                    (luminance(tag) / luminance(rgb(palette)) - 1.0).abs() < 0.1,
+                    "{at}: {tag:?} as light as {palette:06x}"
+                );
+                for (focused, percent) in [(false, TINT.0), (true, TINT.1)] {
+                    let tint = colors.tint(color, focused);
+                    let plain = rgb(mix(background, palette, percent));
+                    let (tint_chroma, tint_hue) = chroma_and_hue(tint);
+                    gain += tint_chroma / chroma_and_hue(plain).0;
+                    assert!(
+                        tint_chroma > chroma_and_hue(plain).0 * 0.95,
+                        "{at} {focused}: {tint:?} more colorful than {plain:?}"
+                    );
+                    assert!((tint_hue - tag_hue).abs() < 0.3, "{at} {focused}: {tint:?}");
+                    let (now, before) = (contrast(colors.text, tint), contrast(colors.text, plain));
+                    assert!(
+                        now > before * 0.97,
+                        "{at} {focused}: {now} against {before}"
+                    );
+                }
+            }
+        }
+        let gain = gain / f64::from(u32::try_from(tags * 2).unwrap());
+        assert!(
+            gain > 1.5,
+            "tints are {gain} times as colorful as plain mixes on average"
+        );
+        assert!(
+            vivid * 2 > tags,
+            "{vivid} of {tags} tags, the rest already about as vivid as sRGB gets"
+        );
     }
 
     #[test]

@@ -3,6 +3,7 @@
 
 mod colors;
 mod icons;
+mod oklch;
 mod terminal_colors;
 
 pub use colors::{BuiltIn, ColorSupport, Theme, ThemeGroup};

@@ -213,7 +213,7 @@ fn without_truecolor_a_truecolor_theme_is_drawn_as_terminal_dark() {
         assert_eq!(buffer[(2, 2)].fg, Color::LightBlue, "{theme}");
         assert_eq!(
             buffer[(6, 3)].bg,
-            Color::Indexed(52),
+            Color::Indexed(88),
             "{theme}: the red tag's row"
         );
         assert_eq!(buffer[(4, 4)].symbol(), "N");
