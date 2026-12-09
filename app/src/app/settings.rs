@@ -7,7 +7,7 @@
 use std::{num::IntErrorKind, ops::Range};
 
 use super::{
-    Effect, MenuInput, Notice, State,
+    Effect, MenuInput, Notice, SettingsProblems, State,
     finder::{Candidate, Finder, FinderView},
     picker::Picked,
     text_field::{TextEdit, TextField},
@@ -607,12 +607,12 @@ impl State {
         true
     }
 
-    /// Shows the problems of the frontend's settings file, `problems`, in the status line and,
-    /// while it is open, in the settings window, as a change made there could not be kept
+    /// Shows the problems of one of the frontend's settings files, `problems`, in the status line
+    /// and, while it is open, in the settings window, as a change made there could not be kept
     /// (FR-SET-04).
-    pub(super) fn config_problems(&mut self, problems: Vec<String>) {
+    pub(super) fn config_problems(&mut self, problems: SettingsProblems) {
         if let Some(window) = &mut self.settings {
-            window.error = Some(problems.join("; "));
+            window.error = Some(problems.problems.join("; "));
         }
         self.notify(Notice::ConfigProblems(problems));
     }
@@ -1141,7 +1141,10 @@ mod tests {
     #[test]
     fn a_change_that_cannot_be_kept_shows_in_the_window_and_the_status_line() {
         let mut state = opened();
-        let problems = vec!["`theme` not saved: denied".to_owned()];
+        let problems = SettingsProblems {
+            file: "config.toml",
+            problems: vec!["`theme` not saved: denied".to_owned()],
+        };
         state.update(Message::ConfigProblems(problems.clone()));
         assert_eq!(
             state.settings().unwrap().error,
@@ -1155,7 +1158,10 @@ mod tests {
             "the next change clears it"
         );
         let mut closed = State::new(format::parse("- a\n"), None);
-        closed.update(Message::ConfigProblems(vec!["x".into()]));
+        closed.update(Message::ConfigProblems(SettingsProblems {
+            file: "config.toml",
+            problems: vec!["x".into()],
+        }));
         assert_eq!(closed.settings(), None);
     }
 

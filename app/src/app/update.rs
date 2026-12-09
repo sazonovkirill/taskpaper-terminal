@@ -8,7 +8,7 @@ use jiff::civil::Date;
 use super::{
     AttachmentsInput, Command, ConflictInput, DateInput, Location, MenuInput, NavigatorInput,
     NodeInput, Notice, PaneChange, Paste, QuickAddInput, Row, SaveAs, SelectionChange,
-    SettingValue, SettingsInput, SpecialView, State, Symbols, TextEdit, Version,
+    SettingValue, SettingsInput, SettingsProblems, SpecialView, State, Symbols, TextEdit, Version,
     pane::{Pane, landing},
     rows::Rows,
     saving::{DocumentText, Ending},
@@ -105,10 +105,10 @@ pub enum Message {
         /// Why, for the status line.
         reason: String,
     },
-    /// The frontend's settings file has these problems: at start, the settings it ignored; later,
-    /// a setting changed in the app that it could not write, which holds for the session
-    /// (FR-SET-04).
-    ConfigProblems(Vec<String>),
+    /// One of the frontend's settings files has these problems: at start, the settings it
+    /// ignored or the theme files it left out (D-156); later, a setting changed in the app that
+    /// it could not write, which holds for the session (FR-SET-04).
+    ConfigProblems(SettingsProblems),
     /// Apply this setting of the frontend's that the core carries out (FR-SET-01).
     Configure(Configuration),
     /// Leave the app, saving first; if that save fails, ask (file-io.md §2).
@@ -1180,7 +1180,7 @@ fn parents(rows: &Rows) -> impl Iterator<Item = &Row> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::app::Notice;
+    use crate::app::{Notice, SettingsProblems};
     use std::collections::HashSet;
 
     use crate::document::{Document, format};
@@ -1844,7 +1844,10 @@ mod tests {
     fn config_problems_show_in_the_status_line_for_a_while_and_leave_editing_alone() {
         let mut state = state();
         state.update(Message::EditAtEnd);
-        let problems = vec!["unknown setting `theme`".to_owned()];
+        let problems = SettingsProblems {
+            file: "config.toml",
+            problems: vec!["unknown setting `theme`".to_owned()],
+        };
         assert_eq!(state.update(Message::ConfigProblems(problems.clone())), []);
         assert_eq!(state.notice(), Some(&Notice::ConfigProblems(problems)));
         assert!(state.editor().is_some(), "still editing");

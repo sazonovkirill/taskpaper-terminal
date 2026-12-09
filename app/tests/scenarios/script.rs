@@ -13,6 +13,8 @@ pub struct Scenario {
     pub size: (u16, u16),
     pub env: Vec<(String, String)>,
     pub config: Option<String>,
+    /// The user's theme file `themes.toml` in the shared `tui-themes` folder (D-156).
+    pub themes: Option<String>,
     pub file: Option<String>,
     /// Each step with the number of the line it starts on.
     pub steps: Vec<(usize, Step)>,
@@ -55,6 +57,7 @@ pub fn parse(text: &str) -> Result<Scenario, String> {
         size: SIZE,
         env: Vec::new(),
         config: None,
+        themes: None,
         file: None,
         steps: Vec::new(),
     };
@@ -92,6 +95,10 @@ pub fn parse(text: &str) -> Result<Scenario, String> {
             }
             "config" => {
                 scenario.config = Some(block(rest, &mut lines).map_err(at)?);
+                continue;
+            }
+            "themes" => {
+                scenario.themes = Some(block(rest, &mut lines).map_err(at)?);
                 continue;
             }
             "file" => {

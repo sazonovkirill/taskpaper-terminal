@@ -226,20 +226,32 @@ fn access(path: &Path) -> Access {
 }
 
 /// The app's folder `name` under an XDG base directory: `<base>/taskpaper-terminal/<name>`, where
-/// `base` is the directory's variable, or `fallback` under the home folder when that is unset or
-/// not absolute, as the XDG base directory specification says; also on macOS. `None` when
-/// neither is known.
+/// `base` is the [`base_folder`]. `None` when neither is known.
 pub(super) fn app_folder(
     variable: Option<OsString>,
     home: Option<PathBuf>,
     fallback: &str,
     name: &str,
 ) -> Option<PathBuf> {
-    let base = variable
+    Some(
+        base_folder(variable, home, fallback)?
+            .join("taskpaper-terminal")
+            .join(name),
+    )
+}
+
+/// An XDG base directory: its variable, or `fallback` under the home folder when that is unset or
+/// not absolute, as the XDG base directory specification says; also on macOS. `None` when
+/// neither is known.
+pub(super) fn base_folder(
+    variable: Option<OsString>,
+    home: Option<PathBuf>,
+    fallback: &str,
+) -> Option<PathBuf> {
+    variable
         .map(PathBuf::from)
         .filter(|path| path.is_absolute())
-        .or_else(|| home.map(|home| home.join(fallback)))?;
-    Some(base.join("taskpaper-terminal").join(name))
+        .or_else(|| home.map(|home| home.join(fallback)))
 }
 
 /// Reads and parses the file at `path`, with the version read. A missing file in an existing

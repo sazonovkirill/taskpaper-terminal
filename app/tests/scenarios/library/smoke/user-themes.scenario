@@ -1,0 +1,61 @@
+# A theme of the user's own in the shared tui-themes folder is chosen in config.toml and listed in the theme picker, and one whose id is taken is reported.
+env COLORTERM=truecolor
+config <<END
+theme = "midnight"
+END
+themes <<END
+schema = 1
+
+[[theme]]
+id = "midnight"
+name = "Midnight Ink"
+group = "dark"
+origin = "mine"
+license = "mine"
+
+[theme.palette]
+background = "#000000"
+surface = "#222222"
+text = "#eeeeee"
+muted = "#888888"
+accent = "#ffcc00"
+red = "#ff0000"
+orange = "#ff8800"
+yellow = "#ffff00"
+green = "#00ff00"
+blue = "#0088ff"
+violet = "#8800ff"
+
+[[theme]]
+id = "nord"
+name = "My Nord"
+group = "dark"
+origin = "mine"
+license = "mine"
+
+[theme.palette]
+background = "#000000"
+surface = "#222222"
+text = "#eeeeee"
+muted = "#888888"
+accent = "#ffcc00"
+red = "#ff0000"
+orange = "#ff8800"
+yellow = "#ffff00"
+green = "#00ff00"
+blue = "#0088ff"
+violet = "#8800ff"
+END
+file <<END
+Errands:
+	- Post office
+END
+status tui-themes: themes.toml: the id "nord" is taken
+keys :
+type choose theme
+keys <Enter>
+type midnight
+see Midnight Ink
+hide My Nord
+keys <Esc>
+quit

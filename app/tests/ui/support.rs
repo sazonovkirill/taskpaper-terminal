@@ -26,7 +26,7 @@ use ratatui::{
 use taskpaper_terminal::{
     app::{Animations, Origin, State},
     ui::{
-        ColorSupport, Input, Tui,
+        ColorSupport, Input, ThemeProblem, Tui,
         config::{self, Config},
         effects::{self, Backups, Browser, Clipboard, FileWatch, Io, Recovery, Views},
         theme::{IconSetting, TerminalColors},
@@ -213,6 +213,14 @@ impl Harness {
     pub fn with_colors(self, colors: ColorSupport) -> Self {
         Self {
             tui: self.tui.with_colors(colors),
+            ..self
+        }
+    }
+
+    /// The same app told what was wrong with the user's theme files at start.
+    pub fn with_theme_problems(self, problems: &[ThemeProblem]) -> Self {
+        Self {
+            tui: self.tui.with_theme_problems(problems),
             ..self
         }
     }

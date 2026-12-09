@@ -8,7 +8,7 @@ use super::{
     Tui, animation,
     config::{self, OptionalView},
     effects,
-    theme::{BuiltIn, Icon, IconSetting},
+    theme::{Icon, IconSetting, ThemeChoice},
     weather, widgets,
 };
 use crate::{
@@ -139,7 +139,7 @@ fn navigator_setting(view: OptionalView) -> (&'static str, &'static str) {
 }
 
 /// `theme` as the theme pickers list it: its name, in its section (D-153).
-pub(super) fn theme_choice(theme: BuiltIn) -> (String, u8) {
+pub(super) fn theme_choice(theme: ThemeChoice) -> (String, u8) {
     (theme.name().to_owned(), theme.group().position())
 }
 
@@ -320,9 +320,9 @@ impl Tui {
             self.colors
                 .themes_note()
                 .unwrap_or("The colors of the whole app"),
-            SettingKind::Choice(BuiltIn::all().map(theme_choice).collect()),
+            SettingKind::Choice(ThemeChoice::all().map(theme_choice).collect()),
             SettingValue::Choice(self.theme.position()),
-            SettingValue::Choice(BuiltIn::DEFAULT.position()),
+            SettingValue::Choice(ThemeChoice::DEFAULT.position()),
         )
     }
 
@@ -372,7 +372,7 @@ impl Tui {
         };
         let kept = match (listed, value) {
             (Listed::Theme, SettingValue::Choice(choice)) => {
-                let Some(theme) = BuiltIn::nth(choice) else {
+                let Some(theme) = ThemeChoice::nth(choice) else {
                     return;
                 };
                 self.theme = theme;
@@ -465,10 +465,10 @@ impl Tui {
 
     /// The theme the settings window's value picker highlights, which the frontend previews
     /// (ui.md §3).
-    pub(super) fn previewed_theme(&self) -> Option<BuiltIn> {
+    pub(super) fn previewed_theme(&self) -> Option<ThemeChoice> {
         match self.state.settings_preview()? {
             (at, SettingValue::Choice(choice)) if LISTED.get(at) == Some(&Listed::Theme) => {
-                BuiltIn::nth(choice)
+                ThemeChoice::nth(choice)
             }
             _ => None,
         }
@@ -604,7 +604,7 @@ mod tests {
         }
         assert_eq!(
             tui.previewed_theme(),
-            BuiltIn::nth(BuiltIn::DEFAULT.position() + 1)
+            ThemeChoice::nth(ThemeChoice::DEFAULT.position() + 1)
         );
     }
 }

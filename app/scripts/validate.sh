@@ -12,6 +12,7 @@ static_checks() {
   cargo deny --locked check
   bash -n scripts/validate.sh
   bash -n scripts/review.sh
+  bash -n scripts/sync-themes.sh
   layers
   pending_snapshots
 }

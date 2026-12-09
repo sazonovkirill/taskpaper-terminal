@@ -82,7 +82,7 @@ mod tests {
     use crate::{
         app::State,
         document::format,
-        ui::{ColorSupport, theme::BuiltIn},
+        ui::{ColorSupport, theme::ThemeChoice},
     };
 
     /// What the rows are drawn with in these tests.
@@ -91,7 +91,7 @@ mod tests {
             true,
             date(2026, 10, 5),
             IconSet::Unicode,
-            BuiltIn::DEFAULT.colors(ColorSupport::Ansi, None),
+            ThemeChoice::DEFAULT.colors(ColorSupport::Ansi, None),
         )
     }
 
@@ -153,7 +153,7 @@ mod tests {
                 wrap,
                 today,
                 icons,
-                BuiltIn::named("nord")
+                ThemeChoice::named("nord")
                     .unwrap()
                     .colors(ColorSupport::Ansi, None),
             ),

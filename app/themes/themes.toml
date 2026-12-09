@@ -1,0 +1,732 @@
+# tui-themes 67ac9c64036b4650592eee49818e0dd7f9cd2233 2026-12-09
+# The color themes shared by terminal-notes, taskpaper-terminal and textual-items++.
+# Format: README.md. Check: python3 check.py
+
+schema = 1
+
+[[theme]]
+id = "terminal-dark"
+name = "Terminal Dark"
+group = "dark"
+kind = "terminal"
+# The terminal's own 16 ANSI colors: each app maps them to its roles in its own code.
+
+[[theme]]
+id = "catppuccin-mocha"
+name = "Catppuccin Mocha"
+group = "dark"
+origin = "https://github.com/catppuccin/palette"
+license = "MIT, © 2021 Catppuccin"
+
+[theme.palette]
+background = "#1e1e2e"
+surface    = "#313244"
+text       = "#cdd6f4"
+muted      = "#6c7086"
+accent     = "#b4befe"
+red        = "#f38ba8"
+orange     = "#fab387"
+yellow     = "#f9e2af"
+green      = "#a6e3a1"
+blue       = "#89b4fa"
+violet     = "#cba6f7"
+
+[[theme]]
+id = "catppuccin-macchiato"
+name = "Catppuccin Macchiato"
+group = "dark"
+origin = "https://github.com/catppuccin/palette"
+license = "MIT, © 2021 Catppuccin"
+
+[theme.palette]
+background = "#24273a"
+surface    = "#363a4f"
+text       = "#cad3f5"
+muted      = "#6e738d"
+accent     = "#b7bdf8"
+red        = "#ed8796"
+orange     = "#f5a97f"
+yellow     = "#eed49f"
+green      = "#a6da95"
+blue       = "#8aadf4"
+violet     = "#c6a0f6"
+
+[[theme]]
+id = "tokyo-night"
+name = "Tokyo Night"
+group = "dark"
+origin = "https://github.com/enkia/tokyo-night-vscode-theme"
+license = "MIT, © 2018 Enkia; the nvim port is Apache-2.0"
+
+[theme.palette]
+background = "#1a1b26"
+surface    = "#292e42"
+text       = "#c0caf5"
+muted      = "#565f89"
+accent     = "#7dcfff"
+red        = "#f7768e"
+orange     = "#ff9e64"
+yellow     = "#e0af68"
+green      = "#9ece6a"
+blue       = "#7aa2f7"
+violet     = "#bb9af7"
+
+[[theme]]
+id = "dracula"
+name = "Dracula"
+group = "dark"
+origin = "https://draculatheme.com"
+license = "MIT, © 2018 Dracula Theme"
+
+[theme.palette]
+background = "#282a36"
+surface    = "#44475a"
+text       = "#f8f8f2"
+muted      = "#6272a4"
+accent     = "#ff79c6"
+red        = "#ff5555"
+orange     = "#ffb86c"
+yellow     = "#f1fa8c"
+green      = "#50fa7b"
+blue       = "#8be9fd"
+violet     = "#bd93f9"
+
+[[theme]]
+id = "nord"
+name = "Nord"
+group = "dark"
+origin = "https://www.nordtheme.com"
+license = "MIT, © 2016 Sven Greb"
+
+[theme.palette]
+background = "#2e3440"
+surface    = "#434c5e"
+text       = "#d8dee9"
+muted      = "#4c566a"
+accent     = "#88c0d0"
+red        = "#bf616a"
+orange     = "#d08770"
+yellow     = "#ebcb8b"
+green      = "#a3be8c"
+blue       = "#81a1c1"
+violet     = "#b48ead"
+
+[[theme]]
+id = "gruvbox-dark"
+name = "Gruvbox Dark"
+group = "dark"
+origin = "https://github.com/morhetz/gruvbox"
+license = "MIT/X11 (stated in the README)"
+
+[theme.palette]
+background = "#282828"
+surface    = "#3c3836"
+text       = "#ebdbb2"
+muted      = "#928374"
+accent     = "#8ec07c"
+red        = "#fb4934"
+orange     = "#fe8019"
+yellow     = "#fabd2f"
+green      = "#b8bb26"
+blue       = "#83a598"
+violet     = "#d3869b"
+
+[[theme]]
+id = "rose-pine"
+name = "Rosé Pine"
+group = "dark"
+origin = "https://rosepinetheme.com"
+license = "MIT, © Rosé Pine"
+
+[theme.palette]
+background = "#191724"
+surface    = "#26233a"
+text       = "#e0def4"
+muted      = "#6e6a86"
+accent     = "#c4a7e7"
+red        = "#eb6f92"
+orange     = "#ebbcba"
+yellow     = "#f6c177"
+green      = "#9ccfd8"
+blue       = "#31748f"
+violet     = "#c4a7e7"
+
+[[theme]]
+id = "kanagawa-wave"
+name = "Kanagawa Wave"
+group = "dark"
+origin = "https://github.com/rebelot/kanagawa.nvim"
+license = "MIT, © 2021 Tommaso Laurenzi"
+
+[theme.palette]
+background = "#1f1f28"
+surface    = "#2a2a37"
+text       = "#dcd7ba"
+muted      = "#727169"
+accent     = "#7fb4ca"
+red        = "#ff5d62"
+orange     = "#ffa066"
+yellow     = "#e6c384"
+green      = "#98bb6c"
+blue       = "#7e9cd8"
+violet     = "#957fb8"
+
+[[theme]]
+id = "kanagawa-dragon"
+name = "Kanagawa Dragon"
+group = "dark"
+origin = "https://github.com/rebelot/kanagawa.nvim"
+license = "MIT, © 2021 Tommaso Laurenzi"
+
+[theme.palette]
+background = "#181616"
+surface    = "#393836"
+text       = "#c5c9c5"
+muted      = "#737c73"
+accent     = "#8ba4b0"
+red        = "#c4746e"
+orange     = "#b6927b"
+yellow     = "#c4b28a"
+green      = "#87a987"
+blue       = "#8ba4b0"
+violet     = "#8992a7"
+
+[[theme]]
+id = "everforest-dark"
+name = "Everforest Dark"
+group = "dark"
+origin = "https://github.com/sainnhe/everforest"
+license = "MIT, © 2019 sainnhe"
+
+[theme.palette]
+background = "#2d353b"
+surface    = "#3d484d"
+text       = "#d3c6aa"
+muted      = "#859289"
+accent     = "#83c092"
+red        = "#e67e80"
+orange     = "#e69875"
+yellow     = "#dbbc7f"
+green      = "#a7c080"
+blue       = "#7fbbb3"
+violet     = "#d699b6"
+
+[[theme]]
+id = "one-dark"
+name = "One Dark"
+group = "dark"
+origin = "https://github.com/atom/atom/tree/master/packages/one-dark-syntax"
+license = "MIT, © 2016 GitHub Inc."
+
+[theme.palette]
+background = "#282c34"
+surface    = "#3e4451"
+text       = "#abb2bf"
+muted      = "#5c6370"
+accent     = "#56b6c2"
+red        = "#e06c75"
+orange     = "#d19a66"
+yellow     = "#e5c07b"
+green      = "#98c379"
+blue       = "#61afef"
+violet     = "#c678dd"
+
+[[theme]]
+id = "solarized-dark"
+name = "Solarized Dark"
+group = "dark"
+origin = "https://github.com/altercation/solarized"
+license = "MIT, © 2011 Ethan Schoonover"
+
+[theme.palette]
+background = "#002b36"
+surface    = "#073642"
+text       = "#839496"
+muted      = "#586e75"
+accent     = "#2aa198"
+red        = "#dc322f"
+orange     = "#cb4b16"
+yellow     = "#b58900"
+green      = "#859900"
+blue       = "#268bd2"
+violet     = "#6c71c4"
+
+[[theme]]
+id = "monokai"
+name = "Monokai"
+group = "dark"
+origin = "https://github.com/sickill/vim-monokai"
+license = "MIT, © 2009-2016 Marcin Kulik"
+
+[theme.palette]
+background = "#272822"
+surface    = "#3c3d37"
+text       = "#f8f8f2"
+muted      = "#75715e"
+accent     = "#66d9ef"
+red        = "#f92672"
+orange     = "#fd971f"
+yellow     = "#e6db74"
+green      = "#a6e22e"
+blue       = "#66d9ef"
+violet     = "#ae81ff"
+
+[[theme]]
+id = "github-dark"
+name = "GitHub Dark"
+group = "dark"
+origin = "https://github.com/primer/github-vscode-theme"
+license = "MIT, © 2020 Primer / © 2018 GitHub Inc."
+
+[theme.palette]
+background = "#0d1117"
+surface    = "#161b22"
+text       = "#e6edf3"
+muted      = "#6e7681"
+accent     = "#58a6ff"
+red        = "#ff7b72"
+orange     = "#db6d28"
+yellow     = "#d29922"
+green      = "#3fb950"
+blue       = "#58a6ff"
+violet     = "#a371f7"
+
+[[theme]]
+id = "flexoki-dark"
+name = "Flexoki Dark"
+group = "dark"
+origin = "https://github.com/kepano/flexoki"
+license = "MIT, © 2023 Steph Ango"
+
+[theme.palette]
+background = "#100f0f"
+surface    = "#1c1b1a"
+text       = "#cecdc3"
+muted      = "#6f6e69"
+accent     = "#4385be"
+red        = "#d14d41"
+orange     = "#da702c"
+yellow     = "#d0a215"
+green      = "#879a39"
+blue       = "#4385be"
+violet     = "#8b7ec8"
+
+[[theme]]
+id = "melange-dark"
+name = "Melange Dark"
+group = "dark"
+origin = "https://github.com/savq/melange-nvim"
+license = "MIT, © 2021 Sergio Alejandro Vargas"
+
+[theme.palette]
+background = "#292522"
+surface    = "#34302c"
+text       = "#ece1d7"
+muted      = "#867462"
+accent     = "#a3a9ce"
+red        = "#d47766"
+orange     = "#e49b5d"
+yellow     = "#ebc06d"
+green      = "#85b695"
+blue       = "#a3a9ce"
+violet     = "#cf9bc2"
+
+[[theme]]
+id = "moonfly"
+name = "Moonfly"
+group = "dark"
+origin = "https://github.com/bluz71/vim-moonfly-colors"
+license = "MIT, © 2017-present vim-moonfly-colors authors"
+
+[theme.palette]
+background = "#080808"
+surface    = "#1c1c1c"
+text       = "#c6c6c6"
+muted      = "#626262"
+accent     = "#80a0ff"
+red        = "#ff5d5d"
+orange     = "#de935f"
+yellow     = "#e3c78a"
+green      = "#8cc85f"
+blue       = "#80a0ff"
+violet     = "#ae81ff"
+
+[[theme]]
+id = "nightfly"
+name = "Nightfly"
+group = "dark"
+origin = "https://github.com/bluz71/vim-nightfly-colors"
+license = "MIT, © 2020-present vim-nightfly-colors authors"
+
+[theme.palette]
+background = "#011627"
+surface    = "#092236"
+text       = "#c3ccdc"
+muted      = "#7c8f8f"
+accent     = "#82aaff"
+red        = "#fc514e"
+orange     = "#f78c6c"
+yellow     = "#e3d18a"
+green      = "#a1cd5e"
+blue       = "#82aaff"
+violet     = "#ae81ff"
+
+[[theme]]
+id = "cyberdream"
+name = "Cyberdream"
+group = "dark"
+origin = "https://github.com/scottmckendry/cyberdream.nvim"
+license = "MIT, © 2023 Scott McKendry"
+
+[theme.palette]
+background = "#16181a"
+surface    = "#1e2124"
+text       = "#ffffff"
+muted      = "#7b8496"
+accent     = "#5ea1ff"
+red        = "#ff6e5e"
+orange     = "#ffbd5e"
+yellow     = "#f1ff5e"
+green      = "#5eff6c"
+blue       = "#5ea1ff"
+violet     = "#bd5eff"
+
+[[theme]]
+id = "synthwave-84"
+name = "Synthwave '84"
+group = "dark"
+origin = "https://github.com/robb0wen/synthwave-vscode"
+license = "MIT, © 2019 Robb Owen"
+
+[theme.palette]
+background = "#262335"
+surface    = "#34294f"
+text       = "#ffffff"
+muted      = "#848bbd"
+accent     = "#36f9f6"
+red        = "#fe4450"
+orange     = "#f97e72"
+yellow     = "#fede5d"
+green      = "#72f1b8"
+blue       = "#36f9f6"
+violet     = "#b893ce"
+
+[[theme]]
+id = "ayu-mirage"
+name = "Ayu Mirage"
+group = "dark"
+origin = "https://github.com/ayu-theme/ayu-colors"
+license = "MIT, © Konstantin Pschera"
+
+[theme.palette]
+background = "#242936"
+surface    = "#1a1f29"
+text       = "#cccac2"
+muted      = "#6e7c8f"
+accent     = "#ffcc66"
+red        = "#f28779"
+orange     = "#ffa659"
+yellow     = "#ffcd66"
+green      = "#d5ff80"
+blue       = "#73d0ff"
+violet     = "#dfbfff"
+
+[[theme]]
+id = "material-palenight"
+name = "Material Palenight"
+group = "dark"
+origin = "https://github.com/kaicataldo/material.vim"
+license = "MIT, © 2017 Kai Cataldo"
+
+[theme.palette]
+background = "#292d3e"
+surface    = "#343b51"
+text       = "#a6accd"
+muted      = "#676e95"
+accent     = "#c792ea"
+red        = "#ff5370"
+orange     = "#f78c6c"
+yellow     = "#ffcb6b"
+green      = "#c3e88d"
+blue       = "#82aaff"
+violet     = "#bb80b3"
+
+[[theme]]
+id = "poimandres"
+name = "Poimandres"
+group = "dark"
+origin = "https://github.com/drcmda/poimandres-theme"
+license = "MIT, © 2023 drcmda"
+
+[theme.palette]
+background = "#1b1e28"
+surface    = "#303340"
+text       = "#a6accd"
+muted      = "#767c9d"
+accent     = "#5de4c7"
+red        = "#d0679d"
+orange     = "#fcc5e9"
+yellow     = "#fffac2"
+green      = "#5fb3a1"
+blue       = "#89ddff"
+violet     = "#f087bd"
+
+[[theme]]
+id = "star-trek-tng"
+name = "Star Trek TNG"
+group = "dark"
+origin = "https://leonawicz.github.io/trekcolors/reference/lcars_colors.html"
+license = "Original adaptation, MIT; no third-party code or artwork"
+
+[theme.palette]
+background = "#000000"
+surface    = "#1a121a"
+text       = "#ffcc99"
+muted      = "#664466"
+accent     = "#cc99cc"
+red        = "#cc6666"
+orange     = "#ffcc66"
+yellow     = "#ffff99"
+green      = "#99cc99"
+blue       = "#99ccff"
+violet     = "#9999cc"
+
+[[theme]]
+id = "catppuccin-latte"
+name = "Catppuccin Latte"
+group = "light"
+origin = "https://github.com/catppuccin/palette"
+license = "MIT, © 2021 Catppuccin"
+
+[theme.palette]
+background = "#eff1f5"
+surface    = "#ccd0da"
+text       = "#4c4f69"
+muted      = "#9ca0b0"
+accent     = "#7287fd"
+red        = "#d20f39"
+orange     = "#fe640b"
+yellow     = "#df8e1d"
+green      = "#40a02b"
+blue       = "#1e66f5"
+violet     = "#8839ef"
+
+[[theme]]
+id = "tokyo-night-day"
+name = "Tokyo Night Day"
+group = "light"
+origin = "https://github.com/folke/tokyonight.nvim"
+license = "Apache-2.0, Folke Lemaitre"
+
+[theme.palette]
+background = "#e1e2e7"
+surface    = "#c4c8da"
+text       = "#3760bf"
+muted      = "#848cb5"
+accent     = "#007197"
+red        = "#f52a65"
+orange     = "#b15c00"
+yellow     = "#8c6c3e"
+green      = "#587539"
+blue       = "#2e7de9"
+violet     = "#9854f1"
+
+[[theme]]
+id = "rose-pine-dawn"
+name = "Rosé Pine Dawn"
+group = "light"
+origin = "https://github.com/rose-pine/alacritty"
+license = "MIT, © Rosé Pine"
+
+[theme.palette]
+background = "#faf4ed"
+surface    = "#f2e9e1"
+text       = "#575279"
+muted      = "#9893a5"
+accent     = "#907aa9"
+red        = "#b4637a"
+orange     = "#d7827e"
+yellow     = "#ea9d34"
+green      = "#56949f"
+blue       = "#286983"
+violet     = "#907aa9"
+
+[[theme]]
+id = "everforest-light"
+name = "Everforest Light"
+group = "light"
+origin = "https://github.com/sainnhe/everforest"
+license = "MIT, © 2019 sainnhe"
+
+[theme.palette]
+background = "#fdf6e3"
+surface    = "#efebd4"
+text       = "#5c6a72"
+muted      = "#939f91"
+accent     = "#35a77c"
+red        = "#f85552"
+orange     = "#f57d26"
+yellow     = "#dfa000"
+green      = "#8da101"
+blue       = "#3a94c5"
+violet     = "#df69ba"
+
+[[theme]]
+id = "one-light"
+name = "One Light"
+group = "light"
+origin = "https://github.com/atom/one-light-syntax"
+license = "MIT, © 2016 GitHub Inc."
+
+[theme.palette]
+background = "#fafafa"
+surface    = "#e5e5e6"
+text       = "#383a42"
+muted      = "#a0a1a7"
+accent     = "#0184bc"
+red        = "#e45649"
+orange     = "#986801"
+yellow     = "#c18401"
+green      = "#50a14f"
+blue       = "#4078f2"
+violet     = "#a626a4"
+
+[[theme]]
+id = "solarized-light"
+name = "Solarized Light"
+group = "light"
+origin = "https://github.com/altercation/solarized"
+license = "MIT, © 2011 Ethan Schoonover"
+
+[theme.palette]
+background = "#fdf6e3"
+surface    = "#eee8d5"
+text       = "#657b83"
+muted      = "#93a1a1"
+accent     = "#2aa198"
+red        = "#dc322f"
+orange     = "#cb4b16"
+yellow     = "#b58900"
+green      = "#859900"
+blue       = "#268bd2"
+violet     = "#6c71c4"
+
+[[theme]]
+id = "gruvbox-light"
+name = "Gruvbox Light"
+group = "light"
+origin = "https://github.com/morhetz/gruvbox"
+license = "MIT/X11 (stated in the README)"
+
+[theme.palette]
+background = "#fbf1c7"
+surface    = "#ebdbb2"
+text       = "#3c3836"
+muted      = "#928374"
+accent     = "#427b58"
+red        = "#9d0006"
+orange     = "#af3a03"
+yellow     = "#b57614"
+green      = "#79740e"
+blue       = "#076678"
+violet     = "#8f3f71"
+
+[[theme]]
+id = "github-light"
+name = "GitHub Light"
+group = "light"
+origin = "https://github.com/primer/github-vscode-theme"
+license = "MIT, © 2020 Primer / © 2018 GitHub Inc."
+
+[theme.palette]
+background = "#ffffff"
+surface    = "#f6f8fa"
+text       = "#1f2328"
+muted      = "#6e7781"
+accent     = "#0969da"
+red        = "#cf222e"
+orange     = "#bc4c00"
+yellow     = "#9a6700"
+green      = "#1a7f37"
+blue       = "#0969da"
+violet     = "#8250df"
+
+[[theme]]
+id = "flexoki-light"
+name = "Flexoki Light"
+group = "light"
+origin = "https://github.com/kepano/flexoki"
+license = "MIT, © 2023 Steph Ango"
+
+[theme.palette]
+background = "#fffcf0"
+surface    = "#f2f0e5"
+text       = "#100f0f"
+muted      = "#878580"
+accent     = "#205ea6"
+red        = "#af3029"
+orange     = "#bc5215"
+yellow     = "#8e6b01"
+green      = "#66800b"
+blue       = "#205ea6"
+violet     = "#5e409d"
+
+[[theme]]
+id = "melange-light"
+name = "Melange Light"
+group = "light"
+origin = "https://github.com/savq/melange-nvim"
+license = "MIT, © 2021 Sergio Alejandro Vargas"
+
+[theme.palette]
+background = "#f1f1f1"
+surface    = "#e9e1db"
+text       = "#54433a"
+muted      = "#7d6658"
+accent     = "#465aa4"
+red        = "#bf0021"
+orange     = "#bc5c00"
+yellow     = "#a06d00"
+green      = "#3a684a"
+blue       = "#465aa4"
+violet     = "#904180"
+
+[[theme]]
+id = "dayfox"
+name = "Dayfox"
+group = "light"
+origin = "https://github.com/EdenEast/nightfox.nvim"
+license = "MIT, © 2021 James Simpson"
+
+[theme.palette]
+background = "#f6f2ee"
+surface    = "#e4dcd4"
+text       = "#3d2b5a"
+muted      = "#837a72"
+accent     = "#2848a9"
+red        = "#a5222f"
+orange     = "#955f61"
+yellow     = "#ac5402"
+green      = "#396847"
+blue       = "#2848a9"
+violet     = "#6e33ce"
+
+[[theme]]
+id = "ayu-light"
+name = "Ayu Light"
+group = "light"
+origin = "https://github.com/ayu-theme/ayu-colors"
+license = "MIT, © Konstantin Pschera"
+
+[theme.palette]
+background = "#fcfcfc"
+surface    = "#f0f1f3"
+text       = "#5c6166"
+muted      = "#adaeb1"
+accent     = "#f29718"
+red        = "#f07171"
+orange     = "#fa8532"
+yellow     = "#eba400"
+green      = "#86b300"
+blue       = "#22a4e6"
+violet     = "#a37acc"

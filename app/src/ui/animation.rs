@@ -1052,7 +1052,7 @@ fn flash(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::ui::theme::BuiltIn;
+    use crate::ui::theme::ThemeChoice;
     use ratatui::style::Style;
 
     #[test]
@@ -1234,7 +1234,7 @@ mod tests {
         });
         animator.crossfade = Some(crossfade(Buffer::empty(Rect::ZERO)));
         animator.previewed = Some((
-            BuiltIn::DEFAULT.colors(ColorSupport::None, None),
+            ThemeChoice::DEFAULT.colors(ColorSupport::None, None),
             Buffer::empty(Rect::ZERO),
         ));
         animator.set(Animations::Reduced);

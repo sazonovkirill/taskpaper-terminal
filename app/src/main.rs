@@ -74,14 +74,25 @@ fn arguments() -> anyhow::Result<Arguments> {
     Ok(Arguments::Open(path))
 }
 
+/// The user's themes and then the settings, which may name one of them, with what is wrong with
+/// the theme files.
+fn settings(home: Option<&Path>) -> (Vec<ui::ThemeProblem>, ui::config::Config) {
+    let xdg = std::env::var_os("XDG_CONFIG_HOME");
+    let theme_problems = ui::load_user_themes(
+        ui::config::folder(xdg.clone(), home.map(Path::to_path_buf)).as_deref(),
+    );
+    let config = ui::config::file(xdg, home.map(Path::to_path_buf))
+        .map(|file| ui::config::load(&file, home))
+        .unwrap_or_default();
+    (theme_problems, config)
+}
+
 fn main() -> anyhow::Result<()> {
     let Arguments::Open(path) = arguments()? else {
         return Ok(());
     };
     let home = std::env::home_dir();
-    let config = ui::config::file(std::env::var_os("XDG_CONFIG_HOME"), home.clone())
-        .map(|file| ui::config::load(&file, home.as_deref()))
-        .unwrap_or_default();
+    let (theme_problems, config) = settings(home.as_deref());
     let recovery = Recovery::new(
         ui::effects::recovery_folder(std::env::var_os("XDG_STATE_HOME"), home.clone()),
         || jiff::Zoned::now().datetime(),
@@ -152,6 +163,7 @@ fn main() -> anyhow::Result<()> {
         .with_colors(colors)
         .with_terminal_colors(terminal_colors)
         .with_animations(animations)
+        .with_theme_problems(&theme_problems)
         .with_config(config);
     // Terminals that cannot report focus or the mouse, bracket pasted text or speak the kitty
     // keyboard protocol ignore the requests, so keys arrive as legacy reporting sends them

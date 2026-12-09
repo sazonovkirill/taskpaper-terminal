@@ -5,6 +5,8 @@ use std::time::Duration;
 
 use crossterm::event::{KeyCode, KeyModifiers};
 
+use taskpaper_terminal::ui::ThemeProblem;
+
 use crate::support::{Harness, line};
 
 const OUTLINE: &str = "- Milk\n- Eggs\n";
@@ -94,7 +96,7 @@ q = \"frobnicate\"
     let status = line(app.render().buffer(), 7);
     assert_eq!(
         status,
-        app.status_with(180, " · config.toml: `theme` must be a built-in theme's name, such as \"nord\"; [keymap.navigate] \"q\": no command \"frobnicate\" here").trim_end().to_owned()
+        app.status_with(180, " · config.toml: `theme` must be a theme's name, such as \"nord\"; [keymap.navigate] \"q\": no command \"frobnicate\" here").trim_end().to_owned()
     );
     app.press(KeyCode::Char('d'), KeyModifiers::CONTROL);
     app.wait(Duration::from_secs(11));
@@ -110,6 +112,34 @@ q = \"frobnicate\"
         app.status(180).trim_end(),
         "reported once, for a while"
     );
+}
+
+// D-156
+#[test]
+fn what_was_wrong_with_the_users_theme_files_is_reported_once() {
+    let problems = [
+        ThemeProblem::Taken {
+            file: "mine.toml".to_owned(),
+            id: "nord".to_owned(),
+        },
+        ThemeProblem::Unreadable {
+            file: "locked.toml".to_owned(),
+            reason: "denied".to_owned(),
+        },
+    ];
+    let mut app = Harness::with_config(OUTLINE, "", 140, 8).with_theme_problems(&problems);
+    let status = line(app.render().buffer(), 7);
+    assert_eq!(
+        status,
+        app.status_with(
+            140,
+            " · tui-themes: mine.toml: the id \"nord\" is taken; locked.toml: cannot read it: denied"
+        )
+        .trim_end()
+    );
+    app.wait(Duration::from_secs(11));
+    let status = line(app.render().buffer(), 7);
+    assert_eq!(status, app.status(140).trim_end(), "for a while");
 }
 
 // FR-SET-04

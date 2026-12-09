@@ -13,7 +13,7 @@ use toml_edit::Value;
 use super::{BackupSettings, Backups, MissingFolder, Recovery, Views, atomic};
 use crate::{
     app::{Disk, Message, SaveAs, Version, ViewState},
-    ui::{Input, config},
+    ui::{self, Input, config},
 };
 
 /// The queue of disk work and the thread that does it. Dropping it waits for the queued work.
@@ -183,7 +183,7 @@ fn work(
                 None => config::remove(&path, key),
             }
             .err()
-            .map(|error| Message::ConfigProblems(vec![error.problem(key)])),
+            .map(|error| ui::config_problems(vec![error.problem(key)])),
             Job::SetBackups(settings) => {
                 backups.set(&settings);
                 None
@@ -260,7 +260,10 @@ mod tests {
     use jiff::civil::date;
 
     use super::*;
-    use crate::{app::DocumentText, document::format};
+    use crate::{
+        app::{DocumentText, SettingsProblems},
+        document::format,
+    };
 
     type TestResult = Result<(), Box<dyn std::error::Error>>;
 
@@ -404,7 +407,7 @@ mod tests {
         io.store_setting(dir.path().to_owned(), "theme", Some("nord".into()));
         io.flush();
         assert!(
-            matches!(&results(&inputs)[..], [Input::Core(Message::ConfigProblems(problems))] if problems.len() == 1 && problems[0].starts_with("`theme` not saved: ")),
+            matches!(&results(&inputs)[..], [Input::Core(Message::ConfigProblems(SettingsProblems { file: "config.toml", problems }))] if problems.len() == 1 && problems[0].starts_with("`theme` not saved: ")),
             "only the folder that is no file is reported"
         );
         assert_eq!(fs::read_to_string(&path)?, "theme = \"nord\"\n");

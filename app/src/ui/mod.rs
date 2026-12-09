@@ -30,7 +30,7 @@ use crate::{
     app::{
         Animations, AttachmentsInput, Configuration, ConflictInput, Disk, Editor, Effect, Location,
         Message, Mode, Origin, PaneId, PaneView, PanelItem, Row, SaveAs, SaveState, SettingsInput,
-        State,
+        SettingsProblems, State,
         commands::{Command, REGISTRY},
     },
     document::ItemId,
@@ -43,8 +43,8 @@ use effects::{
 use keymap::{Context, KeyAction, Keymap, Overlay, PromptKey, ScrollBy};
 use layout::Scroll;
 pub use mouse::acts_on;
-pub use theme::ColorSupport;
-use theme::{BuiltIn, Icon, IconSet, IconSetting, TerminalColors, Theme, ThemeGroup};
+pub use theme::{ColorSupport, ThemeProblem, load_user_themes};
+use theme::{Icon, IconSet, IconSetting, TerminalColors, Theme, ThemeChoice, ThemeGroup};
 use weather::{Season, Weather};
 use widgets::{
     AttachmentsPanel, ConflictPrompt, DatePromptPanel, FinderPopup, KeptLines, Keyboard,
@@ -123,7 +123,7 @@ pub struct Tui {
     /// What the terminal has shown of its keyboard, which the shortcuts panel notes.
     keyboard: Keyboard,
     /// The theme chosen, drawn unless the theme picker previews another (FR-UI-06).
-    theme: BuiltIn,
+    theme: ThemeChoice,
     /// What colors the terminal and the user allow, which decide how the theme is drawn.
     colors: ColorSupport,
     /// The colors the terminal reported it draws with, if it did, which Terminal Dark is drawn
@@ -215,7 +215,7 @@ impl Tui {
             diff_scroll: 0,
             diff_rows: 0,
             keyboard: Keyboard::default(),
-            theme: BuiltIn::DEFAULT,
+            theme: ThemeChoice::DEFAULT,
             colors: ColorSupport::default(),
             terminal_colors: None,
             settings: None,
@@ -347,7 +347,24 @@ impl Tui {
             );
         }
         if !problems.is_empty() {
-            self.send(Message::ConfigProblems(problems), Duration::ZERO);
+            self.send(config_problems(problems), Duration::ZERO);
+        }
+        self
+    }
+
+    /// The frontend reporting on the status line for a while the user's theme files or themes
+    /// it left out at start; the settings file's problems, given later, take their place (D-156).
+    #[must_use]
+    pub fn with_theme_problems(mut self, problems: &[ThemeProblem]) -> Self {
+        if !problems.is_empty() {
+            let problems = problems.iter().map(ToString::to_string).collect();
+            self.send(
+                Message::ConfigProblems(SettingsProblems {
+                    file: "tui-themes",
+                    problems,
+                }),
+                Duration::ZERO,
+            );
         }
         self
     }
@@ -580,7 +597,7 @@ impl Tui {
                 self.send(Message::Settings(SettingsInput::Open(settings)), now);
             }
             KeyAction::ChooseTheme => {
-                let names = BuiltIn::all().map(settings::theme_choice).collect();
+                let names = ThemeChoice::all().map(settings::theme_choice).collect();
                 let current = self.theme.position();
                 self.send(Message::OpenThemePicker { names, current }, now);
             }
@@ -661,7 +678,7 @@ impl Tui {
                     }
                 }
                 Effect::SetTheme(position) => {
-                    if let Some(theme) = BuiltIn::nth(position) {
+                    if let Some(theme) = ThemeChoice::nth(position) {
                         self.theme = theme;
                         self.keep_setting("theme", Some(theme.id().into()), now);
                     }
@@ -679,7 +696,7 @@ impl Tui {
             self.io.store_setting(file.clone(), key, value);
         } else {
             let problem = WriteError::NoFile.problem(key);
-            self.send(Message::ConfigProblems(vec![problem]), now);
+            self.send(config_problems(vec![problem]), now);
         }
     }
 
@@ -690,7 +707,7 @@ impl Tui {
         self.state
             .theme_picker()
             .and_then(|view| view.entries.get(view.selected).map(|entry| entry.value))
-            .and_then(BuiltIn::nth)
+            .and_then(ThemeChoice::nth)
             .or_else(|| self.previewed_theme())
             .unwrap_or(self.theme)
             .colors(self.colors, self.terminal_colors.as_ref())
@@ -1663,6 +1680,14 @@ struct FocusedPane {
     area: Rect,
     caret: Option<(u16, u16)>,
     block: Option<(u16, u16)>,
+}
+
+/// The message reporting the settings file's problems.
+fn config_problems(problems: Vec<String>) -> Message {
+    Message::ConfigProblems(SettingsProblems {
+        file: "config.toml",
+        problems,
+    })
 }
 
 /// Gives every cell of `buf` drawn in the terminal's own colors the theme's text color and

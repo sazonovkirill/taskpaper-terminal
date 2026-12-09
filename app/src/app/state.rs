@@ -205,6 +205,15 @@ pub enum Origin {
     Temporary,
 }
 
+/// The problems of one of the frontend's settings files (FR-SET-04, D-156).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SettingsProblems {
+    /// The file, or folder of files, as the status line names it, such as `config.toml`.
+    pub file: &'static str,
+    /// Each problem.
+    pub problems: Vec<String>,
+}
+
 /// A message the status line shows for a while.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Notice {
@@ -213,9 +222,10 @@ pub enum Notice {
         /// What the frontend reported.
         reason: String,
     },
-    /// The frontend's settings file has these problems: settings it ignored, or a setting
-    /// changed in the app it could not write, which holds for the session (FR-SET-04).
-    ConfigProblems(Vec<String>),
+    /// One of the frontend's settings files has these problems: settings it ignored, or a
+    /// setting changed in the app it could not write, which holds for the session (FR-SET-04);
+    /// or theme files it left out (D-156).
+    ConfigProblems(SettingsProblems),
     /// An edit was refused because the file is read-only (file-io.md §1).
     ReadOnly,
     /// Typing would have made a tag, which TaskPaper has no way to escape; tags are set with

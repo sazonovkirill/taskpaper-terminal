@@ -17,7 +17,7 @@ use super::{
     animation,
     effects::{self, BackupSettings, atomic},
     keymap::{BindingError, Keymap},
-    theme::{BuiltIn, IconSetting},
+    theme::{IconSetting, ThemeChoice},
 };
 use crate::{
     app::{Animations, Mode, SpecialView},
@@ -80,6 +80,14 @@ pub fn file(xdg_config_home: Option<OsString>, home: Option<PathBuf>) -> Option<
     effects::app_folder(xdg_config_home, home, ".config", "config.toml")
 }
 
+/// The settings folder every app shares: `$XDG_CONFIG_HOME`, or `~/.config` when that is unset
+/// or not absolute; also on macOS. Users' own themes are in its `tui-themes` folder (D-156).
+/// `None` when neither is known.
+#[must_use]
+pub fn folder(xdg_config_home: Option<OsString>, home: Option<PathBuf>) -> Option<PathBuf> {
+    effects::base_folder(xdg_config_home, home, ".config")
+}
+
 /// Something in the settings file that the app ignored (FR-SET-04).
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
 pub enum Problem {
@@ -134,7 +142,7 @@ pub struct Config {
     /// Which icons to draw, when the file says (`icons`, ui.md §7).
     pub(super) icons: Option<IconSetting>,
     /// The theme, when the file names one (`theme`, FR-UI-06).
-    pub(super) theme: Option<BuiltIn>,
+    pub(super) theme: Option<ThemeChoice>,
     /// Whether text wraps, when the file says (`word_wrap`, FR-UI-05).
     pub(super) wrap: Option<bool>,
     /// Whether the Navigator lists each special view the file says about (`sidebar_upcoming` and
@@ -289,13 +297,13 @@ impl Config {
         }
     }
 
-    /// Takes `theme` from `item`: the name of a built-in theme.
+    /// Takes `theme` from `item`: the name of a theme, built in or the user's own.
     fn read_theme(&mut self, item: &Item) {
-        match item.as_str().and_then(BuiltIn::named) {
+        match item.as_str().and_then(ThemeChoice::named) {
             Some(theme) => self.theme = Some(theme),
             None => self.problems.push(Problem::InvalidValue {
                 key: "theme".to_owned(),
-                expected: "a built-in theme's name, such as \"nord\"",
+                expected: "a theme's name, such as \"nord\"",
             }),
         }
     }
@@ -1161,7 +1169,7 @@ mod tests {
         fs::write(&path, "theme = \"nord\"\n")?;
         let config = load(&path, None);
         assert_eq!(config.problems(), []);
-        assert_eq!(config.theme, BuiltIn::named("nord"));
+        assert_eq!(config.theme, ThemeChoice::named("nord"));
         assert_eq!(config.file(), Some(path.as_path()));
         assert_eq!(read("", None).theme, None);
         assert_eq!(Config::default().file(), None);
@@ -1177,7 +1185,7 @@ mod tests {
                 config.problems(),
                 [Problem::InvalidValue {
                     key: "theme".into(),
-                    expected: "a built-in theme's name, such as \"nord\"",
+                    expected: "a theme's name, such as \"nord\"",
                 }],
                 "{text}"
             );

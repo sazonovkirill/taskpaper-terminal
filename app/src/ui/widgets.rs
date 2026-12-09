@@ -30,8 +30,8 @@ use super::{
 use crate::{
     app::{
         Access, Command, CommandMenuView, Conversion, DatePromptView, DiffLine, Editor, MenuRow,
-        NavigatorInput, Notice, PickerView, Row, SaveState, SpecialView, ViewGroup,
-        commands::Group,
+        NavigatorInput, Notice, PickerView, Row, SaveState, SettingsProblems, SpecialView,
+        ViewGroup, commands::Group,
     },
     document::{
         Attachment, BlockKind, DateTag, Document, Flag, ItemId, TagColor, blocks,
@@ -558,10 +558,9 @@ pub fn notice_span(
         Notice::BackupFailed { reason } => {
             Span::styled(format!("backup failed: {reason}"), warning_style)
         }
-        Notice::ConfigProblems(problems) => Span::styled(
-            format!("config.toml: {}", problems.join("; ")),
-            warning_style,
-        ),
+        Notice::ConfigProblems(SettingsProblems { file, problems }) => {
+            Span::styled(format!("{file}: {}", problems.join("; ")), warning_style)
+        }
         Notice::ReadOnly => Span::styled("cannot edit a read-only file", warning_style),
         Notice::TypedTag => Span::styled("Tags are set in Edit Node (e)", warning_style),
         Notice::TypedTagInNodeEditor => {
@@ -1905,12 +1904,12 @@ mod tests {
     use crate::{
         app::{Animations, Menu, Message, SelectionChange, State},
         document::format,
-        ui::theme::{BuiltIn, ColorSupport},
+        ui::theme::{ColorSupport, ThemeChoice},
     };
 
     /// The theme the widgets are drawn in: Terminal Dark, the default theme.
     pub(super) static THEME: LazyLock<Theme> =
-        LazyLock::new(|| BuiltIn::DEFAULT.colors(ColorSupport::Ansi, None));
+        LazyLock::new(|| ThemeChoice::DEFAULT.colors(ColorSupport::Ansi, None));
 
     const TODAY: Date = jiff::civil::date(2026, 10, 5);
 
@@ -2471,7 +2470,7 @@ mod tests {
     #[test]
     fn a_focused_colored_row_gets_a_brighter_tint_after_the_band() {
         // A truecolor theme, as the 16 colors have no brighter shade of a tint.
-        let theme = BuiltIn::named("nord")
+        let theme = ThemeChoice::named("nord")
             .unwrap()
             .colors(ColorSupport::TrueColor, None);
         let rows = State::new(format::parse("A:\n\t- a @green\n\t- b @green"), None)
@@ -3812,6 +3811,25 @@ mod tests {
         );
     }
 
+    // D-156
+    #[test]
+    fn the_status_line_names_the_settings_with_problems() {
+        for (file, problems, expected) in [
+            (
+                "config.toml",
+                vec!["a".to_owned(), "b".to_owned()],
+                "config.toml: a; b",
+            ),
+            ("tui-themes", vec!["a".to_owned()], "tui-themes: a"),
+        ] {
+            let notice = Notice::ConfigProblems(SettingsProblems { file, problems });
+            assert_eq!(
+                status(SaveState::Saved, Access::ReadWrite, false, Some(&notice)),
+                [plain(" · "), (expected.to_owned(), warning_style(&THEME))]
+            );
+        }
+    }
+
     // F-FILE-06
     #[test]
     fn the_file_status_marks_a_file_gone_from_disk_and_external_change_notices() {
@@ -3826,10 +3844,6 @@ mod tests {
         let copy = std::path::PathBuf::from("/b/c.taskpaper");
         for (notice, expected) in [
             (Notice::Reloaded, plain("Reloaded (changed on disk)")),
-            (
-                Notice::ConfigProblems(vec!["a".to_owned(), "b".to_owned()]),
-                ("config.toml: a; b".to_owned(), warning_style(&THEME)),
-            ),
             (
                 Notice::BlanksLifted,
                 plain("Empty lines at the end moved to the top level"),

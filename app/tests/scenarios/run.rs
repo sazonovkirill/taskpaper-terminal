@@ -51,6 +51,10 @@ pub fn run(scenario: &Scenario, binary: &Path, today: Date) -> Result<(), Failur
             std::fs::create_dir_all(config.join("taskpaper-terminal"))?;
             std::fs::write(config.join("taskpaper-terminal/config.toml"), settings)?;
         }
+        if let Some(themes) = &scenario.themes {
+            std::fs::create_dir_all(config.join("tui-themes"))?;
+            std::fs::write(config.join("tui-themes/themes.toml"), themes)?;
+        }
         Ok(())
     };
     prepare().map_err(|error| failure(0, error.to_string()))?;
