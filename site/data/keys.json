@@ -2001,6 +2001,16 @@
    "menu_only": false,
    "keys": [
     {
+     "label": "Space",
+     "presses": [
+      [
+       "Space"
+      ]
+     ],
+     "kitty": false,
+     "alt": false
+    },
+    {
      "label": "x",
      "presses": [
       [
@@ -2008,17 +2018,6 @@
       ]
      ],
      "kitty": false,
-     "alt": false
-    },
-    {
-     "label": "Ctrl+Enter",
-     "presses": [
-      [
-       "Ctrl",
-       "Enter"
-      ]
-     ],
-     "kitty": true,
      "alt": false
     }
    ]
@@ -3854,6 +3853,16 @@
    "menu_only": false,
    "keys": [
     {
+     "label": "Enter",
+     "presses": [
+      [
+       "Enter"
+      ]
+     ],
+     "kitty": false,
+     "alt": false
+    },
+    {
      "label": "Esc",
      "presses": [
       [
@@ -3876,14 +3885,26 @@
    "menu_only": false,
    "keys": [
     {
-     "label": "Enter",
+     "label": "Ctrl+Enter",
      "presses": [
       [
+       "Ctrl",
+       "Enter"
+      ]
+     ],
+     "kitty": true,
+     "alt": false
+    },
+    {
+     "label": "Alt+Enter",
+     "presses": [
+      [
+       "Alt",
        "Enter"
       ]
      ],
      "kitty": false,
-     "alt": false
+     "alt": true
     }
    ]
   },
@@ -7654,6 +7675,16 @@
       "panel": true,
       "keys": [
        {
+        "label": "Space",
+        "presses": [
+         [
+          "Space"
+         ]
+        ],
+        "kitty": false,
+        "alt": false
+       },
+       {
         "label": "x",
         "presses": [
          [
@@ -7661,17 +7692,6 @@
          ]
         ],
         "kitty": false,
-        "alt": false
-       },
-       {
-        "label": "Ctrl+Enter",
-        "presses": [
-         [
-          "Ctrl",
-          "Enter"
-         ]
-        ],
-        "kitty": true,
         "alt": false
        }
       ],
@@ -8836,6 +8856,16 @@
         "panel": true,
         "keys": [
          {
+          "label": "Enter",
+          "presses": [
+           [
+            "Enter"
+           ]
+          ],
+          "kitty": false,
+          "alt": false
+         },
+         {
           "label": "Esc",
           "presses": [
            [
@@ -8853,14 +8883,26 @@
         "panel": true,
         "keys": [
          {
-          "label": "Enter",
+          "label": "Ctrl+Enter",
           "presses": [
            [
+            "Ctrl",
+            "Enter"
+           ]
+          ],
+          "kitty": true,
+          "alt": false
+         },
+         {
+          "label": "Alt+Enter",
+          "presses": [
+           [
+            "Alt",
             "Enter"
            ]
           ],
           "kitty": false,
-          "alt": false
+          "alt": true
          }
         ],
         "typed": []

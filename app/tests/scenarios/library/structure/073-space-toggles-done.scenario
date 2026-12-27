@@ -1,0 +1,13 @@
+# Space completes the focused task, as x does (D-157).
+file <<END
+Errands:
+	- Post office
+	- Bank
+END
+keys j j <Space>
+quit
+saved <<END
+Errands:
+	- Post office
+	- Bank @done({today})
+END

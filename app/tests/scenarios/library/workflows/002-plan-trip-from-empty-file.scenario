@@ -5,15 +5,15 @@ file <<END
 END
 keys <Enter>
 type Trip to Japan:
-keys <Enter> <Tab>
+keys <A-Enter> <Tab>
 type Before we go
-keys <C-t> <C-t> <Enter>
+keys <C-t> <C-t> <A-Enter>
 type Book flights
-keys <Enter>
+keys <A-Enter>
 type Get a JR pass
-keys <Enter>
+keys <A-Enter>
 type Exchange money
-keys <Enter> <S-Tab>
+keys <A-Enter> <S-Tab>
 type Itinerary:
 keys <Esc>
 see ▌ Itinerary:
@@ -26,9 +26,9 @@ keys <Enter>
 see ▌     - Exchange money
 keys <Esc> G i
 type Day 1 Tokyo
-keys <Enter>
+keys <A-Enter>
 type Day 2 Kyoto
-keys <Enter>
+keys <A-Enter>
 type Day 3 Osaka
 keys <Esc> k k md
 see Due date

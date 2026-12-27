@@ -24,7 +24,7 @@ Every command has at least one key that works with classic reporting. A few comm
 
 | Kitty protocol only | Command | Works everywhere |
 |---|---|---|
-| `Ctrl+Enter` | Toggle Done | `x` |
+| `Ctrl+Enter` while editing | Stop Editing and Add Next Block | `Alt+Enter` |
 | `Ctrl+'` | Go Home | `gh` |
 | `Ctrl+M` | Move To | `gm` |
 | `Ctrl+,` / `Ctrl+.` | Focus Pane Left / Right | `Ctrl+W ←` / `Ctrl+W →` |
@@ -32,7 +32,7 @@ Every command has at least one key that works with classic reporting. A few comm
 
 ### Alt on macOS
 
-`Alt` keys need your terminal to send Option as Meta: "Use Option as Meta key" in Terminal.app, "Option sends Esc+" in iTerm2, with equivalents in Ghostty, kitty and WezTerm. The `?` panel reminds you until it has seen an `Alt` key. Every `Alt` key also has a route without `Alt`.
+`Alt` keys need your terminal to send Option as Meta: "Use Option as Meta key" in Terminal.app, "Option sends Esc+" in iTerm2, with equivalents in Ghostty, kitty and WezTerm. The `?` panel reminds you until it has seen an `Alt` key. Every `Alt` key also has a route without `Alt`; for `Alt+Enter` while editing, that is `Enter`, then `o`.
 
 In text fields, tpt also takes the keys of iTerm2's **Natural Text Editing** preset: `Option+←`/`→` move by word, `Cmd+←`/`→` go to the start and end, and `Option+Backspace`, `Cmd+Backspace` and `Option+Delete` delete a word or to the start, as on the Mac.
 
@@ -45,6 +45,7 @@ Some terminals and desktops keep certain keys for themselves. Each such key has 
 | `Ctrl+↓` / `Ctrl+↑` | macOS Mission Control | `gj` / `gk` |
 | `Ctrl+←` / `Ctrl+→` while editing | macOS Spaces | `Alt+b` / `Alt+f` |
 | `Alt+Enter` in the Navigator and finders | Windows Terminal, WezTerm | `Ctrl+T` |
+| `Alt+Enter` while editing | Windows Terminal, WezTerm | `Enter`, then `o` |
 | `Ctrl+V` in the Navigator and finders | Windows Terminal | `Ctrl+T` |
 | `Ctrl+Shift+←` / `Ctrl+Shift+→` | kitty, WezTerm | `Ctrl+W ←` / `Ctrl+W →`, `Ctrl+W h` / `Ctrl+W l` |
 | `Alt` with arrows | Windows Terminal | `H` / `L`, `K` / `J` |
@@ -70,7 +71,7 @@ With blocks selected, `o` and `a` go by the last selected block, `O` and `A` by 
 
 ## Edit mode
 
-`Enter` edits the focused block, with the caret at the end of its text. It is the only key that does. `Esc` goes back to navigate mode. Editing happens in place: the block keeps its indentation, its neighbors and the scroll position. Only the focused pane can be in edit mode, and moving to another pane ends it.
+`Enter` edits the focused block, with the caret at the end of its text. It is the only key that does. `Enter` or `Esc` goes back to navigate mode. Editing happens in place: the block keeps its indentation, its neighbors and the scroll position. Only the focused pane can be in edit mode, and moving to another pane ends it.
 
 You edit the block's visible text:
 
@@ -85,7 +86,8 @@ A block is always one line: no key breaks it. Pasting text of several lines ends
 
 | Key | While editing |
 |---|---|
-| `Enter` | Stop editing and add the next block, as a first child when the block has visible children |
+| `Enter` | Stop editing, as `Esc` does |
+| `Ctrl+Enter`, `Alt+Enter` | Stop editing and add the next block, as a first child when the block has visible children |
 | `↑` / `↓` | Stop editing and edit the previous / next visible block, at the same column |
 | `Tab` / `Shift+Tab` | Indent / outdent the block and keep editing |
 | `Backspace` in an empty block | Delete it and edit the previous block, unless it has children or is the first row |

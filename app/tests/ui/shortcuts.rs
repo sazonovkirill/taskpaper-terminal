@@ -116,8 +116,8 @@ fn the_panel_lists_edit_modes_bindings_while_editing() {
         [
             "│Shortcuts",
             "│ Editing",
-            "│  Stop Editing             Esc",
-            "│  Stop Editing and Add … Enter",
+            "│  Stop Editing      Enter, Esc",
+            "│  Stop … Ctrl+Enter, Alt+Enter",
             "│  Edit Previous Block        ↑",
             "│  Edit Next Block            ↓",
             "│  Command Menu               /",
@@ -299,8 +299,8 @@ fn the_panel_reopens_at_the_top_and_names_no_keys_while_editing() {
         right_of(&mut app, 28)[1..7],
         [
             "│ Editing",
-            "│  Stop Editing             Esc",
-            "│  Stop Editing and Add … Enter",
+            "│  Stop Editing      Enter, Esc",
+            "│  Stop … Ctrl+Enter, Alt+Enter",
             "│  Edit Previous Block        ↑",
             "│  Edit Next Block            ↓",
             "│ ↓ more",
@@ -320,7 +320,7 @@ fn starting_to_edit_shows_the_edit_list_from_its_top() {
     app.press(KeyCode::Enter, KeyModifiers::NONE);
     assert_eq!(
         right_of(&mut app, 28)[1..3],
-        ["│ Editing", "│  Stop Editing             Esc"]
+        ["│ Editing", "│  Stop Editing      Enter, Esc"]
     );
 }
 

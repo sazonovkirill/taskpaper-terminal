@@ -56,18 +56,32 @@ fn enter_edits_a_task_in_place_and_esc_returns_with_it_renamed_and_saved() {
     assert_eq!(focused_rows(&mut app), ["  - Bread"], "keys navigate again");
 }
 
-// FR-MODE-01, FR-MODE-04
+// FR-MODE-01, FR-MODE-04, D-157
 #[test]
-fn home_moves_the_caret_to_the_start_and_enter_ends_editing_with_a_new_block() {
+fn home_moves_the_caret_to_the_start_and_ctrl_enter_ends_editing_with_a_new_block() {
     let mut app = Harness::open("groceries.taskpaper", 50, 10);
     app.type_keys("j");
     press(&mut app, KeyCode::Enter, 1);
     press(&mut app, KeyCode::Home, 1);
     assert_caret(&mut app, 6, 3);
     app.type_keys("Soy ");
-    press(&mut app, KeyCode::Enter, 1);
+    app.press(KeyCode::Enter, KeyModifiers::CONTROL);
     assert!(status_line(&mut app).starts_with(EDIT));
     assert_eq!(outline_rows(&mut app)[1..3], ["  - Soy Milk", "  -"]);
+}
+
+// FR-MODE-01, D-157
+#[test]
+fn enter_ends_editing_without_a_new_block() {
+    let mut app = Harness::open("groceries.taskpaper", 50, 10);
+    app.type_keys("j");
+    press(&mut app, KeyCode::Enter, 1);
+    app.type_keys("!");
+    let rows = outline_rows(&mut app);
+    press(&mut app, KeyCode::Enter, 1);
+    assert!(!status_line(&mut app).starts_with(EDIT));
+    assert_eq!(outline_rows(&mut app), rows);
+    assert_eq!(focused_rows(&mut app), ["  - Milk!"]);
 }
 
 // FR-MODE-03
@@ -314,7 +328,6 @@ fn no_key_breaks_a_line_in_edit_mode() {
     let mut app = Harness::with_text("Ideas\n- t\n", 40, 6);
     press(&mut app, KeyCode::Enter, 1);
     app.press(KeyCode::Enter, KeyModifiers::SHIFT);
-    app.press(KeyCode::Enter, KeyModifiers::ALT);
     app.press(KeyCode::Char('j'), KeyModifiers::CONTROL);
     app.type_keys("!");
     assert!(status_line(&mut app).starts_with(EDIT));

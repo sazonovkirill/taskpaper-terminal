@@ -5,7 +5,7 @@ END
 see Milk
 keys o
 type Bread
-keys <Enter>
+keys <A-Enter>
 type Butter
 keys <Esc> z
 hide Butter

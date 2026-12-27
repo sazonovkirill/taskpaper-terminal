@@ -1,12 +1,12 @@
-# Pressing Enter at the end of a task opens a new task below, so an errand list is typed in one go.
+# Pressing Alt+Enter (Ctrl+Enter with the kitty protocol) at the end of a task opens a new task below, so an errand list is typed in one go (D-157).
 file <<END
 Errands:
 	- Post office
 END
 see Post office
-keys j <Enter> <Enter>
+keys j <Enter> <A-Enter>
 type Bank
-keys <Enter>
+keys <A-Enter>
 type Pharmacy
 keys <Esc>
 see - Pharmacy

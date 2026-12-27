@@ -1759,14 +1759,15 @@ mod tests {
         check(KeyCode::Char('u'), KeyModifiers::CONTROL, up);
     }
 
-    // FR-DONE-01, FR-OPS-08
+    // FR-DONE-01, FR-OPS-08, D-157
     #[test]
     fn editing_keys_complete_undo_and_redo() {
         let none = KeyModifiers::NONE;
         let ctrl = KeyModifiers::CONTROL;
         let done = Some(&Message::ToggleDone { today: TODAY });
         check(KeyCode::Char('x'), none, done);
-        check(KeyCode::Enter, ctrl, done);
+        check(KeyCode::Char(' '), none, done);
+        check(KeyCode::Enter, ctrl, None);
         check(KeyCode::Char('z'), none, Some(&Message::Undo));
         check(KeyCode::Char('z'), ctrl, Some(&Message::Undo));
         check(
@@ -1914,15 +1915,19 @@ mod tests {
         check_editing(KeyCode::Char('y'), KeyModifiers::CONTROL, redo);
     }
 
-    // D-132: Space no longer folds, the `Alt` keys of zooming are gone, `Alt+←` and `Alt+→` go
-    // back and forward in place of `Alt+Shift+←` and `Alt+Shift+→`, and `|` toggles the
-    // Navigator, whether or not the kitty protocol reports it with `Shift`.
+    // D-132: Space no longer folds (D-157 gives it Toggle Done), the `Alt` keys of zooming are
+    // gone, `Alt+←` and `Alt+→` go back and forward in place of `Alt+Shift+←` and `Alt+Shift+→`,
+    // and `|` toggles the Navigator, whether or not the kitty protocol reports it with `Shift`.
     #[test]
     fn the_owners_key_table_of_2026_10_16() {
         let none = KeyModifiers::NONE;
         let alt = KeyModifiers::ALT;
         let alt_shift = alt | KeyModifiers::SHIFT;
-        check(KeyCode::Char(' '), none, None);
+        check(
+            KeyCode::Char(' '),
+            none,
+            Some(&Message::ToggleDone { today: TODAY }),
+        );
         check(KeyCode::Char('\''), none, Some(&Message::ToggleFold));
         for code in [KeyCode::Char('l'), KeyCode::Char('h')] {
             check(code, alt, None);
@@ -2302,6 +2307,8 @@ mod tests {
     // D-42, FR-KEY-03, keybindings.md §1: every command bound to a key only the kitty protocol
     // reports also has a classic variant, which legacy reporting sends and is not an `Alt` key,
     // and the kitty-only keys are the ones keybindings.md §1 lists with their classic variants.
+    // Adding the next block from edit mode is the exception (D-157): its classic variant is
+    // `Alt+Enter`, and without `Alt`, `Enter` then `o` does it in two commands.
     #[test]
     fn every_kitty_only_binding_has_a_classic_variant_beside_it() {
         let bindings = REGISTRY
@@ -2314,9 +2321,11 @@ mod tests {
                 .iter()
                 .map(|keys| parse_sequence(keys).expect("registry keys parse"))
                 .collect();
+            let alt_allowed = matches!(command, Command::NewNext);
             let classic = sequences.iter().any(|sequence| {
                 sequence.iter().all(|&(modifiers, code)| {
-                    !kitty_only((modifiers, code)) && !modifiers.contains(KeyModifiers::ALT)
+                    !kitty_only((modifiers, code))
+                        && (alt_allowed || !modifiers.contains(KeyModifiers::ALT))
                 })
             });
             for (keys, sequence) in keys.iter().zip(&sequences) {
@@ -2407,13 +2416,14 @@ mod tests {
     // keybindings.md §6, D-42: every bound command, and opening a choice in a new pane from Go to
     // Symbol, has a sequence of keys that both key reportings send and no common terminal takes
     // for itself, since a terminal that takes a key may not speak the kitty protocol. Pasting is
-    // the exception: a terminal that takes `Ctrl+V` pastes the clipboard itself, which the app
-    // takes as pasted text.
+    // an exception: a terminal that takes `Ctrl+V` pastes the clipboard itself, which the app
+    // takes as pasted text. Adding the next block from edit mode is the other (D-157): where
+    // `Alt+Enter` is taken, `Enter` then `o` does it in two commands.
     #[test]
     fn every_command_has_keys_no_common_terminal_takes() {
         let bindings = REGISTRY
             .iter()
-            .filter(|entry| !matches!(entry.command, Command::Paste(_)))
+            .filter(|entry| !matches!(entry.command, Command::Paste(_) | Command::NewNext))
             .map(|entry| (format!("{:?} {:?}", entry.command, entry.mode), entry.keys))
             .chain(
                 NAVIGATOR
@@ -2512,9 +2522,9 @@ mod tests {
         check_editing(KeyCode::F(1), none, None);
     }
 
-    // FR-MODE-01, FR-MODE-04, FR-OPS-02, D-43
+    // FR-MODE-01, FR-MODE-04, FR-OPS-02, D-43, D-157
     #[test]
-    fn esc_stops_editing_enter_adds_the_next_block_tab_indents_and_ctrl_q_quits() {
+    fn enter_and_esc_stop_editing_ctrl_enter_adds_the_next_block_tab_indents_and_ctrl_q_quits() {
         let none = KeyModifiers::NONE;
         check_editing(KeyCode::Tab, none, Some(&Message::Indent));
         check_editing(
@@ -2524,10 +2534,11 @@ mod tests {
         );
         check_editing(KeyCode::Char('j'), KeyModifiers::ALT, None);
         check_editing(KeyCode::Esc, none, Some(&Message::StopEditing));
-        check_editing(KeyCode::Enter, none, Some(&Message::NewNext));
-        for modifiers in [KeyModifiers::SHIFT, KeyModifiers::ALT] {
-            check_editing(KeyCode::Enter, modifiers, None);
+        check_editing(KeyCode::Enter, none, Some(&Message::StopEditing));
+        for modifiers in [KeyModifiers::CONTROL, KeyModifiers::ALT] {
+            check_editing(KeyCode::Enter, modifiers, Some(&Message::NewNext));
         }
+        check_editing(KeyCode::Enter, KeyModifiers::SHIFT, None);
         check_editing(KeyCode::Char('j'), KeyModifiers::CONTROL, None);
         check_editing(
             KeyCode::Char('t'),
@@ -4135,7 +4146,7 @@ mod tests {
         );
         assert_eq!(
             keymap.labels(Command::ToggleDone, Mode::Navigate),
-            "Ctrl+D, Ctrl+Enter"
+            "Ctrl+D, Space"
         );
         assert_eq!(keymap.labels(Command::PageDown, Mode::Navigate), "PgDn");
         assert_eq!(keymap.labels(Command::FocusNext, Mode::Navigate), "↓");
@@ -4328,7 +4339,10 @@ mod tests {
             "Ctrl+P, :"
         );
         assert_eq!(keymap.labels(Command::Count, Mode::Navigate), "");
-        assert_eq!(keymap.labels(Command::StopEditing, Mode::Edit), "Esc");
+        assert_eq!(
+            keymap.labels(Command::StopEditing, Mode::Edit),
+            "Enter, Esc"
+        );
         assert_eq!(keymap.labels(Command::StopEditing, Mode::Navigate), "");
         assert_eq!(label("fx"), None, "only a number makes a function key");
     }

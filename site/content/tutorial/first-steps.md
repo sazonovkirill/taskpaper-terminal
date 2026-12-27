@@ -45,13 +45,13 @@ Water the plants
 
 Added next to a task, the new line is a task too, with its dash already there. The status line now says `EDIT`.
 
-Press <kbd>Enter</kbd> to finish this line and start the next one. Type "Take out the recycling", then press <kbd>Esc</kbd> to go back to navigate mode.
+Press <kbd>Ctrl+Enter</kbd> to finish this line and start the next one (<kbd>Alt+Enter</kbd> if your terminal doesn't send <kbd>Ctrl+Enter</kbd>). Type "Take out the recycling", then press <kbd>Enter</kbd> or <kbd>Esc</kbd> to finish and go back to navigate mode.
 
 {{ shot(src="tutorial/first-steps", alt="tpt showing the sample outline, with a new task, Water the plants, being typed in the INBOX project", caption="Typing a new task in edit mode. The status line says EDIT.") }}
 
 ## Change a line
 
-To edit a line that's already there, move to it and press <kbd>Enter</kbd>. The caret goes to the end. Go back to "Water the plants", press <kbd>Enter</kbd>, type " on the balcony" and press <kbd>Esc</kbd>.
+To edit a line that's already there, move to it and press <kbd>Enter</kbd>. The caret goes to the end. Go back to "Water the plants", press <kbd>Enter</kbd>, type " on the balcony" and press <kbd>Enter</kbd>.
 
 ## Undo, and saving
 

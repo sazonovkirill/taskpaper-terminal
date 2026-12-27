@@ -309,7 +309,7 @@ pub const REGISTRY: &[Entry] = &[
     ),
     entry!(Command::Undo, Mode::Navigate, &["z", "u", "ctrl+z"]),
     entry!(Command::Redo, Mode::Navigate, &["Z", "ctrl+y", "ctrl+r"]),
-    entry!(Command::ToggleDone, Mode::Navigate, &["x", "ctrl+enter"]),
+    entry!(Command::ToggleDone, Mode::Navigate, &["space", "x"]),
     entry!(
         Command::ChangeDate(DateTag::Start, DateChange::Today),
         Mode::Navigate,
@@ -526,8 +526,8 @@ pub const REGISTRY: &[Entry] = &[
         &["ctrl+w >", "alt+shift+l"],
     ),
     entry!(Command::Quit, Mode::Edit, &["ctrl+q"]),
-    entry!(Command::StopEditing, Mode::Edit, &["esc"]),
-    entry!(Command::NewNext, Mode::Edit, &["enter"]),
+    entry!(Command::StopEditing, Mode::Edit, &["enter", "esc"]),
+    entry!(Command::NewNext, Mode::Edit, &["ctrl+enter", "alt+enter"]),
     entry!(Command::EditPrevious, Mode::Edit, &["up"]),
     entry!(Command::EditNext, Mode::Edit, &["down"]),
     entry!(Command::OpenCommandMenu, Mode::Edit, &["/"]),
@@ -913,7 +913,7 @@ mod tests {
         );
         let edit = shortcuts(Mode::Edit);
         let (_, editing) = &edit[0];
-        assert_eq!(editing[0].keys, ["esc"], "edit mode's own keys");
+        assert_eq!(editing[0].keys, ["enter", "esc"], "edit mode's own keys");
         let (_, zoom) = &shortcuts(Mode::Navigate)[2];
         assert_eq!(zoom[2].keys, ["ctrl+'", "g h"], "Go Home");
         let (_, view) = &shortcuts(Mode::Navigate)[7];

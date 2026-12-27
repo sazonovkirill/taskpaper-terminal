@@ -4,11 +4,11 @@ Project:
 	- Write draft
 END
 see Write draft
-keys j <Enter> <Enter>
+keys j <Enter> <A-Enter>
 type Outline
 keys <Tab>
 type  first
-keys <Enter>
+keys <A-Enter>
 type Review
 keys <S-Tab> <Esc>
 see - Review

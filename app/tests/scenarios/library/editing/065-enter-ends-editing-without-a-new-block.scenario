@@ -1,0 +1,15 @@
+# Enter ends editing and adds no block, so after a quick fix x completes the same task (D-157).
+file <<END
+Errands:
+	- Post office
+	- Bank
+END
+keys j <Enter>
+type  today
+keys <Enter> x
+quit
+saved <<END
+Errands:
+	- Post office today @done({today})
+	- Bank
+END

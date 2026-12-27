@@ -10,7 +10,7 @@ Covers FR-KEY, FR-MODE-01 and N-PORT-03. Navigate mode is vi-inspired with arrow
 
   | Kitty variant | Command | Classic variant |
   |---|---|---|
-  | `Ctrl+Enter` | Toggle done | `x` |
+  | `Ctrl+Enter` (edit mode) | End editing and create the next block | `Alt+Enter`, the one classic variant that is an `Alt` key, `Enter` then `o` without `Alt` (legacy sends `Ctrl+Enter` as `Enter`, which ends editing; D-157) |
   | `Ctrl+'` | Go home | `gh` (legacy sends a plain `'`, which toggles the fold) |
   | `Ctrl+M` | Move to… | `gm` (legacy sends `Enter`, which edits; D-131) |
   | `Ctrl+,` / `Ctrl+.` | Focus the pane left / right | `Ctrl+W ←` / `Ctrl+W →` (legacy sends a plain `,` or `.`, which zoom out and in, or nothing; D-147) |
@@ -47,7 +47,7 @@ Fold state lives in memory only and is not saved (D-26); a file opens fully expa
 
 | Command | Keys |
 |---|---|
-| Toggle fold | `'` (`Space` is unbound, D-132) |
+| Toggle fold | `'` (`Space` toggles done, D-157) |
 | Toggle fold of the whole subtree | `"` |
 | Expand / collapse all blocks by one level | `=` / `-` |
 | Expand / collapse all | `+` / `_` |
@@ -110,7 +110,7 @@ The `t` prefix of earlier drafts is gone because `t` now sets the start date. Co
 
 | Command | Keys |
 |---|---|
-| Toggle done | `x`, `Ctrl+Enter` |
+| Toggle done | `Space`, `x` (`Ctrl+Enter` is unbound in navigate mode, D-157) |
 | Start date today / tomorrow | `t` / `w` (`w` was `y`, D-53) |
 | Due date today / tomorrow | `T` / `W` (`W` was `Y`, D-53) |
 | Start date one day earlier / later | `[` / `]` |
@@ -165,8 +165,8 @@ Standard text keys as listed in [editing.md §2](editing.md#2-edit-mode), plus:
 
 | Command | Keys |
 |---|---|
-| End editing | `Esc` |
-| End editing and create the next block | `Enter` |
+| End editing | `Enter`, `Esc` (D-157) |
+| End editing and create the next block | `Ctrl+Enter`, `Alt+Enter` (D-157) |
 | End editing and edit the previous / next visible block, at the same column (D-43) | `↑` / `↓` |
 | Select to the start / end of the text | `Shift+↑` / `Shift+↓` |
 | Open the command menu of the block's commands (D-50, [editing.md §2.3](editing.md#23-command-menu)) | `/` |
@@ -216,13 +216,13 @@ Standard text keys as listed in [editing.md §2](editing.md#2-edit-mode), plus:
 
 Every binding must be verified in the terminals listed in N-PORT-01, including Windows Terminal (FR-KEY-03), with and without the kitty protocol and inside tmux, before the keymap is accepted. Bindings that a common terminal or desktop environment swallows get a different key; the results are recorded in this file.
 
-Keys that common terminals, multiplexers and desktops take for themselves by default, and the route beside each that they leave alone (D-90). The terminals checked are macOS Terminal, iTerm2, Ghostty, kitty, WezTerm, Alacritty, GNOME Terminal and Windows Terminal, and tmux inside them; a key not listed here reaches the app in all of them. Every command keeps a route that no listed program takes and both key reportings send (D-42), except pasting, where a terminal that takes `Ctrl+V` pastes the clipboard itself as pasted text, which the app takes the same way.
+Keys that common terminals, multiplexers and desktops take for themselves by default, and the route beside each that they leave alone (D-90). The terminals checked are macOS Terminal, iTerm2, Ghostty, kitty, WezTerm, Alacritty, GNOME Terminal and Windows Terminal, and tmux inside them; a key not listed here reaches the app in all of them. Every command keeps a route that no listed program takes and both key reportings send (D-42), except pasting, where a terminal that takes `Ctrl+V` pastes the clipboard itself as pasted text, which the app takes the same way, and ending editing to create the next block, whose keys are `Ctrl+Enter` and `Alt+Enter` alone, where `Enter` then `o` does the same in two commands (D-157).
 
 | Key | Taken by | Route beside it |
 |---|---|---|
 | `Ctrl+↓` / `Ctrl+↑` (siblings) | macOS: Mission Control and application windows | `gj` / `gk` |
 | `Ctrl+←` / `Ctrl+→` (words, edit mode) | macOS: switching Spaces | `Alt+B` / `Alt+F` |
-| `Alt+Enter` (new pane from the Navigator and Go to Symbol) | Windows Terminal and WezTerm: full screen | `Ctrl+T` |
+| `Alt+Enter` (new pane from the Navigator and Go to Symbol; end editing and create the next block) | Windows Terminal and WezTerm: full screen | `Ctrl+T`; in edit mode, `Enter` then `o` (D-157) |
 | `Ctrl+V` (new pane from the Navigator and Go to Symbol; paste) | Windows Terminal: paste | `Ctrl+T`; paste arrives as pasted text |
 | `Ctrl+Shift+←` / `Ctrl+Shift+→` (pane left / right; select a word in edit mode) | kitty: tabs; WezTerm: panes | `Ctrl+W ←` / `Ctrl+W →`, `Ctrl+W h` / `Ctrl+W l`; in edit mode, `Shift+←` / `Shift+→` |
 | `Alt+←` / `Alt+→` (back / forward), `Alt+↑` / `Alt+↓` (move up / down) | Windows Terminal, between its own split panes | `H` / `L`, `K` / `J` |

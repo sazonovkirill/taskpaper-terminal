@@ -1,4 +1,4 @@
-# Enter at the end of a block with visible children adds its first child; on a collapsed one it adds a sibling after it.
+# Alt+Enter at the end of a block with visible children adds its first child; on a collapsed one it adds a sibling after it.
 file <<END
 Meeting notes:
 	- Agenda
@@ -6,9 +6,9 @@ Meeting notes:
 Next:
 END
 see Agenda
-keys <Enter> <Enter>
+keys <Enter> <A-Enter>
 type Decisions
-keys <Esc> k ' <Enter> <Enter>
+keys <Esc> k ' <Enter> <A-Enter>
 type After
 keys <Esc>
 see After

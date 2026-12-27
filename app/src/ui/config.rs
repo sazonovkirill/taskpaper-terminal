@@ -645,7 +645,7 @@ mod tests {
         assert_eq!(config.problems(), []);
         assert_eq!(
             config.keymap.labels(Command::ToggleDone, Mode::Navigate),
-            "Ctrl+Enter"
+            "Space"
         );
         Ok(())
     }
@@ -680,7 +680,7 @@ mod tests {
         ));
         assert_eq!(
             config.keymap.labels(Command::ToggleDone, Mode::Navigate),
-            "x, Ctrl+Enter",
+            "Space, x",
             "nothing of the file applies"
         );
     }
@@ -712,7 +712,7 @@ mod tests {
         );
         assert_eq!(
             config.keymap.labels(Command::ToggleDone, Mode::Navigate),
-            "Ctrl+D, x, Ctrl+Enter"
+            "Ctrl+D, Space, x"
         );
         let config = read("keymap = 1\n", None);
         assert_eq!(
@@ -769,10 +769,7 @@ mod tests {
             keymap.labels(Command::MoveUp, Mode::Navigate),
             "Alt+Shift+↑, K, Alt+k, Alt+↑"
         );
-        assert_eq!(
-            keymap.labels(Command::ToggleDone, Mode::Navigate),
-            "Ctrl+Enter"
-        );
+        assert_eq!(keymap.labels(Command::ToggleDone, Mode::Navigate), "Space");
         assert_eq!(
             keymap.labels(Command::GoHome, Mode::Navigate),
             "ggg, Ctrl+', gh"

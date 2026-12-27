@@ -1,0 +1,13 @@
+# ' collapses and expands the focused block.
+file <<END
+Movies:
+	- Alien
+	- Heat
+Books
+END
+keys '
+see Movies: ▸ 2
+hide Alien
+keys '
+see - Heat
+quit

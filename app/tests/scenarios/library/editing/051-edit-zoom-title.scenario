@@ -1,4 +1,4 @@
-# While zoomed into a project, Up from its first child edits the title row, and Enter there adds a first child.
+# While zoomed into a project, Up from its first child edits the title row, and Alt+Enter there adds a first child (D-157).
 file <<END
 Work:
 	- Agenda
@@ -8,7 +8,7 @@ END
 see Agenda
 keys . <Enter> <Up> <End> <BS>
 type  stuff:
-keys <Enter>
+keys <A-Enter>
 type Kickoff
 keys <Esc>
 see Work stuff

@@ -6,15 +6,15 @@ Meetings:
 END
 keys G # o
 type Planning 8 Oct
-keys <Enter> <Tab>
+keys <A-Enter> <Tab>
 type Attendees: Ann, Bob
-keys <Enter>
+keys <A-Enter>
 type Decision ship on Friday
-keys <C-b> <Enter>
+keys <C-b> <A-Enter>
 type - Ann writes the notes
-keys <Enter> <Tab>
+keys <A-Enter> <Tab>
 type by Monday
-keys <Enter> <S-Tab> <S-Tab>
+keys <A-Enter> <S-Tab> <S-Tab>
 type Next steps
 keys <Esc>
 see ▌   - Next steps

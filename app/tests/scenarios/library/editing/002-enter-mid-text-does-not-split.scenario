@@ -1,9 +1,9 @@
-# Enter with the caret in the middle of a task ends editing without splitting the line and opens an empty task below.
+# Alt+Enter with the caret in the middle of a task ends editing without splitting the line and opens an empty task below (D-157).
 file <<END
 - Renew passport
 END
 see Renew passport
-keys <Enter> <Left> <Left> <Left> <Enter>
+keys <Enter> <Left> <Left> <Left> <A-Enter>
 type Book photo booth
 keys <Esc>
 quit

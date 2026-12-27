@@ -110,11 +110,11 @@ fn with_done_blocks_hidden_indent_and_alt_j_k_pass_over_them() {
 
 // FR-DONE-02, editing.md §3
 #[test]
-fn enter_on_a_block_whose_children_are_all_hidden_adds_its_next_sibling() {
+fn ctrl_enter_on_a_block_whose_children_are_all_hidden_adds_its_next_sibling() {
     let mut app = Harness::with_text("- Pack\n\t- Socks @done\n- Leave\n", 30, 10);
     app.type_keys("gc");
     app.press(KeyCode::Enter, KeyModifiers::NONE);
-    app.press(KeyCode::Enter, KeyModifiers::NONE);
+    app.press(KeyCode::Enter, KeyModifiers::CONTROL);
     app.type_keys("Shoes");
     app.press(KeyCode::Esc, KeyModifiers::NONE);
     assert_eq!(shown(&mut app), ["- Pack", "- Shoes", "- Leave"]);

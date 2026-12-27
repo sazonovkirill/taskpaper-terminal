@@ -1,4 +1,4 @@
-# Zooming into a note with no children and pressing Enter twice on its title, then o on the title, adds its first children inside the zoom rather than beside it.
+# Zooming into a note with no children and pressing Enter then Alt+Enter on its title, then o on the title, adds its first children inside the zoom rather than beside it.
 file <<END
 Work:
 	- Report
@@ -7,7 +7,7 @@ Work:
 END
 keys j j .
 see 󰋜 › Work › Report › Draft due Friday
-keys <Enter> <Enter>
+keys <Enter> <A-Enter>
 type sub
 keys <Esc> gg o
 type o-sub

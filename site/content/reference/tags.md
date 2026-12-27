@@ -26,7 +26,7 @@ Every command below acts on the [selected blocks](@/reference/structure.md#selec
 
 ## Done
 
-`x` marks a block done, adding `@done` with today's date. On blocks that are all done already, it removes `@done`. With the kitty protocol, `Ctrl+Enter` does the same.
+`x` or `Space` marks a block done, adding `@done` with today's date. On blocks that are all done already, it removes `@done`.
 
 Any block can be done, not only tasks. A done block keeps its type, and is dimmed and struck through; a done task's `-` becomes `✔`. Everything inside a done block, at any depth, is dimmed too, but not struck through, since only the done block carries `@done`.
 

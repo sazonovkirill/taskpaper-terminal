@@ -5,7 +5,7 @@ use std::{fs, os::unix::fs::PermissionsExt as _, time::Duration};
 use crossterm::event::{KeyCode, KeyModifiers};
 use ratatui::{buffer::Buffer, style::Modifier};
 
-use crate::support::{Harness, line, outline_line, outline_rows};
+use crate::support::{EDIT, Harness, line, outline_line, outline_rows};
 
 const GROCERIES: &str = "Groceries: @home\n\t- Milk\n\t- Bread\n\t\tWholegrain if they have it.\n\tDairy:\n\t\t- Cheese\nNotes about the week.\n";
 
@@ -113,13 +113,15 @@ fn ctrl_z_and_ctrl_y_undo_and_redo() {
     assert_eq!(outline_rows(&mut app)[1], "  ✔ Milk");
 }
 
-// FR-DONE-01
+// FR-DONE-01, D-157
 #[test]
-fn ctrl_enter_completes_the_focused_block() {
+fn space_completes_the_focused_block_and_ctrl_enter_does_nothing() {
     let mut app = Harness::open("groceries.taskpaper", 50, 10);
-    app.type_keys("j");
+    app.type_keys("j ");
+    assert_eq!(outline_rows(&mut app)[1], "  ✔ Milk");
     app.press(KeyCode::Enter, KeyModifiers::CONTROL);
     assert_eq!(outline_rows(&mut app)[1], "  ✔ Milk");
+    assert!(!status_line(&mut app).starts_with(EDIT), "still navigating");
 }
 
 // file-io.md §1

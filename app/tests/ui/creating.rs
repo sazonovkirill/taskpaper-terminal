@@ -35,9 +35,9 @@ fn assert_caret(app: &mut Harness, x: u16, y: u16) {
     app.terminal.backend_mut().assert_cursor_position((x, y));
 }
 
-// FR-MODE-04, FR-DOC-02, OQ-03, D-136
+// FR-MODE-04, FR-DOC-02, OQ-03, D-136, D-157
 #[test]
-fn a_new_list_is_written_from_scratch_with_o_enter_and_backspace() {
+fn a_new_list_is_written_from_scratch_with_o_ctrl_enter_alt_enter_and_backspace() {
     let mut app = Harness::with_text("", 40, 8);
     app.settle();
     app.type_keys("o");
@@ -46,11 +46,11 @@ fn a_new_list_is_written_from_scratch_with_o_enter_and_backspace() {
         "o adds the block at once (D-136)"
     );
     app.type_keys("Trip:");
-    press(&mut app, KeyCode::Enter, 1);
+    app.press(KeyCode::Enter, KeyModifiers::CONTROL);
     app.type_keys("- Book flights");
-    press(&mut app, KeyCode::Enter, 1);
+    app.press(KeyCode::Enter, KeyModifiers::ALT);
     app.type_keys("Pack");
-    press(&mut app, KeyCode::Enter, 1);
+    app.press(KeyCode::Enter, KeyModifiers::CONTROL);
     press(&mut app, KeyCode::Backspace, 2);
     assert_caret(&mut app, 8, 4);
     press(&mut app, KeyCode::Esc, 1);

@@ -484,7 +484,7 @@ fn a_pane_is_never_wider_than_the_room_left_by_the_shortcuts_panel() {
     app.press(KeyCode::Enter, KeyModifiers::NONE);
     assert_eq!(
         screen(&mut app)[2],
-        "▌ Work:                                         │  Stop Editing             Esc",
+        "▌ Work:                                         │  Stop Editing      Enter, Esc",
         "the one pane takes the 48 columns left of the panel"
     );
     app.terminal.backend_mut().assert_cursor_position((6, 2));

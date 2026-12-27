@@ -106,7 +106,7 @@ fn g_question_mark_opens_the_keymap_over_every_pane_with_all_bindings_in_columns
         ("Keymap", "g?, F1"),
         ("Toggle Section", "S"),
         ("Focus Pane 9", "Alt+9, g9"),
-        ("Stop Editing and Add Next Block", "Enter"),
+        ("Stop Editing and Add Next Block", "Ctrl+Enter, Alt+Enter"),
         ("Add Comment", "a"),
         ("Reset", "r"),
         ("Complete Folder", "Tab"),
@@ -194,7 +194,7 @@ fn the_keymap_shows_the_config_files_bindings_and_opens_from_go_to_command() {
     press(&mut app, KeyCode::Enter);
     let sheet = cut(&mut app, WIDE).join("\n");
     assert!(
-        sheet.contains("Toggle Done           Ctrl+D, Ctrl+Enter"),
+        sheet.contains("Toggle Done                Ctrl+D, Space"),
         "{sheet}"
     );
     let page_down = sheet

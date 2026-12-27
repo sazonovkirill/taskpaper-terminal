@@ -7,7 +7,7 @@ Covers FR-MODE, FR-OPS, FR-BLK-08, FR-TAG, FR-FMT and FR-DONE. All edits are tra
 Each pane is in **navigate** or **edit** mode (FR-MODE-01, D-1).
 
 - **Navigate mode** (default): keys move the focus between blocks, select blocks and run block commands.
-- **Edit mode**: one block's text is edited in place (FR-MODE-02). `Enter` on the focused block enters edit mode with the caret at the end, and is the only key that does (D-41); `Esc` returns to navigate mode with the same block focused.
+- **Edit mode**: one block's text is edited in place (FR-MODE-02). `Enter` on the focused block enters edit mode with the caret at the end, and is the only key that does (D-41); `Enter` or `Esc` returns to navigate mode with the same block focused (D-157).
 - Only the focused pane can be in edit mode; switching panes ends edit mode.
 
 ## 2. Edit mode
@@ -29,7 +29,8 @@ Edits are applied to the document as the user types (one undo step per edit sess
 
 | Key | Any block |
 |---|---|
-| `Enter` | End editing; create the next block in edit mode (§3) |
+| `Enter` | End editing, as `Esc` does (D-157) |
+| `Ctrl+Enter`, `Alt+Enter` | End editing; create the next block in edit mode (§3, D-157) |
 | `↑` / `↓` | End editing and edit the previous / next visible block, dividers included (D-52), with the caret as many graphemes from the start as it was, or at the end of a shorter text, before a project's `:`, like moving between lines in a traditional editor. Each block's session is its own undo step. On the first / last such block nothing happens |
 | `Esc` | End editing |
 | `Tab` / `Shift+Tab` | Indent / outdent the block, stay in edit mode |
@@ -107,7 +108,7 @@ The list is a core list of the commands on one block, with their labels; the com
 | `new_above` | New block as the focused block's previous sibling. |
 | `new_last_child` | New block as the focused block's last child (expanding it), after its attachments and before the other special nodes that end its children ([attachments.md §1](attachments.md#1-storage-fr-att-01), [special-nodes.md §1](special-nodes.md#1-special-nodes-fr-spc-01)). |
 | `new_first_child` | New block as the focused block's first child (expanding it). |
-| `Enter` at the end of edit mode | `new_below`, except that a block with visible children gets a new first child instead (TaskPaper's indent rule, reference §9). |
+| `Ctrl+Enter` or `Alt+Enter` at the end of edit mode (D-157) | `new_below`, except that a block with visible children gets a new first child instead (TaskPaper's indent rule, reference §9). |
 | `new_end` / `new_start` (D-53) | New block after the last block of the focused block's list, with its subtree / before the first block of the list. "The list" is the focused block's siblings; in an empty pane it is the zoom block's children ([OQ-29](../open-questions.md#oq-29--where-do-the-bindings-displaced-by-d-26-go) default). |
 
 **Typed creation** (D-53, D-136) adds a block of a chosen type at any of these places: the commands New Section, New Project, New Task and New Note, each with the place (such as New Task Below or New Note at Start), add a section (a text block with `@section`, D-52), project, task or note, opened in edit mode with empty text. They are in Go to Command without keys. The place's keys (`o`, `O`, `i`, `I`, `a`, `A`) add a block of the type that fits, as below, at once.

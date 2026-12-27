@@ -4,7 +4,7 @@ Ideas:
 	- Alpha
 END
 see Alpha
-keys j <Enter> <Enter>
+keys j <Enter> <A-Enter>
 keys <BS> <BS>
 type !
 keys <Esc>

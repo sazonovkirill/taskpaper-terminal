@@ -189,7 +189,7 @@ fn keys(text: &str) -> Result<Vec<Press>, String> {
     Ok(presses)
 }
 
-/// A key written as `<Name>` or `<C-x>`, `<A-x>`, `<S-Up>`, `<A-S-Left>`.
+/// A key written as `<Name>` or `<C-x>`, `<A-x>`, `<S-Up>`, `<A-S-Left>`, `<A-Enter>`.
 fn named(name: &str) -> Result<Press, String> {
     let unknown = || format!("unknown key <{name}>");
     let mut parts: Vec<&str> = name.split('-').collect();
@@ -252,6 +252,10 @@ fn named(name: &str) -> Result<Press, String> {
     };
     if !(ctrl || alt || shift) {
         return Ok(Press::Key(key));
+    }
+    // Legacy reporting sends `Alt+Enter` as `Esc` then `Enter`.
+    if key == Key::Enter && alt && !ctrl && !shift {
+        return Ok(Press::Key(Key::Alt('\r')));
     }
     if matches!(
         key,

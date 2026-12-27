@@ -1,11 +1,11 @@
-# In a zoomed list, Enter on the title opens a new first child; Backspace twice removes its dash and then the block, and editing continues at the end of the title.
+# In a zoomed list, Alt+Enter on the title opens a new first child; Backspace twice removes its dash and then the block, and editing continues at the end of the title.
 file <<END
 Home:
 	- Groceries
 		- Milk
 		- Eggs
 END
-keys j . k <Enter> <Enter>
+keys j . k <Enter> <A-Enter>
 see ▌   -
 keys <BS> <BS>
 status EDIT
