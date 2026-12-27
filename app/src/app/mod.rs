@@ -41,6 +41,7 @@ mod shortcuts;
 mod special_view;
 pub mod state;
 mod structure;
+mod text_child;
 pub mod text_field;
 mod text_path;
 mod theme_picker;

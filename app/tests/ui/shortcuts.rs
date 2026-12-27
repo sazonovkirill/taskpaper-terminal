@@ -112,12 +112,13 @@ fn the_panel_lists_edit_modes_bindings_while_editing() {
     app.press(KeyCode::Enter, KeyModifiers::NONE);
     app.type_keys("?");
     assert_eq!(
-        right_of(&mut app, 48)[..19],
+        right_of(&mut app, 48)[..20],
         [
             "│Shortcuts",
             "│ Editing",
             "│  Stop Editing      Enter, Esc",
-            "│  Stop … Ctrl+Enter, Alt+Enter",
+            "│  Add N… Ctrl+Enter, Alt+Enter",
+            "│  Toggle … Shift+Enter, Ctrl+N",
             "│  Edit Previous Block        ↑",
             "│  Edit Next Block            ↓",
             "│  Command Menu               /",
@@ -214,12 +215,12 @@ fn the_date_prompt_spans_the_screen_below_the_panel() {
 // FR-KEY-04
 #[test]
 fn a_list_that_just_fits_is_not_cut_short() {
-    let mut app = Harness::with_text(OUTLINE, 80, 24);
+    let mut app = Harness::with_text(OUTLINE, 80, 25);
     app.type_keys("?");
     app.press(KeyCode::Enter, KeyModifiers::NONE);
     let panel = right_of(&mut app, 48);
-    assert_eq!(panel[18..20], ["│  Quit                  Ctrl+Q", "│"]);
-    assert_eq!(panel[22], "│ Kitty keyboard protocol: off");
+    assert_eq!(panel[19..21], ["│  Quit                  Ctrl+Q", "│"]);
+    assert_eq!(panel[23], "│ Kitty keyboard protocol: off");
 }
 
 /// Types each character of `keys`, drawing the screen after each as the event loop does, so the
@@ -285,6 +286,22 @@ fn parentheses_scroll_the_list_a_page_at_a_time_and_more_lines_say_what_is_hidde
     );
 }
 
+// D-158: on a screen 160 columns wide the panel is 40 columns and shows the edit-mode commands
+// on `Enter` with modifiers whole.
+#[test]
+fn a_wide_panel_names_the_enter_commands_whole() {
+    let mut app = Harness::with_text(OUTLINE, 160, 30);
+    app.type_keys("?");
+    app.press(KeyCode::Enter, KeyModifiers::NONE);
+    assert_eq!(
+        right_of(&mut app, 120)[3..5],
+        [
+            "│  Add Next Block Ctrl+Enter, Alt+Enter",
+            "│  Toggle Note      Shift+Enter, Ctrl+N",
+        ]
+    );
+}
+
 // D-55: the panel opens again at the top, and while editing, where `)` and `(` type, the more
 // lines name no keys.
 #[test]
@@ -300,9 +317,9 @@ fn the_panel_reopens_at_the_top_and_names_no_keys_while_editing() {
         [
             "│ Editing",
             "│  Stop Editing      Enter, Esc",
-            "│  Stop … Ctrl+Enter, Alt+Enter",
+            "│  Add N… Ctrl+Enter, Alt+Enter",
+            "│  Toggle … Shift+Enter, Ctrl+N",
             "│  Edit Previous Block        ↑",
-            "│  Edit Next Block            ↓",
             "│ ↓ more",
         ]
     );

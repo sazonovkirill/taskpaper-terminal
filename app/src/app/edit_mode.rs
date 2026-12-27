@@ -702,6 +702,15 @@ impl State {
         true
     }
 
+    /// Ends a session that created its block and typed nothing into it by taking the block out
+    /// again, as [`State::discard_new_block`] does, and returns whether it did.
+    pub(super) fn discard_untyped_new_block(&mut self) -> bool {
+        self.edit
+            .as_ref()
+            .is_some_and(|session| session.field.text().is_empty())
+            && self.discard_new_block()
+    }
+
     /// Whether saving waits because the line being edited breaks rule 2 or 4 for now, or is one
     /// of the empty lines ending the document that break rule 3: typing may repair it, and ending
     /// the session or the save after it does (file-format.md §3.1).

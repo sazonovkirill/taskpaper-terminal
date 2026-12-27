@@ -1389,6 +1389,39 @@
    "keys": []
   },
   {
+   "id": "navigate-toggle-note",
+   "name": "Toggle Note",
+   "config": "toggle_note",
+   "mode": "navigate",
+   "group": "Editing and Creating",
+   "topic": "modes",
+   "panel": true,
+   "menu_only": false,
+   "keys": [
+    {
+     "label": "Shift+Enter",
+     "presses": [
+      [
+       "Shift",
+       "Enter"
+      ]
+     ],
+     "kitty": true,
+     "alt": false
+    },
+    {
+     "label": "n",
+     "presses": [
+      [
+       "n"
+      ]
+     ],
+     "kitty": false,
+     "alt": false
+    }
+   ]
+  },
+  {
    "id": "navigate-quick-add",
    "name": "Quick Add",
    "config": "quick_add",
@@ -3875,9 +3908,9 @@
    ]
   },
   {
-   "id": "edit-stop-editing-and-add-next-block",
-   "name": "Stop Editing and Add Next Block",
-   "config": "stop_editing_and_add_next_block",
+   "id": "edit-add-next-block",
+   "name": "Add Next Block",
+   "config": "add_next_block",
    "mode": "edit",
    "group": "Editing",
    "topic": "modes",
@@ -3905,6 +3938,40 @@
      ],
      "kitty": false,
      "alt": true
+    }
+   ]
+  },
+  {
+   "id": "edit-toggle-note",
+   "name": "Toggle Note",
+   "config": "toggle_note",
+   "mode": "edit",
+   "group": "Editing",
+   "topic": "modes",
+   "panel": true,
+   "menu_only": false,
+   "keys": [
+    {
+     "label": "Shift+Enter",
+     "presses": [
+      [
+       "Shift",
+       "Enter"
+      ]
+     ],
+     "kitty": true,
+     "alt": false
+    },
+    {
+     "label": "Ctrl+N",
+     "presses": [
+      [
+       "Ctrl",
+       "N"
+      ]
+     ],
+     "kitty": false,
+     "alt": false
     }
    ]
   },
@@ -6267,6 +6334,10 @@
   {
    "old": "open_comments",
    "new": "open_attachments"
+  },
+  {
+   "old": "stop_editing_and_add_next_block",
+   "new": "add_next_block"
   }
  ],
  "sequence_timeout_ms": 1000,
@@ -7184,6 +7255,34 @@
         "presses": [
          [
           "A"
+         ]
+        ],
+        "kitty": false,
+        "alt": false
+       }
+      ],
+      "typed": []
+     },
+     {
+      "label": "Toggle Note",
+      "panel": true,
+      "keys": [
+       {
+        "label": "Shift+Enter",
+        "presses": [
+         [
+          "Shift",
+          "Enter"
+         ]
+        ],
+        "kitty": true,
+        "alt": false
+       },
+       {
+        "label": "n",
+        "presses": [
+         [
+          "n"
          ]
         ],
         "kitty": false,
@@ -8879,7 +8978,7 @@
         "typed": []
        },
        {
-        "label": "Stop Editing and Add Next Block",
+        "label": "Add Next Block",
         "panel": true,
         "keys": [
          {
@@ -8903,6 +9002,35 @@
           ],
           "kitty": false,
           "alt": true
+         }
+        ],
+        "typed": []
+       },
+       {
+        "label": "Toggle Note",
+        "panel": true,
+        "keys": [
+         {
+          "label": "Shift+Enter",
+          "presses": [
+           [
+            "Shift",
+            "Enter"
+           ]
+          ],
+          "kitty": true,
+          "alt": false
+         },
+         {
+          "label": "Ctrl+N",
+          "presses": [
+           [
+            "Ctrl",
+            "N"
+           ]
+          ],
+          "kitty": false,
+          "alt": false
          }
         ],
         "typed": []

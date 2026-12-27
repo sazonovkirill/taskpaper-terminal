@@ -1,0 +1,21 @@
+# n adds a text child to type into and Ctrl+N goes back to the task, still editing; an added child
+# left empty goes away, and from the task n focuses the text child that is there (D-158).
+file <<END
+Errands:
+	- Post office
+	- Bank
+END
+keys j n
+type stamps
+keys <C-n>
+type  today
+keys <Enter> j j n <C-n> <Enter> k k n <Enter>
+type , 2
+keys <Esc>
+quit
+saved <<END
+Errands:
+	- Post office today
+		stamps, 2
+	- Bank
+END

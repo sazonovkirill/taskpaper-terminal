@@ -250,6 +250,11 @@ pub const REGISTRY: &[Entry] = &[
         Mode::Navigate,
         &[],
     ),
+    entry!(
+        Command::ToggleTextChild,
+        Mode::Navigate,
+        &["shift+enter", "n"],
+    ),
     entry!(Command::QuickAdd, Mode::Navigate, &["q"]),
     entry!(Command::SelectInbox, Mode::Navigate, &[]),
     entry!(Command::ResetInbox, Mode::Navigate, &[]),
@@ -528,6 +533,11 @@ pub const REGISTRY: &[Entry] = &[
     entry!(Command::Quit, Mode::Edit, &["ctrl+q"]),
     entry!(Command::StopEditing, Mode::Edit, &["enter", "esc"]),
     entry!(Command::NewNext, Mode::Edit, &["ctrl+enter", "alt+enter"]),
+    entry!(
+        Command::ToggleTextChild,
+        Mode::Edit,
+        &["shift+enter", "ctrl+n"]
+    ),
     entry!(Command::EditAdjacent(false), Mode::Edit, &["up"]),
     entry!(Command::EditAdjacent(true), Mode::Edit, &["down"]),
     entry!(Command::OpenCommandMenu, Mode::Edit, &["/"]),
@@ -696,6 +706,7 @@ const SHORTCUTS: &[(Mode, Group, &[Command])] = &[
             Command::Edit,
             Command::New(NewBlock::Below, None),
             Command::New(NewBlock::LastChild, None),
+            Command::ToggleTextChild,
             Command::QuickAdd,
         ],
     ),
@@ -760,6 +771,7 @@ const SHORTCUTS: &[(Mode, Group, &[Command])] = &[
         &[
             Command::StopEditing,
             Command::NewNext,
+            Command::ToggleTextChild,
             Command::EditAdjacent(false),
             Command::EditAdjacent(true),
             Command::OpenCommandMenu,
@@ -900,7 +912,7 @@ mod tests {
                 ("Moving", 6),
                 ("Folding", 3),
                 ("Zoom and History", 13),
-                ("Editing and Creating", 4),
+                ("Editing and Creating", 5),
                 ("Selection", 3),
                 ("Structure", 7),
                 ("Block Metadata", 9),
@@ -909,7 +921,7 @@ mod tests {
         );
         assert_eq!(
             groups(Mode::Edit),
-            [("Editing", 8), ("Structure", 6), ("View and Panels", 1)]
+            [("Editing", 9), ("Structure", 6), ("View and Panels", 1)]
         );
         let edit = shortcuts(Mode::Edit);
         let (_, editing) = &edit[0];

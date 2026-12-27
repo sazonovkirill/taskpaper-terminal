@@ -24,7 +24,8 @@ Every command has at least one key that works with classic reporting. A few comm
 
 | Kitty protocol only | Command | Works everywhere |
 |---|---|---|
-| `Ctrl+Enter` while editing | Stop Editing and Add Next Block | `Alt+Enter` |
+| `Ctrl+Enter` while editing | Add Next Block | `Alt+Enter` |
+| `Shift+Enter` | Toggle Note | `n`, or `Ctrl+N` while editing |
 | `Ctrl+'` | Go Home | `gh` |
 | `Ctrl+M` | Move To | `gm` |
 | `Ctrl+,` / `Ctrl+.` | Focus Pane Left / Right | `Ctrl+W ←` / `Ctrl+W →` |
@@ -88,6 +89,7 @@ A block is always one line: no key breaks it. Pasting text of several lines ends
 |---|---|
 | `Enter` | Stop editing, as `Esc` does |
 | `Ctrl+Enter`, `Alt+Enter` | Stop editing and add the next block, as a first child when the block has visible children |
+| `Shift+Enter`, `Ctrl+N` | On a project or task, edit its first text child, adding one when there is none; on that child, edit the parent again |
 | `↑` / `↓` | Stop editing and edit the previous / next visible block, at the same column |
 | `Tab` / `Shift+Tab` | Indent / outdent the block and keep editing |
 | `Backspace` in an empty block | Delete it and edit the previous block, unless it has children or is the first row |

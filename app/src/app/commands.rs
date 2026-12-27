@@ -205,6 +205,8 @@ pub enum Command {
     OpenCommandMenu,
     /// Stop editing and add the next block.
     NewNext,
+    /// Toggle the focus between a project or task and its first text child (D-158).
+    ToggleTextChild,
     /// Cycle the edited block's type.
     CycleType,
     /// Edit the block below, with `true`, else the block above.
@@ -336,7 +338,8 @@ impl Command {
             Self::Select(change) => selection_name(change).into(),
             Self::StopEditing => "Stop Editing".into(),
             Self::OpenCommandMenu => "Command Menu".into(),
-            Self::NewNext => "Stop Editing and Add Next Block".into(),
+            Self::NewNext => "Add Next Block".into(),
+            Self::ToggleTextChild => "Toggle Note".into(),
             Self::CycleType => "Cycle Type".into(),
             Self::EditAdjacent(false) => "Edit Previous Block".into(),
             Self::EditAdjacent(true) => "Edit Next Block".into(),
@@ -452,6 +455,7 @@ impl Command {
             Self::StopEditing => Message::StopEditing,
             Self::OpenCommandMenu => Message::OpenCommandMenu { today },
             Self::NewNext => Message::NewNext,
+            Self::ToggleTextChild => Message::ToggleTextChild,
             Self::CycleType => Message::CycleType,
             Self::EditAdjacent(down) => Message::EditAdjacent { down },
             Self::ToggleMarker(marker) => Message::Text(TextEdit::Toggle(marker)),
@@ -726,6 +730,7 @@ mod tests {
                 Message::ClearDate(DateTag::Due),
             ),
             (Command::NewNext, Message::NewNext),
+            (Command::ToggleTextChild, Message::ToggleTextChild),
             (Command::ToggleShortcuts, Message::ToggleShortcuts),
             (Command::Count, Message::Count),
             (Command::SaveAs, Message::SaveAs(SaveAs::Open)),

@@ -1040,6 +1040,7 @@ const RENAMED: &[(&str, &str)] = &[
     ("show_details", "edit_node"),
     ("open_note", "open_attachments"),
     ("open_comments", "open_attachments"),
+    ("stop_editing_and_add_next_block", "add_next_block"),
 ];
 
 /// Why a key binding the config file asks for was ignored ([keybindings.md §5]).
@@ -2084,16 +2085,20 @@ mod tests {
         check(KeyCode::Char('s'), KeyModifiers::NONE, star);
     }
 
-    // FR-ATT-03, D-134
+    // FR-ATT-03, D-134; D-158 gives `n` the text child
     #[test]
-    fn ampersand_opens_the_attachments_panel_and_n_and_star_do_not() {
+    fn ampersand_opens_the_attachments_panel_and_capital_n_and_star_do_not() {
         let open = Some(&Message::Attachments(AttachmentsInput::Open));
         for modifiers in [KeyModifiers::NONE, KeyModifiers::SHIFT] {
             check(KeyCode::Char('&'), modifiers, open);
             check(KeyCode::Char('N'), modifiers, None);
             check(KeyCode::Char('*'), modifiers, None);
         }
-        check(KeyCode::Char('n'), KeyModifiers::NONE, None);
+        check(
+            KeyCode::Char('n'),
+            KeyModifiers::NONE,
+            Some(&Message::ToggleTextChild),
+        );
     }
 
     // keybindings.md §5, D-134
@@ -2353,7 +2358,8 @@ mod tests {
                 "ctrl+enter",
                 "ctrl+m",
                 "ctrl+|",
-                "menu"
+                "menu",
+                "shift+enter"
             ]
         );
     }
@@ -2522,6 +2528,24 @@ mod tests {
         check_editing(KeyCode::F(1), none, None);
     }
 
+    // D-158, D-42: `Shift+Enter` toggles the text child in both modes, with `n` beside it in
+    // navigate mode and `Ctrl+N` in edit mode, since legacy reporting sends `Shift+Enter` as
+    // `Enter`; `n` is typed while editing and `Ctrl+N` does nothing in navigate mode.
+    #[test]
+    fn shift_enter_n_and_ctrl_n_toggle_the_text_child() {
+        let toggle = Some(&Message::ToggleTextChild);
+        check(KeyCode::Enter, KeyModifiers::SHIFT, toggle);
+        check(KeyCode::Char('n'), KeyModifiers::NONE, toggle);
+        check(KeyCode::Char('n'), KeyModifiers::CONTROL, None);
+        check_editing(KeyCode::Enter, KeyModifiers::SHIFT, toggle);
+        check_editing(KeyCode::Char('n'), KeyModifiers::CONTROL, toggle);
+        check_editing(
+            KeyCode::Char('n'),
+            KeyModifiers::NONE,
+            Some(&Message::Text(TextEdit::Insert('n'))),
+        );
+    }
+
     // FR-MODE-01, FR-MODE-04, FR-OPS-02, D-43, D-157
     #[test]
     fn enter_and_esc_stop_editing_ctrl_enter_adds_the_next_block_tab_indents_and_ctrl_q_quits() {
@@ -2538,7 +2562,11 @@ mod tests {
         for modifiers in [KeyModifiers::CONTROL, KeyModifiers::ALT] {
             check_editing(KeyCode::Enter, modifiers, Some(&Message::NewNext));
         }
-        check_editing(KeyCode::Enter, KeyModifiers::SHIFT, None);
+        check_editing(
+            KeyCode::Enter,
+            KeyModifiers::SHIFT,
+            Some(&Message::ToggleTextChild),
+        );
         check_editing(KeyCode::Char('j'), KeyModifiers::CONTROL, None);
         check_editing(
             KeyCode::Char('t'),
@@ -4178,6 +4206,18 @@ mod tests {
         assert_eq!(
             keymap.expire(ms(1002), CONTEXT),
             Some(KeyAction::Send(Message::GoTo(Location::Outline(None))))
+        );
+    }
+
+    // keybindings.md §5, D-158
+    #[test]
+    fn the_old_name_of_add_next_block_still_binds_it() {
+        let mut keymap = Keymap::default();
+        let errors = keymap.bind(Mode::Edit, &[("ctrl+j", "Stop Editing and Add Next Block")]);
+        assert_eq!(errors, []);
+        assert_eq!(
+            keymap.labels(Command::NewNext, Mode::Edit),
+            "Ctrl+J, Ctrl+Enter, Alt+Enter"
         );
     }
 

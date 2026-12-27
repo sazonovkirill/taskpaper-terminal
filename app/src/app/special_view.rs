@@ -230,7 +230,8 @@ fn needs_the_tree(message: &Message) -> bool {
         | Message::New(..)
         | Message::Group
         | Message::Indent
-        | Message::Outdent => true,
+        | Message::Outdent
+        | Message::ToggleTextChild => true,
         Message::NewNext
         | Message::Started
         | Message::Tick { .. }

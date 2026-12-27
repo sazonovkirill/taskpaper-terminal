@@ -53,6 +53,10 @@ Press <kbd>Ctrl+Enter</kbd> to finish this line and start the next one (<kbd>Alt
 
 To edit a line that's already there, move to it and press <kbd>Enter</kbd>. The caret goes to the end. Go back to "Water the plants", press <kbd>Enter</kbd>, type " on the balcony" and press <kbd>Enter</kbd>.
 
+## A line of text under a task
+
+Every task and project can hold plain text under it, the way a Workflowy item holds a note. On "Water the plants", press <kbd>Shift+Enter</kbd> (or <kbd>n</kbd>): a new line of text opens under it, ready for typing. <kbd>Shift+Enter</kbd> again (<kbd>Ctrl+N</kbd> while editing, if your terminal doesn't send <kbd>Shift+Enter</kbd>) takes you back to the task. You typed nothing, so the empty line goes away. When the text is there, the same keys jump to it and back.
+
 ## Undo, and saving
 
 Made a mess? Press <kbd>z</kbd> in navigate mode to undo, and <kbd>Z</kbd> to redo.

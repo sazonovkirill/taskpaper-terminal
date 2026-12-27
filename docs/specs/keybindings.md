@@ -11,6 +11,7 @@ Covers FR-KEY, FR-MODE-01 and N-PORT-03. Navigate mode is vi-inspired with arrow
   | Kitty variant | Command | Classic variant |
   |---|---|---|
   | `Ctrl+Enter` (edit mode) | End editing and create the next block | `Alt+Enter`, the one classic variant that is an `Alt` key, `Enter` then `o` without `Alt` (legacy sends `Ctrl+Enter` as `Enter`, which ends editing; D-157) |
+  | `Shift+Enter` | Toggle note: focus the first text child and back ([editing.md §3.1](editing.md#31-text-child-d-158)) | `n` in navigate mode, `Ctrl+N` in edit mode (legacy sends `Shift+Enter` as `Enter`, which edits or ends editing; D-158) |
   | `Ctrl+'` | Go home | `gh` (legacy sends a plain `'`, which toggles the fold) |
   | `Ctrl+M` | Move to… | `gm` (legacy sends `Enter`, which edits; D-131) |
   | `Ctrl+,` / `Ctrl+.` | Focus the pane left / right | `Ctrl+W ←` / `Ctrl+W →` (legacy sends a plain `,` or `.`, which zoom out and in, or nothing; D-147) |
@@ -76,6 +77,7 @@ Fold state lives in memory only and is not saved (D-26); a file opens fully expa
 | New block below / above | `o` / `O` |
 | New last child / first child, expanding the block | `i` / `I` (`I` was `Alt+o`; D-41) |
 | New block at the end / start of the list (D-53) | `a` / `A` |
+| Toggle note: on a project or task, focus its first text child, adding one in edit mode when there is none; on that child, focus the parent again ([editing.md §3.1](editing.md#31-text-child-d-158), D-158) | `Shift+Enter` (kitty keyboard protocol only, §1), `n` |
 | Quick Add: add a task or note to a project, the inbox project by default ([editing.md §6](editing.md#6-quick-add-fr-mode-07-fr-mode-08), D-96, D-133, D-141) | `q` |
 
 The creation keys act at once (D-136): `o`, `O`, `i`, `I`, `a` and `A` add a block of the type that fits ([editing.md §3](editing.md#3-creating-blocks-fr-mode-04)) and wait for no second key, so `o` then `t` starts a new block with `t`. The commands that add a section, project, task or note at each of these places, such as New Task Below, are in Go to Command without keys (D-136); the two-key sequences of D-53 (`os`, `Ip`, `at`, `An`, …) are gone. `p`/`P` and `a`/`A` no longer add projects and tasks, and `S`/`s` no longer add sections (D-52). A section is a text block with `@section`, also made with `S` (below).
@@ -167,6 +169,7 @@ Standard text keys as listed in [editing.md §2](editing.md#2-edit-mode), plus:
 |---|---|
 | End editing | `Enter`, `Esc` (D-157) |
 | End editing and create the next block | `Ctrl+Enter`, `Alt+Enter` (D-157) |
+| Toggle note: edit the project's or task's first text child, or the parent again, as in navigate mode ([editing.md §3.1](editing.md#31-text-child-d-158), D-158) | `Shift+Enter` (kitty keyboard protocol only, §1), `Ctrl+N` |
 | End editing and edit the previous / next visible block, at the same column (D-43) | `↑` / `↓` |
 | Select to the start / end of the text | `Shift+↑` / `Shift+↓` |
 | Open the command menu of the block's commands (D-50, [editing.md §2.3](editing.md#23-command-menu)) | `/` |
@@ -208,7 +211,7 @@ Standard text keys as listed in [editing.md §2](editing.md#2-edit-mode), plus:
 
 - The file is `config.toml` in `$XDG_CONFIG_HOME/taskpaper-terminal/`, or `~/.config/taskpaper-terminal/` when that is unset, also on macOS (FR-SET-01). The contexts are `navigate` and `edit`.
 - Keys are written as `mod+mod+key` in lower case (`ctrl`, `alt`, `shift`), or as a sequence separated by spaces (`"g g"`). Key names are those of the tables above in lower case (`enter`, `esc`, `tab`, `space`, `up`, `pageup`, `f10`, `menu`, …); a capital letter is the same as `shift+` with the letter. Edit mode binds single keys only.
-- Values are command names, as shown in the command palette, of a command of that context; case, spaces and punctuation do not matter, so `Move Up`, `move up` and `move_up` are the same name. `"none"` unbinds the key. The sidebar's old names `toggle_sidebar` and `focus_sidebar` still name Open Navigator, so a file written before D-79 keeps working, `show_details` names Edit Node (D-103), and `open_note` and `open_comments` name Open Attachments (D-134).
+- Values are command names, as shown in the command palette, of a command of that context; case, spaces and punctuation do not matter, so `Move Up`, `move up` and `move_up` are the same name. `"none"` unbinds the key. The sidebar's old names `toggle_sidebar` and `focus_sidebar` still name Open Navigator, so a file written before D-79 keeps working, `show_details` names Edit Node (D-103), `open_note` and `open_comments` name Open Attachments (D-134), and `stop_editing_and_add_next_block` names Add Next Block (D-158).
 - A binding takes the key from the command it gave and adds it before the command's other keys, which stay bound. The `?` panel, Go to Command and the context menu show the keys as configured.
 - Unknown commands, malformed keys and a key bound twice in one context (such as `"G"` and `"shift+g"`) are reported at startup and ignored, leaving that key's default; the app still starts. Problems are shown once, in the status line, as are unknown settings and invalid values elsewhere in the file (FR-SET-04).
 

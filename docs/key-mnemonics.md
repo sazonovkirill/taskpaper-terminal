@@ -39,6 +39,8 @@ The logic behind the default key bindings, as an aid to memorizing them. [keybin
 
 The key says **where**: `o`/`O` **o**pen a line below/above · `i`/`I` **i**nside (last/first child) · `a`/`A` **a**ppend to the list end/start. It adds the block at once, so `o` then `Buy milk` just works. A block of a chosen type, such as New Task Below, comes from Go to Command (D-136).
 
+`n` goes to the task's **n**ote, its first text child, and back, as `Shift+Enter` does in Workflowy; while editing it is `Ctrl+N` (D-158).
+
 ## 4. The `g` family: go and view
 
 | key | mnemonic |

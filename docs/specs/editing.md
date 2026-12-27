@@ -31,6 +31,7 @@ Edits are applied to the document as the user types (one undo step per edit sess
 |---|---|
 | `Enter` | End editing, as `Esc` does (D-157) |
 | `Ctrl+Enter`, `Alt+Enter` | End editing; create the next block in edit mode (§3, D-157) |
+| `Shift+Enter`, `Ctrl+N` | Edit the project's or task's first text child, or that child's parent (§3.1, D-158) |
 | `↑` / `↓` | End editing and edit the previous / next visible block, dividers included (D-52), with the caret as many graphemes from the start as it was, or at the end of a shorter text, before a project's `:`, like moving between lines in a traditional editor. Each block's session is its own undo step. On the first / last such block nothing happens |
 | `Esc` | End editing |
 | `Tab` / `Shift+Tab` | Indent / outdent the block, stay in edit mode |
@@ -118,6 +119,15 @@ On the zoom title, which stands for the view's root, every command adds the titl
 With blocks selected, a new block below or at the end of the list (`new_below`, `new_end`) goes by the last selected block, and one above or at the start of the list (`new_above`, `new_start`) by the first selected block; `new_first_child` and `new_last_child` still add to the focused block. The selection is cleared as the new block opens in edit mode.
 
 The new block's type follows OQ-03 default A: a task next to a task (after it for `new_below`, before it for `new_above`), otherwise text; a new child of a project or task is a task. It opens in edit mode with empty text.
+
+### 3.1 Text child (D-158)
+
+Toggle Note (`Shift+Enter`, with `n` in navigate mode and `Ctrl+N` in edit mode, the classic variants) moves between a project or task and the text under it, as Workflowy's `Shift+Enter` moves between a node and its note.
+
+- **On a project or task** it focuses the block's first plain text child: the first of its children the pane shows that is a text block and neither a section nor a divider. The attachments, `NOTE` and `COMMENTS` ([attachments.md §1](attachments.md#1-storage-fr-att-01)), are no blocks and never count. A collapsed block expands. With no such child it adds an empty text block as the first child, which opens in edit mode, as `new_first_child` does; on the zoom title the child is the view's first block.
+- **On that first plain text child** it focuses the parent again. Any other text block, the zoom title included, does nothing, as do special views, which show no tree.
+- **Modes.** While editing, editing goes on on the block it lands on, with the caret at the end of the text (before a project's `:`); in navigate mode only the focus moves. Leaving the child to the parent while editing it, as after adding it, edits the parent.
+- **An added child left empty** is taken out again, leaving nothing to undo, when it moves back to the parent before anything is typed; a text child that was there stays even when empty.
 
 ## 4. Structural operations (FR-OPS)
 

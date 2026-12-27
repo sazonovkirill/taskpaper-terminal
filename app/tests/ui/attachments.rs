@@ -37,8 +37,8 @@ const TEXT: &str = "- Milk\n\tNOTE @hidden\n\t\tFull fat\n\t\t- not skimmed\n- B
 fn ampersand_opens_the_note_then_the_comments_down_the_right_and_esc_closes() {
     let mut app = Harness::with_text(TEXT, 80, 12);
     let before = screen(&mut app);
-    app.type_keys("nN");
-    assert_eq!(screen(&mut app), before, "n and N open nothing (D-134)");
+    app.type_keys("N");
+    assert_eq!(screen(&mut app), before, "N opens nothing (D-134)");
     app.type_keys("&");
     assert_eq!(
         screen(&mut app)[..11],
