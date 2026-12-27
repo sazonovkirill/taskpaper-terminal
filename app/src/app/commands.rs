@@ -207,10 +207,8 @@ pub enum Command {
     NewNext,
     /// Cycle the edited block's type.
     CycleType,
-    /// Edit the previous block.
-    EditPrevious,
-    /// Edit the next block.
-    EditNext,
+    /// Edit the block below, with `true`, else the block above.
+    EditAdjacent(bool),
     /// Toggle inline formatting around the edited text's selection.
     ToggleMarker(Marker),
     /// Open, focus or close panes.
@@ -340,8 +338,8 @@ impl Command {
             Self::OpenCommandMenu => "Command Menu".into(),
             Self::NewNext => "Stop Editing and Add Next Block".into(),
             Self::CycleType => "Cycle Type".into(),
-            Self::EditPrevious => "Edit Previous Block".into(),
-            Self::EditNext => "Edit Next Block".into(),
+            Self::EditAdjacent(false) => "Edit Previous Block".into(),
+            Self::EditAdjacent(true) => "Edit Next Block".into(),
             Self::ToggleMarker(Marker::Bold) => "Bold".into(),
             Self::ToggleMarker(Marker::Code) => "Inline Code".into(),
             Self::Pane(change) => pane_name(change),
@@ -455,8 +453,7 @@ impl Command {
             Self::OpenCommandMenu => Message::OpenCommandMenu { today },
             Self::NewNext => Message::NewNext,
             Self::CycleType => Message::CycleType,
-            Self::EditPrevious => Message::EditPrevious,
-            Self::EditNext => Message::EditNext,
+            Self::EditAdjacent(down) => Message::EditAdjacent { down },
             Self::ToggleMarker(marker) => Message::Text(TextEdit::Toggle(marker)),
             Self::Pane(change) => Message::Pane(change),
         })

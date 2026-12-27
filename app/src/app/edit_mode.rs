@@ -1422,18 +1422,18 @@ P:
         go(&mut state, Motion::Start);
         go(&mut state, Motion::Right);
         go(&mut state, Motion::Right);
-        state.update(Message::EditPrevious);
+        state.update(Message::EditAdjacent { down: false });
         assert_eq!(state.mode(), Mode::Edit);
         assert_eq!(state.focus(), Some(state.rows()[1].id));
         assert_eq!(shown(&state), "P|:", "at the end of a shorter name");
-        state.update(Message::EditPrevious);
+        state.update(Message::EditAdjacent { down: false });
         assert_eq!(shown(&state), "a|bcdef", "the column it had on P");
-        state.update(Message::EditNext);
-        state.update(Message::EditNext);
+        state.update(Message::EditAdjacent { down: true });
+        state.update(Message::EditAdjacent { down: true });
         go(&mut state, Motion::Right);
         go(&mut state, Motion::Right);
         assert_eq!(shown(&state), "x😀y|z", "by grapheme");
-        state.update(Message::EditNext);
+        state.update(Message::EditAdjacent { down: true });
         assert_eq!(shown(&state), "ab|");
         assert_eq!(state.focus(), Some(state.rows()[3].id));
     }
@@ -1448,15 +1448,15 @@ P:
             2,
         );
         state.update(Message::EditAtEnd);
-        state.update(Message::EditNext);
+        state.update(Message::EditAdjacent { down: true });
         assert_eq!(shown(&state), "b|", "nothing below");
         assert_eq!(state.focus(), Some(state.rows()[2].id));
-        state.update(Message::EditPrevious);
+        state.update(Message::EditAdjacent { down: false });
         assert_eq!(shown(&state), "-|--", "a divider is text");
-        state.update(Message::EditPrevious);
+        state.update(Message::EditAdjacent { down: false });
         assert_eq!(shown(&state), "a|");
         assert_eq!(state.focus(), Some(state.rows()[0].id));
-        state.update(Message::EditPrevious);
+        state.update(Message::EditAdjacent { down: false });
         assert_eq!(shown(&state), "a|", "nothing above");
         let mut state = open(
             "- a
@@ -1466,10 +1466,10 @@ P:
         );
         state.update(Message::Collapse);
         state.update(Message::EditAtEnd);
-        state.update(Message::EditNext);
+        state.update(Message::EditAdjacent { down: true });
         assert_eq!(shown(&state), "c|", "the next visible block");
         state.update(Message::StopEditing);
-        state.update(Message::EditNext);
+        state.update(Message::EditAdjacent { down: true });
         assert_eq!(state.mode(), Mode::Navigate, "only in edit mode");
     }
 
@@ -1482,7 +1482,7 @@ P:
         );
         state.update(Message::EditAtEnd);
         typed(&mut state, "1");
-        state.update(Message::EditNext);
+        state.update(Message::EditAdjacent { down: true });
         typed(&mut state, "2");
         state.update(Message::StopEditing);
         assert_eq!(texts(&state), ["- a1", "- b2"]);
@@ -1527,7 +1527,7 @@ Site @url(https://x.y)",
         );
         state.update(Message::EditAtEnd);
         typed(&mut state, "!");
-        state.update(Message::EditNext);
+        state.update(Message::EditAdjacent { down: true });
         typed(&mut state, "!");
         state.update(Message::StopEditing);
         assert_eq!(texts(&state), ["run()! @code", "Site! @url(https://x.y)"]);

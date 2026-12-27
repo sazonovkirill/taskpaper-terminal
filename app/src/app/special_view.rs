@@ -298,8 +298,7 @@ fn needs_the_tree(message: &Message) -> bool {
         | Message::OpenCommandMenu { .. }
         | Message::Menu(..)
         | Message::CycleType
-        | Message::EditPrevious
-        | Message::EditNext
+        | Message::EditAdjacent { .. }
         | Message::Delete
         | Message::Copy
         | Message::Cut

@@ -242,7 +242,7 @@ Work: @done
         assert_eq!(state.mode(), Mode::Navigate);
         assert_eq!(listed(&state)[0], "Home › Water plants!");
         state.update(Message::EditAtEnd);
-        state.update(Message::EditNext);
+        state.update(Message::EditAdjacent { down: true });
         assert_eq!(focused(&state), "Post office", "the next entry");
         assert_eq!(state.mode(), Mode::Edit);
     }

@@ -303,12 +303,12 @@ pub enum Message {
     /// Stop editing and add the next block: a first child when the block shows children, else
     /// a block below it (editing.md §3).
     NewNext,
-    /// Stop editing and edit the previous visible block, keeping the caret's column where it can
-    /// (editing.md §2).
-    EditPrevious,
-    /// Stop editing and edit the next visible block, keeping the caret's column where it can
-    /// (editing.md §2).
-    EditNext,
+    /// Stop editing and edit the visible block below, with `down`, else above, keeping the caret's
+    /// column where it can (editing.md §2).
+    EditAdjacent {
+        /// Whether to edit the block below rather than the one above.
+        down: bool,
+    },
     /// Delete the selected blocks, else the focused block, with their subtrees (FR-OPS-06).
     Delete,
     /// Copy the selected text in edit mode, else the selected blocks, else the focused block, to
@@ -424,8 +424,7 @@ impl Message {
             | Self::CycleType
             | Self::DatePrompt(_)
             | Self::NewNext
-            | Self::EditPrevious
-            | Self::EditNext
+            | Self::EditAdjacent { .. }
             | Self::ToggleShortcuts
             | Self::CloseShortcuts
             | Self::Indent
@@ -742,8 +741,7 @@ impl State {
             Message::CycleType => self.cycle_type(),
             Message::New(at, typed) => self.add_block(at, typed),
             Message::NewNext => self.new_next(),
-            Message::EditPrevious => self.edit_adjacent(false),
-            Message::EditNext => self.edit_adjacent(true),
+            Message::EditAdjacent { down } => self.edit_adjacent(down),
             Message::Delete => self.delete_selected(),
             Message::Duplicate => self.duplicate(),
             Message::Copy => effects = self.copy(),

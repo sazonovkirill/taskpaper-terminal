@@ -1089,7 +1089,7 @@ mod tests {
         let mut state = opened("- a\n- bc\n");
         state.update(Message::EditAtEnd);
         typed(&mut state, "x");
-        state.update(Message::EditNext);
+        state.update(Message::EditAdjacent { down: true });
         state.update(Message::Text(TextEdit::Move {
             motion: crate::app::Motion::Left,
             select: false,
