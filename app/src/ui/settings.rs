@@ -22,6 +22,8 @@ enum Listed {
     Theme,
     Icons,
     Wrap,
+    /// Whether `Enter` ends editing and `Ctrl+Enter` adds the next block (D-160).
+    EnterFinishes,
     /// Whether the Navigator lists this special view (D-80).
     NavigatorView(OptionalView),
     /// Whether the Today view lists starred blocks (D-88).
@@ -40,7 +42,7 @@ enum Listed {
 }
 
 /// The settings the window lists, in order.
-const LISTED: [Listed; 19] = [
+const LISTED: [Listed; 20] = [
     Listed::Theme,
     Listed::Icons,
     Listed::Wrap,
@@ -56,6 +58,7 @@ const LISTED: [Listed; 19] = [
     Listed::Animations,
     Listed::Weather,
     Listed::WeatherIdle,
+    Listed::EnterFinishes,
     Listed::AutosaveDelay,
     Listed::Backups,
     Listed::BackupFolder,
@@ -72,6 +75,7 @@ impl Listed {
             Self::Theme => "theme",
             Self::Icons => "icons",
             Self::Wrap => "word_wrap",
+            Self::EnterFinishes => "enter_finishes_editing",
             Self::NavigatorView(view) => view.key(),
             Self::TodayStarred => "today_starred",
             Self::Attachments(kind) => config::attachments_key(kind),
@@ -91,6 +95,7 @@ impl Listed {
             Self::Theme => Icon::Color,
             Self::Icons => Icon::Glyphs,
             Self::Wrap => Icon::Wrap,
+            Self::EnterFinishes => Icon::Edit,
             Self::NavigatorView(view) => widgets::view_icon(view.view()),
             Self::TodayStarred => Icon::Star,
             Self::Attachments(kind) => widgets::attachment_icon(kind),
@@ -236,6 +241,12 @@ impl Tui {
                 "Display starred items in Today view",
                 "List starred blocks too, not only dated ones",
                 self.state.today_starred(),
+            ),
+            Listed::EnterFinishes => switch_on_by_default(
+                "Editing",
+                "Enter finishes editing",
+                "Off: Enter adds the next block and Ctrl+Enter finishes editing",
+                self.keymap.enter_finishes(),
             ),
             Listed::Attachments(kind) => self.attachments_listing(kind),
             Listed::Animations => self.animations_listing(),
@@ -390,6 +401,10 @@ impl Tui {
                 self.wrap = on;
                 Some(on.into())
             }
+            (Listed::EnterFinishes, SettingValue::Switch(on)) => {
+                self.set_enter_finishes(on);
+                Some(on.into())
+            }
             (Listed::NavigatorView(view), SettingValue::Switch(on)) => {
                 self.send(
                     Message::Configure(Configuration::NavigatorView(view.view(), on)),
@@ -448,6 +463,12 @@ impl Tui {
             _ => return,
         };
         self.keep_setting(listed.key(), kept, now);
+    }
+
+    /// Makes `Enter` end editing and `Ctrl+Enter` add the next block where `on`, and the other way
+    /// round where not (D-160).
+    pub(super) fn set_enter_finishes(&mut self, on: bool) {
+        self.keymap.set_enter_finishes(on);
     }
 
     /// Animates as `setting` allows from now on, as Go to Command's commands ask, and keeps it in
@@ -549,6 +570,7 @@ mod tests {
             SettingValue::Choice(2),
             SettingValue::Switch(false),
             SettingValue::Number(10),
+            SettingValue::Switch(false),
             SettingValue::Number(300),
             SettingValue::Switch(false),
             SettingValue::Text("/copies".into()),
@@ -559,9 +581,9 @@ mod tests {
         }
         let taken: Vec<_> = tui.listed_settings().into_iter().map(|s| s.value).collect();
         assert_eq!(taken, values);
-        tui.change_setting(17, SettingValue::Text(String::new()), Duration::ZERO);
+        tui.change_setting(18, SettingValue::Text(String::new()), Duration::ZERO);
         assert_eq!(
-            tui.listed_settings()[17].value,
+            tui.listed_settings()[18].value,
             SettingValue::Text(String::new())
         );
         assert!(

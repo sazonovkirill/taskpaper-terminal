@@ -3,7 +3,7 @@ file <<END
 Errands:
 	- Post office
 END
-keys g, <Tab> j <Tab> <Enter>
+keys g, <Tab> j j <Tab> <Enter>
 see Autosave delay: 1000
 keys <BS> <BS> <BS> <BS>
 type 50

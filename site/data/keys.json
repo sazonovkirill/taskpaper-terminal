@@ -1031,6 +1031,16 @@
      ],
      "kitty": false,
      "alt": false
+    },
+    {
+     "label": "Space",
+     "presses": [
+      [
+       "Space"
+      ]
+     ],
+     "kitty": false,
+     "alt": false
     }
    ]
   },
@@ -2075,16 +2085,6 @@
    "panel": true,
    "menu_only": false,
    "keys": [
-    {
-     "label": "Space",
-     "presses": [
-      [
-       "Space"
-      ]
-     ],
-     "kitty": false,
-     "alt": false
-    },
     {
      "label": "x",
      "presses": [
@@ -7292,6 +7292,16 @@
         ],
         "kitty": false,
         "alt": false
+       },
+       {
+        "label": "Space",
+        "presses": [
+         [
+          "Space"
+         ]
+        ],
+        "kitty": false,
+        "alt": false
        }
       ],
       "typed": []
@@ -7925,16 +7935,6 @@
       "label": "Toggle Done",
       "panel": true,
       "keys": [
-       {
-        "label": "Space",
-        "presses": [
-         [
-          "Space"
-         ]
-        ],
-        "kitty": false,
-        "alt": false
-       },
        {
         "label": "x",
         "presses": [

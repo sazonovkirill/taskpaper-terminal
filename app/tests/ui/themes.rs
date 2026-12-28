@@ -296,7 +296,7 @@ fn without_truecolor_the_theme_pickers_say_why_themes_show_as_terminal_dark() {
         };
         assert!(
             rows.iter()
-                .any(|row| row.starts_with(&format!("│ Files         │     {description}"))),
+                .any(|row| row.starts_with(&format!("│ Editing       │     {description}"))),
             "{colors:?}: the Theme setting's description: {rows:#?}"
         );
         press(&mut app, KeyCode::Enter);

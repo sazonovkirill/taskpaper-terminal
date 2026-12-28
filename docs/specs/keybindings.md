@@ -10,7 +10,7 @@ Covers FR-KEY, FR-MODE-01 and N-PORT-03. Navigate mode is vi-inspired with arrow
 
   | Kitty variant | Command | Classic variant |
   |---|---|---|
-  | `Ctrl+Enter` (edit mode) | End editing and create the next block | `Alt+Enter`, the one classic variant that is an `Alt` key, `Enter` then `o` without `Alt` (legacy sends `Ctrl+Enter` as `Enter`, which ends editing; D-157) |
+  | `Ctrl+Enter` (edit mode) | End editing and create the next block | `Alt+Enter`, the one classic variant that is an `Alt` key, `Enter` then `o` without `Alt` (legacy sends `Ctrl+Enter` as `Enter`, which ends editing; D-157). With `enter_finishes_editing` off the two swap commands (D-160) |
   | `Shift+Enter` | Toggle note: focus the first text child and back ([editing.md §3.1](editing.md#31-text-child-d-158)) | `n` in navigate mode, `Ctrl+N` in edit mode (legacy sends `Shift+Enter` as `Enter`, which edits or ends editing; D-158) |
   | `Ctrl+'` | Go home | `gh` (legacy sends a plain `'`, which toggles the fold) |
   | `Ctrl+M` | Move to… | `gm` (legacy sends `Enter`, which edits; D-131) |
@@ -50,7 +50,7 @@ Fold state lives in memory only and is not saved (D-26); a file opens fully expa
 
 | Command | Keys |
 |---|---|
-| Toggle fold | `'` (`Space` toggles done, D-157) |
+| Toggle fold | `'` (`Space` adds a block below, D-160) |
 | Toggle fold of the whole subtree | `"` |
 | Expand / collapse all blocks by one level | `=` / `-` |
 | Expand / collapse all | `+` / `_` |
@@ -76,7 +76,7 @@ Fold state lives in memory only and is not saved (D-26); a file opens fully expa
 | Command | Keys |
 |---|---|
 | Edit focused block (caret at end) | `Enter` |
-| New block below / above | `o` / `O` |
+| New block below / above | `o`, `Space` / `O` (D-160) |
 | New last child / first child, expanding the block | `i` / `I` (`I` was `Alt+o`; D-41) |
 | New block at the end / start of the list (D-53) | `a` / `A` |
 | Toggle note: on a project or task, focus its first text child, adding one in edit mode when there is none; on that child, focus the parent again ([editing.md §3.1](editing.md#31-text-child-d-158), D-158) | `Shift+Enter` (kitty keyboard protocol only, §1), `n` |
@@ -114,7 +114,7 @@ The `t` prefix of earlier drafts is gone because `t` now sets the start date. Co
 
 | Command | Keys |
 |---|---|
-| Toggle done | `Space`, `x` (`Ctrl+Enter` is unbound in navigate mode, D-157) |
+| Toggle done | `x` (`Ctrl+Enter` is unbound in navigate mode, D-157; `Space` adds a block, D-160) |
 | Start date today / tomorrow | `t` / `w` (`w` was `y`, D-53) |
 | Due date today / tomorrow | `T` / `W` (`W` was `Y`, D-53) |
 | Start date one day earlier / later | `Ctrl+[` / `Ctrl+]`, `m[` / `m]` (D-159; `[` / `]` until then) |
@@ -182,6 +182,8 @@ Standard text keys as listed in [editing.md §2](editing.md#2-edit-mode), plus:
 | Insert link (Later, FR-OPS-10) | typing `[[` (`Ctrl+K` opens the Navigator) |
 | Undo / redo (text, within the session; characters typed in a row undo together) | `Ctrl+Z` / `Ctrl+Y` (`Ctrl+Shift+Z` is gone, D-132) |
 | Copy / cut the selected text, paste ([editing.md §2](editing.md#2-edit-mode)) | `Ctrl+C` / `Ctrl+X`, `Ctrl+V` |
+
+The setting `enter_finishes_editing` (Enter finishes editing, on by default, [ui.md §8](ui.md#8-settings-window-fr-set-02-fr-set-03)) chooses which of the two `Enter` gives (D-160): turned off, `Enter` ends editing and creates the next block and `Ctrl+Enter` and `Alt+Enter` end editing, as before D-157. It moves those keys only while they give one of the two commands, so a key the `[keymap.edit]` table binds to another command keeps it.
 
 ## 4. Other contexts
 

@@ -116,7 +116,11 @@ pub const REGISTRY: &[Entry] = &[
     entry!(Command::Back, Mode::Navigate, &["<", "H", "alt+left"]),
     entry!(Command::Forward, Mode::Navigate, &[">", "L", "alt+right"]),
     entry!(Command::Edit, Mode::Navigate, &["enter"]),
-    entry!(Command::New(NewBlock::Below, None), Mode::Navigate, &["o"]),
+    entry!(
+        Command::New(NewBlock::Below, None),
+        Mode::Navigate,
+        &["o", "space"]
+    ),
     entry!(
         Command::New(NewBlock::Below, Some(Typed::Section)),
         Mode::Navigate,
@@ -314,7 +318,7 @@ pub const REGISTRY: &[Entry] = &[
     ),
     entry!(Command::Undo, Mode::Navigate, &["z", "u", "ctrl+z"]),
     entry!(Command::Redo, Mode::Navigate, &["Z", "ctrl+y", "ctrl+r"]),
-    entry!(Command::ToggleDone, Mode::Navigate, &["space", "x"]),
+    entry!(Command::ToggleDone, Mode::Navigate, &["x"]),
     entry!(
         Command::ChangeDate(DateTag::Start, DateChange::Today),
         Mode::Navigate,

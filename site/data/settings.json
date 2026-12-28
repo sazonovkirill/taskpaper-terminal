@@ -256,6 +256,20 @@
    "topic": "animation"
   },
   {
+   "id": "setting-enter-finishes-editing",
+   "key": "enter_finishes_editing",
+   "group": "Editing",
+   "name": "Enter finishes editing",
+   "description": "Off: Enter adds the next block and Ctrl+Enter finishes editing",
+   "kind": "switch",
+   "choices": null,
+   "least": null,
+   "unit": null,
+   "default": "true",
+   "default_text": "on",
+   "topic": "modes"
+  },
+  {
    "id": "setting-autosave-delay-ms",
    "key": "autosave_delay_ms",
    "group": "Files",
@@ -541,6 +555,7 @@
  ],
  "groups": [
   "Appearance",
+  "Editing",
   "Files"
  ]
 }

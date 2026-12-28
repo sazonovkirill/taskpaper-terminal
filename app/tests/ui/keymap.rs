@@ -195,7 +195,7 @@ fn the_keymap_shows_the_config_files_bindings_and_opens_from_go_to_command() {
     press(&mut app, KeyCode::Enter);
     let sheet = cut(&mut app, WIDE).join("\n");
     assert!(
-        sheet.contains("Toggle Done                Ctrl+D, Space"),
+        sheet.contains("Toggle Done                       Ctrl+D"),
         "{sheet}"
     );
     let page_down = sheet

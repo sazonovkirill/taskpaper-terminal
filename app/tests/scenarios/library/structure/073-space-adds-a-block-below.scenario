@@ -1,0 +1,16 @@
+# Space adds a block below the focused one and edits it, as o does (D-160).
+file <<END
+Errands:
+	- Post office
+	- Bank
+END
+keys j <Space>
+type Pharmacy
+keys <Esc>
+quit
+saved <<END
+Errands:
+	- Post office
+	- Pharmacy
+	- Bank
+END

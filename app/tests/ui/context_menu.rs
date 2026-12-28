@@ -96,9 +96,9 @@ fn typing_filters_and_enter_runs_the_command_as_its_keys_do() {
     assert_eq!(
         rows[4..7],
         [
-            "      ┌Commands:───────────────┐",
-            "    - │  ✓ Complete  Space, x  │",
-            "  Othe└comp────────────────────┘",
+            "      ┌Commands:────────┐",
+            "    - │  ✓ Complete  x  │",
+            "  Othe└comp─────────────┘",
         ]
     );
     press(&mut app, KeyCode::Enter);

@@ -3,6 +3,6 @@ file <<END
 Errands:
 	- Post office
 END
-keys g, <Tab> j <Tab> j <Enter>
+keys g, <Tab> j j <Tab> j <Enter>
 see * 󰁯 Backups
 see off

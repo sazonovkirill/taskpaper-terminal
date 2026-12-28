@@ -59,7 +59,7 @@ fn the_shortcuts_panel_go_to_command_and_the_context_menu_show_the_config_files_
     let buffer = app.render().buffer().clone();
     let rows: Vec<String> = (0..60).map(|y| line(&buffer, y)).collect();
     assert!(
-        rows.iter().any(|row| row.ends_with("Ctrl+D, gx, Space")),
+        rows.iter().any(|row| row.ends_with("Ctrl+D, gx")),
         "{rows:#?}"
     );
     app.type_keys("?:toggle done");
@@ -67,7 +67,7 @@ fn the_shortcuts_panel_go_to_command_and_the_context_menu_show_the_config_files_
     let rows: Vec<String> = (0..60).map(|y| line(&buffer, y)).collect();
     assert!(
         rows.iter()
-            .any(|row| row.contains("Toggle Done") && row.contains("Ctrl+D, gx, Space")),
+            .any(|row| row.contains("Toggle Done") && row.contains("Ctrl+D, gx")),
         "{rows:#?}"
     );
     app.press(KeyCode::Esc, KeyModifiers::NONE);
@@ -76,7 +76,7 @@ fn the_shortcuts_panel_go_to_command_and_the_context_menu_show_the_config_files_
     let buffer = app.render().buffer().clone();
     let rows: Vec<String> = (0..60).map(|y| line(&buffer, y)).collect();
     assert!(
-        rows.iter().any(|row| row.contains("Ctrl+D, gx, Space")),
+        rows.iter().any(|row| row.contains("Ctrl+D, gx")),
         "{rows:#?}"
     );
 }

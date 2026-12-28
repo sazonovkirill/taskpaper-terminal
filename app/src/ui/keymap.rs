@@ -1166,6 +1166,9 @@ pub struct Keymap {
     /// Whether the key just handled ended a sequence that was a binding of its own, whose message
     /// came back instead, so the key is still to be handled.
     replay: bool,
+    /// Whether `Enter` ends editing and `Ctrl+Enter` adds the next block, or the other way round
+    /// (`enter_finishes_editing`, D-160).
+    enter_finishes: bool,
 }
 
 impl Default for Keymap {
@@ -1196,6 +1199,7 @@ impl Default for Keymap {
             pending: Vec::new(),
             started: Duration::ZERO,
             replay: false,
+            enter_finishes: true,
         }
     }
 }
@@ -1262,6 +1266,37 @@ impl Keymap {
             }
         }
         errors
+    }
+
+    /// Gives `Enter` in edit mode to Stop Editing and `Ctrl+Enter` and `Alt+Enter` to Add Next
+    /// Block where `enter_finishes`, and the other way round where not (D-160). Those keys bound
+    /// to another command keep it.
+    pub fn set_enter_finishes(&mut self, enter_finishes: bool) {
+        self.enter_finishes = enter_finishes;
+        for (keys, command) in &mut self.edit {
+            let [(modifiers, KeyCode::Enter)] = keys.as_slice() else {
+                continue;
+            };
+            let plain = match *modifiers {
+                KeyModifiers::NONE => true,
+                KeyModifiers::CONTROL | KeyModifiers::ALT => false,
+                _ => continue,
+            };
+            if matches!(command, Command::StopEditing | Command::NewNext) {
+                *command = if plain == enter_finishes {
+                    Command::StopEditing
+                } else {
+                    Command::NewNext
+                };
+            }
+        }
+    }
+
+    /// Whether `Enter` ends editing and `Ctrl+Enter` adds the next block, as
+    /// [`Keymap::set_enter_finishes`] last set it (D-160).
+    #[must_use]
+    pub fn enter_finishes(&self) -> bool {
+        self.enter_finishes
     }
 
     /// How the keys that give `command` in `mode` read on screen, each sequence as
@@ -1776,14 +1811,18 @@ mod tests {
         check(KeyCode::Char('u'), KeyModifiers::CONTROL, up);
     }
 
-    // FR-DONE-01, FR-OPS-08, D-157
+    // FR-DONE-01, FR-OPS-08, D-157, D-160
     #[test]
     fn editing_keys_complete_undo_and_redo() {
         let none = KeyModifiers::NONE;
         let ctrl = KeyModifiers::CONTROL;
         let done = Some(&Message::ToggleDone { today: TODAY });
         check(KeyCode::Char('x'), none, done);
-        check(KeyCode::Char(' '), none, done);
+        check(
+            KeyCode::Char(' '),
+            none,
+            Some(&Message::New(NewBlock::Below, None)),
+        );
         check(KeyCode::Enter, ctrl, None);
         check(KeyCode::Char('z'), none, Some(&Message::Undo));
         check(KeyCode::Char('z'), ctrl, Some(&Message::Undo));
@@ -1969,8 +2008,8 @@ mod tests {
         check_editing(KeyCode::Char('y'), KeyModifiers::CONTROL, redo);
     }
 
-    // D-132: Space no longer folds (D-157 gives it Toggle Done), the `Alt` keys of zooming are
-    // gone, `Alt+←` and `Alt+→` go back and forward in place of `Alt+Shift+←` and `Alt+Shift+→`,
+    // D-132: Space no longer folds (D-160 makes it add a block below, as `o` does), the `Alt`
+    // keys of zooming are gone, `Alt+←` and `Alt+→` go back and forward in place of `Alt+Shift+←` and `Alt+Shift+→`,
     // and `|` toggles the Navigator, whether or not the kitty protocol reports it with `Shift`.
     #[test]
     fn the_owners_key_table_of_2026_10_16() {
@@ -1980,7 +2019,7 @@ mod tests {
         check(
             KeyCode::Char(' '),
             none,
-            Some(&Message::ToggleDone { today: TODAY }),
+            Some(&Message::New(NewBlock::Below, None)),
         );
         check(KeyCode::Char('\''), none, Some(&Message::ToggleFold));
         for code in [KeyCode::Char('l'), KeyCode::Char('h')] {
@@ -2561,6 +2600,54 @@ mod tests {
 
     fn text(edit: TextEdit) -> Message {
         Message::Text(edit)
+    }
+
+    // D-160
+    #[test]
+    fn the_enter_setting_swaps_what_enter_and_ctrl_enter_do_while_editing() {
+        let mut keymap = Keymap::default();
+        assert_eq!(keymap.bind(Mode::Edit, &[("ctrl+enter", "cycle_type")]), []);
+        let message = |keymap: &mut Keymap, modifiers| {
+            keymap.message_for(&key(KeyCode::Enter, modifiers), ms(0), EDITING)
+        };
+        assert!(keymap.enter_finishes());
+        keymap.set_enter_finishes(false);
+        assert!(!keymap.enter_finishes());
+        assert_eq!(
+            message(&mut keymap, KeyModifiers::NONE),
+            Some(Message::NewNext)
+        );
+        assert_eq!(
+            message(&mut keymap, KeyModifiers::ALT),
+            Some(Message::StopEditing)
+        );
+        assert_eq!(
+            message(&mut keymap, KeyModifiers::CONTROL),
+            Some(Message::CycleType),
+            "a key bound to another command keeps it"
+        );
+        assert_eq!(
+            message(&mut keymap, KeyModifiers::SHIFT),
+            Some(Message::ToggleTextChild)
+        );
+        assert_eq!(
+            keymap.labels(Command::StopEditing, Mode::Edit),
+            "Esc, Alt+Enter"
+        );
+        assert_eq!(keymap.labels(Command::NewNext, Mode::Edit), "Enter");
+        keymap.set_enter_finishes(true);
+        assert_eq!(
+            message(&mut keymap, KeyModifiers::NONE),
+            Some(Message::StopEditing)
+        );
+        assert_eq!(
+            message(&mut keymap, KeyModifiers::ALT),
+            Some(Message::NewNext)
+        );
+        assert_eq!(
+            keymap.labels(Command::StopEditing, Mode::Edit),
+            "Enter, Esc"
+        );
     }
 
     // FR-MODE-01, FR-MODE-03
@@ -4229,10 +4316,7 @@ mod tests {
             keymap.message_for(&press('j', KeyModifiers::NONE), ms(2), CONTEXT),
             Some(Message::MoveDown)
         );
-        assert_eq!(
-            keymap.labels(Command::ToggleDone, Mode::Navigate),
-            "Ctrl+D, Space"
-        );
+        assert_eq!(keymap.labels(Command::ToggleDone, Mode::Navigate), "Ctrl+D");
         assert_eq!(keymap.labels(Command::PageDown, Mode::Navigate), "PgDn");
         assert_eq!(keymap.labels(Command::FocusNext, Mode::Navigate), "↓");
         assert_eq!(

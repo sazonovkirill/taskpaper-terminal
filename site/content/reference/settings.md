@@ -36,6 +36,10 @@ Each setting's row says what its key in `config.toml` takes and its default. `ba
 
 {{ settings(group="Appearance") }}
 
+### Editing
+
+{{ settings(group="Editing") }}
+
 ### Files
 
 {{ settings(group="Files") }}
@@ -58,6 +62,7 @@ attachments_comments = true
 animations = "full"
 weather = true
 weather_idle_minutes = 30
+enter_finishes_editing = true
 autosave_delay_ms = 1000
 
 [backups]

@@ -75,7 +75,7 @@ The key says **where**: `o`/`O` **o**pen a line below/above · `i`/`I` **i**nsid
 
 - `mc` picks a **c**olor, `C` **C**lears it; Cycle Color (none, red, yellow, green, blue) is in Go to Command (D-138, D-149).
 - `c` adds a **c**omment from a prompt at the bottom, as `a` adds one in the attachments panel (D-149).
-- `x` or `Space` toggles done, as in a `[x]` checkbox you tick.
+- `x` toggles done, as in a `[x]` checkbox.
 - `t` = **t**oday, `w` = **w**ait a day. Lower = start, upper = due.
 - `Ctrl+[`/`Ctrl+]` start date a day earlier/later, `Ctrl+{`/`Ctrl+}` the same for due. Left = earlier, right = later; braces, the bigger brackets, for the bigger date, as `T` is to `t`. In terminals without the kitty protocol, `m[`, `m]`, `m{` and `m}` do the same (D-159).
 
@@ -108,7 +108,7 @@ Every kitty-only key has a classic twin that works in any terminal. Learn the tw
 - `Ctrl+\` opens the block in a new pane (as `Ctrl+W v`), and `Ctrl+Shift+\`, `Ctrl+|`, is the "right-click": the context menu, also `M` for **m**enu (`Ctrl+R`, **r**ight-click, in the Navigator, whose filter takes letters).
 - `\` (or `&`) opens the attachments panel, the note and comments of the block, in its pane at half width; pressed again in the panel it takes the whole pane, then closes.
 - `?` shortcuts panel; `(`/`)` page it.
-- `Enter` edits, and `Enter` again finishes, as in the app's dialogs; `Ctrl+Enter` or `Alt+Enter` finishes and starts the next block (D-157). `Esc` clears the selection.
+- `Enter` edits, and `Enter` again finishes, as in the app's dialogs; `Ctrl+Enter` or `Alt+Enter` finishes and starts the next block (D-157); the setting Enter finishes editing swaps them (D-160). `Space` adds a block below, as `o` does (D-160). `Esc` clears the selection.
 - `Tab`/`Shift+Tab` go to the next/previous pane in navigate mode, as in a browser's tabs, and indent/outdent in edit mode, as in a text editor; in navigate mode `]`/`[` indent and outdent (D-151, D-159).
 - The **Navigator** (`Ctrl+K` or `|`, a side bar) is a place finder: letters type into its filter, so its keys are arrows and `Ctrl` keys, as in fzf. `↑`/`↓` or `Ctrl+N`/`Ctrl+P` move, `←`/`→` fold, `Enter` goes, `Ctrl+\`, `Alt+Enter`, `Ctrl+V` or `Ctrl+T` opens in a new pane, `Backspace` erases, `Ctrl+Shift+\`, `Ctrl+R`, `Shift+F10` or the Menu key opens the context menu, `Esc`, `Ctrl+K` or `|` closes, `Ctrl+Q` quits.
 - **Edit mode** uses normal text-editor keys, plus `/` command menu, `Ctrl+T` cycle **t**ype, `Ctrl+B` **b**old, `Ctrl+G` inline code (or `` Alt+` ``; `Ctrl+A`/`Ctrl+E` go to the ends of the text as in readline), `↑`/`↓` edit the neighbor block.

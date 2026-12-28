@@ -31,6 +31,7 @@ import os
 import re
 import sys
 import tempfile
+import tomllib
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
@@ -166,6 +167,7 @@ RUNTIME_DEFAULTS = {"self.default_animations": ("full", "full, or reduced over S
 # Settings listed on another page besides the Settings page, by key.
 SETTING_TOPICS = {
     "theme": "appearance", "icons": "appearance", "word_wrap": "appearance",
+    "enter_finishes_editing": "modes",
     "today_starred": "views",
     "sidebar_upcoming": "views", "sidebar_overdue": "views", "sidebar_colors": "views",
     "sidebar_logbook": "views", "sidebar_starred": "views", "sidebar_flagged": "views",
@@ -812,10 +814,11 @@ def build_settings(sources):
     colors_src = sources["ui/theme/colors.rs"]
     headings = [unescape(h) for h in re.findall(r'"(?:[^"\\]|\\.)*"',
                                                  const_body(colors_src, "HEADINGS"))]
-    themes = [{"id": unescape(t[0]), "name": unescape(t[1]),
-               "group": headings[["ThemeGroup::Dark", "ThemeGroup::Light"].index(t[2].strip())],
-               "truecolor": "Source::Terminal" not in t[3]}
-              for t in tuples(const_body(colors_src, "THEMES"))]
+    vendored = tomllib.loads((SRC.parent / "themes" / "themes.toml").read_text())
+    themes = [{"id": t["id"], "name": t["name"],
+               "group": headings[["dark", "light"].index(t["group"])],
+               "truecolor": t.get("kind") != "terminal"}
+              for t in vendored["theme"]]
     choice_lists = {
         "ICONS": [unescape(t[1]) for t in tuples(const_body(src, "ICONS"))],
         "animation::NAMES": [unescape(t[1]) for t in
@@ -869,7 +872,7 @@ def setting_kind(expr, choice_lists, themes, sources):
     m = re.fullmatch(r"choices\(&([\w:]+)\)", expr)
     if m:
         return "choice", choice_lists[m.group(1)], None, None
-    if expr.startswith("SettingKind::Choice(BuiltIn::all()"):
+    if expr.startswith(("SettingKind::Choice(BuiltIn::all()", "SettingKind::Choice(ThemeChoice::all()")):
         return "choice", [t["id"] for t in themes], None, None
     m = re.fullmatch(r"SettingKind::Number\{least:(.+),unit:(\".*\"),?\}", expr)
     if m:

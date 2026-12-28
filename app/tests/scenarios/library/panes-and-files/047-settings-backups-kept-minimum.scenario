@@ -3,7 +3,7 @@ file <<END
 Errands:
 	- Post office
 END
-keys g, <Tab> j <Tab> j j j <Enter>
+keys g, <Tab> j j <Tab> j j j <Enter>
 see Backups kept: 30
 keys <BS> <BS>
 type 0

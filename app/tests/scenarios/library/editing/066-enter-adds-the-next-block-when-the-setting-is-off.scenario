@@ -1,0 +1,17 @@
+# With enter_finishes_editing = false, Enter adds the next block as before D-157 and Alt+Enter finishes editing (D-160).
+config <<END
+enter_finishes_editing = false
+END
+file <<END
+Errands:
+	- Post office
+END
+keys j <Enter> <Enter>
+type Bank
+keys <A-Enter> x
+quit
+saved <<END
+Errands:
+	- Post office
+	- Bank @done({today})
+END

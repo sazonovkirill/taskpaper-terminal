@@ -113,11 +113,11 @@ fn ctrl_z_and_ctrl_y_undo_and_redo() {
     assert_eq!(outline_rows(&mut app)[1], "  ✔ Milk");
 }
 
-// FR-DONE-01, D-157
+// FR-DONE-01, D-157, D-160
 #[test]
-fn space_completes_the_focused_block_and_ctrl_enter_does_nothing() {
+fn x_completes_the_focused_block_and_ctrl_enter_does_nothing() {
     let mut app = Harness::open("groceries.taskpaper", 50, 10);
-    app.type_keys("j ");
+    app.type_keys("jx");
     assert_eq!(outline_rows(&mut app)[1], "  ✔ Milk");
     app.press(KeyCode::Enter, KeyModifiers::CONTROL);
     assert_eq!(outline_rows(&mut app)[1], "  ✔ Milk");

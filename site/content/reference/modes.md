@@ -62,7 +62,7 @@ The creation keys add a block and open it in edit mode:
 
 | Key | Adds a block |
 |---|---|
-| `o` / `O` | below / above the focused block |
+| `o` or `Space` / `O` | below / above the focused block |
 | `i` / `I` | as its last / first child, expanding it |
 | `a` / `A` | at the end / start of its list of siblings |
 
@@ -95,6 +95,10 @@ A block is always one line: no key breaks it. Pasting text of several lines ends
 | `↑` / `↓` | Stop editing and edit the previous / next visible block, at the same column |
 | `Tab` / `Shift+Tab` | Indent / outdent the block and keep editing |
 | `Backspace` in an empty block | Delete it and edit the previous block, unless it has children or is the first row |
+
+The **Enter finishes editing** setting swaps the two: turned off, `Enter` adds the next block and `Ctrl+Enter` or `Alt+Enter` stops editing. Without the kitty protocol `Ctrl+Enter` arrives as `Enter`, so there use `Alt+Enter` or `Esc`.
+
+{{ settings(topic="modes") }}
 
 `Ctrl+B` wraps the selection, or the word at the caret, in `**`, or removes them when the caret is inside bold text. `` Alt+` `` and `Ctrl+G` do the same with backticks. Undo and redo inside a session work on the text; characters typed in a row undo together.
 

@@ -145,6 +145,9 @@ pub struct Config {
     pub(super) theme: Option<ThemeChoice>,
     /// Whether text wraps, when the file says (`word_wrap`, FR-UI-05).
     pub(super) wrap: Option<bool>,
+    /// Whether `Enter` ends editing and `Ctrl+Enter` adds the next block, or the other way round,
+    /// when the file says (`enter_finishes_editing`, D-160).
+    pub(super) enter_finishes: Option<bool>,
     /// Whether the Navigator lists each special view the file says about (`sidebar_upcoming` and
     /// so on, D-80).
     pub(super) navigator_views: Vec<(SpecialView, bool)>,
@@ -217,6 +220,17 @@ impl Config {
             Some(wrap) => self.wrap = Some(wrap),
             None => self.problems.push(Problem::InvalidValue {
                 key: "word_wrap".to_owned(),
+                expected: "true or false",
+            }),
+        }
+    }
+
+    /// Takes `enter_finishes_editing` from `item`: `true` or `false`.
+    fn read_enter_finishes(&mut self, item: &Item) {
+        match item.as_bool() {
+            Some(on) => self.enter_finishes = Some(on),
+            None => self.problems.push(Problem::InvalidValue {
+                key: "enter_finishes_editing".to_owned(),
                 expected: "true or false",
             }),
         }
@@ -446,6 +460,7 @@ fn read(text: &str, home: Option<&Path>) -> Config {
             "icons" => config.read_icons(item),
             "theme" => config.read_theme(item),
             "word_wrap" => config.read_wrap(item),
+            "enter_finishes_editing" => config.read_enter_finishes(item),
             "today_starred" => config.read_today_starred(item),
             "weather" => config.read_weather(item),
             "weather_idle_minutes" => config.read_weather_idle_minutes(item),
@@ -645,7 +660,7 @@ mod tests {
         assert_eq!(config.problems(), []);
         assert_eq!(
             config.keymap.labels(Command::ToggleDone, Mode::Navigate),
-            "Space"
+            ""
         );
         Ok(())
     }
@@ -680,7 +695,7 @@ mod tests {
         ));
         assert_eq!(
             config.keymap.labels(Command::ToggleDone, Mode::Navigate),
-            "Space, x",
+            "x",
             "nothing of the file applies"
         );
     }
@@ -712,7 +727,7 @@ mod tests {
         );
         assert_eq!(
             config.keymap.labels(Command::ToggleDone, Mode::Navigate),
-            "Ctrl+D, Space, x"
+            "Ctrl+D, x"
         );
         let config = read("keymap = 1\n", None);
         assert_eq!(
@@ -769,7 +784,7 @@ mod tests {
             keymap.labels(Command::MoveUp, Mode::Navigate),
             "Alt+Shift+↑, K, Alt+k, Alt+↑"
         );
-        assert_eq!(keymap.labels(Command::ToggleDone, Mode::Navigate), "Space");
+        assert_eq!(keymap.labels(Command::ToggleDone, Mode::Navigate), "");
         assert_eq!(
             keymap.labels(Command::GoHome, Mode::Navigate),
             "ggg, Ctrl+', gh"
@@ -1026,6 +1041,25 @@ mod tests {
             config.problems(),
             [Problem::InvalidValue {
                 key: "word_wrap".to_owned(),
+                expected: "true or false",
+            }]
+        );
+    }
+
+    // D-160, FR-SET-04
+    #[test]
+    fn enter_finishes_editing_is_true_or_false_and_anything_else_is_reported() {
+        assert_eq!(read("", None).enter_finishes, None);
+        assert_eq!(
+            read("enter_finishes_editing = false\n", None).enter_finishes,
+            Some(false)
+        );
+        let config = read("enter_finishes_editing = 1\n", None);
+        assert_eq!(config.enter_finishes, None);
+        assert_eq!(
+            config.problems(),
+            [Problem::InvalidValue {
+                key: "enter_finishes_editing".to_owned(),
                 expected: "true or false",
             }]
         );

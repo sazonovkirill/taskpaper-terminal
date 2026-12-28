@@ -30,7 +30,7 @@ Edits are applied to the document as the user types (one undo step per edit sess
 | Key | Any block |
 |---|---|
 | `Enter` | End editing, as `Esc` does (D-157) |
-| `Ctrl+Enter`, `Alt+Enter` | End editing; create the next block in edit mode (§3, D-157) |
+| `Ctrl+Enter`, `Alt+Enter` | End editing; create the next block in edit mode (§3, D-157). The setting `enter_finishes_editing`, turned off, swaps these two rows (D-160) |
 | `Shift+Enter`, `Ctrl+N` | Edit the project's or task's first text child, or that child's parent (§3.1, D-158) |
 | `↑` / `↓` | End editing and edit the previous / next visible block, dividers included (D-52), with the caret as many graphemes from the start as it was, or at the end of a shorter text, before a project's `:`, like moving between lines in a traditional editor. Each block's session is its own undo step. On the first / last such block nothing happens |
 | `Esc` | End editing |

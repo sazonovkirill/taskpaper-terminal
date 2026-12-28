@@ -62,6 +62,18 @@ fn a_new_list_is_written_from_scratch_with_o_ctrl_enter_alt_enter_and_backspace(
     assert_eq!(saved(&mut app), "Trip:\n- Book flights\n- Pack");
 }
 
+// FR-MODE-04, D-160
+#[test]
+fn space_adds_a_block_below_as_o_does() {
+    let mut app = Harness::open("groceries.taskpaper", 50, 16);
+    app.type_keys("j");
+    press(&mut app, KeyCode::Char(' '), 1);
+    assert!(status_line(&mut app).starts_with(&format!("{EDIT} · ")));
+    app.type_keys("Butter");
+    press(&mut app, KeyCode::Esc, 1);
+    assert_eq!(outline_rows(&mut app)[1..3], ["  - Milk", "  - Butter"]);
+}
+
 // FR-MODE-04, OQ-03
 #[test]
 fn shift_o_adds_a_block_above_i_a_last_child_and_shift_i_a_first_child() {

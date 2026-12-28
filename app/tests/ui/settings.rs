@@ -8,7 +8,7 @@ use crossterm::event::{Event, KeyCode, KeyModifiers};
 use ratatui::style::{Color, Modifier};
 use taskpaper_terminal::ui::{ColorSupport, Input};
 
-use crate::support::{Harness, line};
+use crate::support::{EDIT, Harness, line, outline_rows};
 
 const OUTLINE: &str = "- buy milk and eggs from the shop\n";
 
@@ -19,6 +19,11 @@ const DRACULA_BACKGROUND: Color = Color::Rgb(0x28, 0x2a, 0x36);
 
 fn press(app: &mut Harness, code: KeyCode) {
     app.press(code, KeyModifiers::NONE);
+}
+
+fn status(app: &mut Harness) -> String {
+    let buffer = app.render().buffer().clone();
+    line(&buffer, buffer.area.height - 1)
 }
 
 /// A 70×20 app on [`OUTLINE`] with `settings` as its settings file, its window opened with `g,`.
@@ -74,7 +79,7 @@ fn background(app: &mut Harness) -> Color {
 /// Goes to the Files group's settings.
 fn files(app: &mut Harness) {
     press(app, KeyCode::Tab);
-    press(app, KeyCode::Char('j'));
+    app.type_keys("jj");
     press(app, KeyCode::Tab);
 }
 
@@ -92,8 +97,8 @@ fn g_comma_opens_the_window_with_the_appearance_settings_and_esc_closes_it() {
         [
             "┌ Settings ──────────────────────────────────────────────────────────┐",
             "│ Appearance    │   ● Theme                           Terminal Dark  │",
-            "│ Files         │     No truecolor here: themes show as Terminal Dark│",
-            "│               │ * ◇ Icons                                    none  │",
+            "│ Editing       │     No truecolor here: themes show as Terminal Dark│",
+            "│ Files         │ * ◇ Icons                                    none  │",
             "│               │     Nerd Font icons; choose none if they show as b…│",
             "│               │   ↩ Word wrap                                 off  │",
             "│               │     Wrap long text, or end it in … on one line     │",
@@ -161,7 +166,7 @@ fn open_settings_in_go_to_command_opens_the_window() {
 fn tab_switches_to_the_groups_where_j_shows_the_files_settings() {
     let mut app = opened(SETTINGS);
     press(&mut app, KeyCode::Tab);
-    press(&mut app, KeyCode::Char('j'));
+    app.type_keys("jj");
     let buffer = app.render().buffer().clone();
     let files_row = (0..buffer.area.height)
         .find(|&y| line(&buffer, y).contains("│ Files "))
@@ -179,8 +184,8 @@ fn tab_switches_to_the_groups_where_j_shows_the_files_settings() {
         rows[1..9],
         [
             "│ Appearance    │   ◷ Autosave delay                        1000 ms  │",
-            "│ Files         │     How long after the last change the file is sav…│",
-            "│               │   ↺ Backups                                    on  │",
+            "│ Editing       │     How long after the last change the file is sav…│",
+            "│ Files         │   ↺ Backups                                    on  │",
             "│               │     Keep a copy of each file as it was each day    │",
             "│               │   ▭ Backup folder                         default  │",
             "│               │     Where the copies go; empty for the default fol…│",
@@ -202,8 +207,8 @@ fn a_short_window_scrolls_to_the_highlighted_setting_which_is_reversed() {
         rows[1..7],
         [
             "│ Appearance    │   ↺ Backups                                    on  │",
-            "│ Files         │     Keep a copy of each file as it was each day    │",
-            "│               │   ▭ Backup folder                         default  │",
+            "│ Editing       │     Keep a copy of each file as it was each day    │",
+            "│ Files         │   ▭ Backup folder                         default  │",
             "│               │     Where the copies go; empty for the default fol…│",
             "│               │   ↺ Backups kept                               30  │",
             "│               │     How many daily copies of each file are kept    │",
@@ -300,7 +305,7 @@ fn icons_switch_at_once_behind_the_window() {
         "Nerd Font icons now"
     );
     assert_eq!(config(&app), "# Mine\nicons = \"nerd\" # boxes otherwise\n");
-    assert!(window(&mut app)[3].starts_with("│               │   \u{f0832} Icons"));
+    assert!(window(&mut app)[3].starts_with("│ Files         │   \u{f0832} Icons"));
     press(&mut app, KeyCode::Enter);
     let picker = app.render().to_string();
     assert!(picker.contains("┌Icons"), "{picker}");
@@ -327,6 +332,44 @@ fn word_wrap_toggles_at_once_and_is_kept_for_the_next_start() {
         line(&buffer, 2),
         "▌ - buy milk and eggs from the",
         "on from the start"
+    );
+}
+
+// D-160, FR-SET-03, FR-SET-04
+#[test]
+fn turning_enter_finishes_editing_off_makes_enter_add_the_next_block_and_is_kept() {
+    let mut app = Harness::with_config(OUTLINE, "", 50, 20);
+    app.type_keys("g,");
+    press(&mut app, KeyCode::Tab);
+    press(&mut app, KeyCode::Char('j'));
+    press(&mut app, KeyCode::Tab);
+    assert_eq!(
+        window(&mut app)[1..3],
+        [
+            "│ Appearance    │   ✎ Enter finishes editing on  │",
+            "│ Editing       │     Off: Enter adds the next b…│",
+        ]
+    );
+    press(&mut app, KeyCode::Char(' '));
+    app.settle();
+    assert_eq!(config(&app), "enter_finishes_editing = false\n");
+    press(&mut app, KeyCode::Esc);
+    press(&mut app, KeyCode::Enter);
+    app.type_keys("!");
+    press(&mut app, KeyCode::Enter);
+    app.type_keys("bread");
+    app.press(KeyCode::Enter, KeyModifiers::CONTROL);
+    assert_eq!(
+        outline_rows(&mut app)[..2],
+        ["- buy milk and eggs from the shop!", "- bread"]
+    );
+    assert!(!status(&mut app).starts_with(EDIT), "Ctrl+Enter finished");
+    let mut app = Harness::with_config(OUTLINE, "enter_finishes_editing = false\n", 50, 20);
+    press(&mut app, KeyCode::Enter);
+    press(&mut app, KeyCode::Enter);
+    assert_eq!(
+        outline_rows(&mut app)[..2],
+        ["- buy milk and eggs from the shop", "-"]
     );
 }
 
@@ -594,8 +637,8 @@ fn a_narrow_window_cuts_names_short_of_their_values_and_keeps_the_end_of_the_pat
         rows[1..6],
         [
             "│ Appearance    │   ● … Terminal Dark  │",
-            "│ Files         │     No truecolor her…│",
-            "│               │ * ◇ Icons      none  │",
+            "│ Editing       │     No truecolor her…│",
+            "│ Files         │ * ◇ Icons      none  │",
             "│               │     Nerd Font icons;…│",
             "│               │   ↩ Word wrap   off  │",
         ]

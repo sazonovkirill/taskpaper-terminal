@@ -307,6 +307,9 @@ impl Tui {
             self.theme = theme;
         }
         self.keymap = config.keymap;
+        if let Some(on) = config.enter_finishes {
+            self.set_enter_finishes(on);
+        }
         if let Some(setting) = config.icons {
             self = self.with_icons(setting);
         }
