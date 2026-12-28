@@ -162,6 +162,16 @@
    "menu_only": false,
    "keys": [
     {
+     "label": "}",
+     "presses": [
+      [
+       "}"
+      ]
+     ],
+     "kitty": false,
+     "alt": false
+    },
+    {
      "label": "Ctrl+↓",
      "presses": [
       [
@@ -197,6 +207,16 @@
    "panel": false,
    "menu_only": false,
    "keys": [
+    {
+     "label": "{",
+     "presses": [
+      [
+       "{"
+      ]
+     ],
+     "kitty": false,
+     "alt": false
+    },
     {
      "label": "Ctrl+↑",
      "presses": [
@@ -1605,22 +1625,44 @@
    "name": "Indent",
    "config": "indent",
    "mode": "navigate",
-   "group": "Selection",
+   "group": "Structure",
    "topic": "structure",
-   "panel": false,
+   "panel": true,
    "menu_only": false,
-   "keys": []
+   "keys": [
+    {
+     "label": "]",
+     "presses": [
+      [
+       "]"
+      ]
+     ],
+     "kitty": false,
+     "alt": false
+    }
+   ]
   },
   {
    "id": "navigate-outdent",
    "name": "Outdent",
    "config": "outdent",
    "mode": "navigate",
-   "group": "Selection",
+   "group": "Structure",
    "topic": "structure",
-   "panel": false,
+   "panel": true,
    "menu_only": false,
-   "keys": []
+   "keys": [
+    {
+     "label": "[",
+     "presses": [
+      [
+       "["
+      ]
+     ],
+     "kitty": false,
+     "alt": false
+    }
+   ]
   },
   {
    "id": "navigate-move-up",
@@ -2154,8 +2196,22 @@
    "menu_only": false,
    "keys": [
     {
-     "label": "[",
+     "label": "Ctrl+[",
      "presses": [
+      [
+       "Ctrl",
+       "["
+      ]
+     ],
+     "kitty": true,
+     "alt": false
+    },
+    {
+     "label": "m[",
+     "presses": [
+      [
+       "m"
+      ],
       [
        "["
       ]
@@ -2176,8 +2232,22 @@
    "menu_only": false,
    "keys": [
     {
-     "label": "]",
+     "label": "Ctrl+]",
      "presses": [
+      [
+       "Ctrl",
+       "]"
+      ]
+     ],
+     "kitty": true,
+     "alt": false
+    },
+    {
+     "label": "m]",
+     "presses": [
+      [
+       "m"
+      ],
       [
        "]"
       ]
@@ -2198,8 +2268,22 @@
    "menu_only": false,
    "keys": [
     {
-     "label": "{",
+     "label": "Ctrl+{",
      "presses": [
+      [
+       "Ctrl",
+       "{"
+      ]
+     ],
+     "kitty": true,
+     "alt": false
+    },
+    {
+     "label": "m{",
+     "presses": [
+      [
+       "m"
+      ],
       [
        "{"
       ]
@@ -2220,8 +2304,22 @@
    "menu_only": false,
    "keys": [
     {
-     "label": "}",
+     "label": "Ctrl+}",
      "presses": [
+      [
+       "Ctrl",
+       "}"
+      ]
+     ],
+     "kitty": true,
+     "alt": false
+    },
+    {
+     "label": "m}",
+     "presses": [
+      [
+       "m"
+      ],
       [
        "}"
       ]
@@ -6460,6 +6558,16 @@
       "panel": false,
       "keys": [
        {
+        "label": "}",
+        "presses": [
+         [
+          "}"
+         ]
+        ],
+        "kitty": false,
+        "alt": false
+       },
+       {
         "label": "Ctrl+↓",
         "presses": [
          [
@@ -6490,6 +6598,16 @@
       "label": "Previous Sibling",
       "panel": false,
       "keys": [
+       {
+        "label": "{",
+        "presses": [
+         [
+          "{"
+         ]
+        ],
+        "kitty": false,
+        "alt": false
+       },
        {
         "label": "Ctrl+↑",
         "presses": [
@@ -7428,6 +7546,40 @@
     "sub": "navigate mode",
     "rows": [
      {
+      "label": "Indent",
+      "panel": true,
+      "keys": [
+       {
+        "label": "]",
+        "presses": [
+         [
+          "]"
+         ]
+        ],
+        "kitty": false,
+        "alt": false
+       }
+      ],
+      "typed": []
+     },
+     {
+      "label": "Outdent",
+      "panel": true,
+      "keys": [
+       {
+        "label": "[",
+        "presses": [
+         [
+          "["
+         ]
+        ],
+        "kitty": false,
+        "alt": false
+       }
+      ],
+      "typed": []
+     },
+     {
       "label": "Move Up",
       "panel": true,
       "keys": [
@@ -7869,8 +8021,22 @@
       "panel": false,
       "keys": [
        {
-        "label": "[",
+        "label": "Ctrl+[",
         "presses": [
+         [
+          "Ctrl",
+          "["
+         ]
+        ],
+        "kitty": true,
+        "alt": false
+       },
+       {
+        "label": "m[",
+        "presses": [
+         [
+          "m"
+         ],
          [
           "["
          ]
@@ -7886,8 +8052,22 @@
       "panel": false,
       "keys": [
        {
-        "label": "]",
+        "label": "Ctrl+]",
         "presses": [
+         [
+          "Ctrl",
+          "]"
+         ]
+        ],
+        "kitty": true,
+        "alt": false
+       },
+       {
+        "label": "m]",
+        "presses": [
+         [
+          "m"
+         ],
          [
           "]"
          ]
@@ -7903,8 +8083,22 @@
       "panel": false,
       "keys": [
        {
-        "label": "{",
+        "label": "Ctrl+{",
         "presses": [
+         [
+          "Ctrl",
+          "{"
+         ]
+        ],
+        "kitty": true,
+        "alt": false
+       },
+       {
+        "label": "m{",
+        "presses": [
+         [
+          "m"
+         ],
          [
           "{"
          ]
@@ -7920,8 +8114,22 @@
       "panel": false,
       "keys": [
        {
-        "label": "}",
+        "label": "Ctrl+}",
         "presses": [
+         [
+          "Ctrl",
+          "}"
+         ]
+        ],
+        "kitty": true,
+        "alt": false
+       },
+       {
+        "label": "m}",
+        "presses": [
+         [
+          "m"
+         ],
          [
           "}"
          ]
@@ -9632,8 +9840,6 @@
    "New Note at Start",
    "Select Inbox Project",
    "Reset Inbox Project",
-   "Indent",
-   "Outdent",
    "Group",
    "Clear Start Date",
    "Clear Due Date",

@@ -49,12 +49,12 @@ pub const REGISTRY: &[Entry] = &[
     entry!(
         Command::FocusNextSibling,
         Mode::Navigate,
-        &["ctrl+down", "g j"]
+        &["}", "ctrl+down", "g j"]
     ),
     entry!(
         Command::FocusPreviousSibling,
         Mode::Navigate,
-        &["ctrl+up", "g k"]
+        &["{", "ctrl+up", "g k"]
     ),
     entry!(Command::FocusFirstSibling, Mode::Navigate, &["^"]),
     entry!(Command::FocusLastSibling, Mode::Navigate, &["$"]),
@@ -288,8 +288,8 @@ pub const REGISTRY: &[Entry] = &[
         Mode::Navigate,
         &["esc"],
     ),
-    entry!(Command::Indent, Mode::Navigate, &[]),
-    entry!(Command::Outdent, Mode::Navigate, &[]),
+    entry!(Command::Indent, Mode::Navigate, &["]"]),
+    entry!(Command::Outdent, Mode::Navigate, &["["]),
     entry!(Command::MoveUp, Mode::Navigate, &["K", "alt+k", "alt+up"]),
     entry!(
         Command::MoveDown,
@@ -338,22 +338,22 @@ pub const REGISTRY: &[Entry] = &[
     entry!(
         Command::ChangeDate(DateTag::Start, DateChange::Earlier),
         Mode::Navigate,
-        &["["],
+        &["ctrl+[", "m ["],
     ),
     entry!(
         Command::ChangeDate(DateTag::Start, DateChange::Later),
         Mode::Navigate,
-        &["]"],
+        &["ctrl+]", "m ]"],
     ),
     entry!(
         Command::ChangeDate(DateTag::Due, DateChange::Earlier),
         Mode::Navigate,
-        &["{"],
+        &["ctrl+{", "m {"],
     ),
     entry!(
         Command::ChangeDate(DateTag::Due, DateChange::Later),
         Mode::Navigate,
-        &["}"],
+        &["ctrl+}", "m }"],
     ),
     entry!(
         Command::OpenDatePrompt(DateTag::Start),
@@ -723,6 +723,8 @@ const SHORTCUTS: &[(Mode, Group, &[Command])] = &[
         Mode::Navigate,
         Group::Structure,
         &[
+            Command::Indent,
+            Command::Outdent,
             Command::MoveUp,
             Command::MoveDown,
             Command::Cut,
@@ -914,7 +916,7 @@ mod tests {
                 ("Zoom and History", 13),
                 ("Editing and Creating", 5),
                 ("Selection", 3),
-                ("Structure", 7),
+                ("Structure", 9),
                 ("Block Metadata", 9),
                 ("View and Panels", 12),
             ]

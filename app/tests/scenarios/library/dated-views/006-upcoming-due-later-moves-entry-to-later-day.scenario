@@ -1,4 +1,4 @@
-# } on an Upcoming entry moves it under a later day and the focus goes with it.
+# m} on an Upcoming entry moves it under a later day and the focus goes with it.
 file <<END
 - First @due({today+1})
 - Second @due({today+1})
@@ -6,7 +6,7 @@ file <<END
 END
 keys gU
 see ▌ - First
-keys }} k
+keys m } m } k
 see ▌ - Second
 keys j j
 see ▌ - Third

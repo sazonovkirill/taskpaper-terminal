@@ -8,7 +8,7 @@ keys gt G <A-k> <A-k>
 see ▌ - C
 keys W
 hide - C
-keys gh G {
+keys gh G m {
 see - C
 keys gt gg
 see ▌ - C

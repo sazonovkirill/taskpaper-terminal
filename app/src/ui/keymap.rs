@@ -883,17 +883,23 @@ fn save_as_message(key: Key) -> Option<Message> {
 /// The key `key` is, as both key reportings send it (D-42): the kitty protocol sends `Alt+Shift+Z`
 /// and `Ctrl+Shift+Z` as `z` with `Shift`, where other reportings send `Z`, and both become `Z`;
 /// legacy reporting sends `Ctrl+\` as the byte `0x1c`, which reads as `Ctrl+4`, and it becomes
-/// `Ctrl+\` again (D-145); the kitty protocol sends `Ctrl+Shift+\` as `\` with `Ctrl+Shift`, and
-/// it becomes `Ctrl+|`, the shifted key other reportings send (D-151).
+/// `Ctrl+\` again (D-145); the kitty protocol sends `Ctrl+Shift+\`, `Ctrl+Shift+[` and
+/// `Ctrl+Shift+]` as `\`, `[` and `]` with `Ctrl+Shift`, and they become `Ctrl+|`, `Ctrl+{` and
+/// `Ctrl+}`, the shifted keys other reportings send (D-151, D-159).
 fn normalized(key: KeyEvent) -> Key {
+    let ctrl_shift = KeyModifiers::CONTROL.union(KeyModifiers::SHIFT);
     match key.code {
         KeyCode::Char('4') if key.modifiers == KeyModifiers::CONTROL => {
             (key.modifiers, KeyCode::Char('\\'))
         }
-        KeyCode::Char('\\')
-            if key.modifiers == KeyModifiers::CONTROL.union(KeyModifiers::SHIFT) =>
-        {
+        KeyCode::Char('\\') if key.modifiers == ctrl_shift => {
             (KeyModifiers::CONTROL, KeyCode::Char('|'))
+        }
+        KeyCode::Char('[') if key.modifiers == ctrl_shift => {
+            (KeyModifiers::CONTROL, KeyCode::Char('{'))
+        }
+        KeyCode::Char(']') if key.modifiers == ctrl_shift => {
+            (KeyModifiers::CONTROL, KeyCode::Char('}'))
         }
         KeyCode::Char(c) => (
             key.modifiers.difference(KeyModifiers::SHIFT),
@@ -1700,11 +1706,21 @@ mod tests {
         check(KeyCode::Char('G'), none, last);
     }
 
-    // FR-NAV-01, keybindings.md §6: `gj`/`gk` beside `Ctrl+↓`/`Ctrl+↑`, which macOS takes.
+    // FR-NAV-01, keybindings.md §6, D-159: `}`/`{` and `gj`/`gk` beside `Ctrl+↓`/`Ctrl+↑`, which
+    // macOS takes; the kitty protocol may add `Shift` to the braces.
     #[test]
-    fn ctrl_arrows_and_g_j_g_k_move_to_the_next_and_previous_sibling() {
+    fn braces_ctrl_arrows_and_g_j_g_k_move_to_the_next_and_previous_sibling() {
         let next = Some(&Message::FocusSibling(Sibling::Next));
         let previous = Some(&Message::FocusSibling(Sibling::Previous));
+        for modifiers in [KeyModifiers::NONE, KeyModifiers::SHIFT] {
+            check(KeyCode::Char('}'), modifiers, next);
+            check(KeyCode::Char('{'), modifiers, previous);
+        }
+        check_editing(
+            KeyCode::Char('}'),
+            KeyModifiers::NONE,
+            Some(&Message::Text(TextEdit::Insert('}'))),
+        );
         check(KeyCode::Down, KeyModifiers::CONTROL, next);
         check(KeyCode::Up, KeyModifiers::CONTROL, previous);
         assert_eq!(messages("gj", CONTEXT), [None, next.cloned()]);
@@ -1782,16 +1798,12 @@ mod tests {
     // FR-TAG-06, D-26, D-42: plain characters, which both key reportings send alike; the kitty
     // protocol may add `Shift` to shifted ones.
     #[test]
-    fn date_keys_set_and_move_the_start_and_due_dates() {
+    fn date_keys_set_the_start_and_due_dates() {
         for (c, tag, change) in [
             ('t', DateTag::Start, DateChange::Today),
             ('w', DateTag::Start, DateChange::Tomorrow),
             ('T', DateTag::Due, DateChange::Today),
             ('W', DateTag::Due, DateChange::Tomorrow),
-            ('[', DateTag::Start, DateChange::Earlier),
-            (']', DateTag::Start, DateChange::Later),
-            ('{', DateTag::Due, DateChange::Earlier),
-            ('}', DateTag::Due, DateChange::Later),
         ] {
             let expected = Message::ChangeDate {
                 tag,
@@ -1799,7 +1811,7 @@ mod tests {
                 today: TODAY,
             };
             check(KeyCode::Char(c), KeyModifiers::NONE, Some(&expected));
-            if matches!(c, 'T' | 'Y' | '{' | '}') {
+            if matches!(c, 'T' | 'W') {
                 check(KeyCode::Char(c), KeyModifiers::SHIFT, Some(&expected));
             }
             check_editing(
@@ -1816,6 +1828,47 @@ mod tests {
                 change: DateChange::Today,
                 today: TODAY,
             }),
+        );
+    }
+
+    // FR-TAG-06, D-159, keybindings.md §1: `Ctrl+[`/`Ctrl+]` move the start date and
+    // `Ctrl+{`/`Ctrl+}` the due date a day earlier or later. Only the kitty protocol reports
+    // them: it sends `Ctrl+{` and `Ctrl+}` as `[` and `]` with `Ctrl+Shift`, which the keymap
+    // reads as the braces, other reportings may send the braces themselves, and legacy
+    // reporting sends `Ctrl+[` as `Esc` and both `Ctrl+]` and `Ctrl+}` as the byte `0x1d`, which
+    // reads as `Ctrl+5` and so moves no date. `m[`, `m]`, `m{` and `m}` are the classic variants.
+    #[test]
+    fn ctrl_brackets_ctrl_braces_and_m_brackets_move_the_start_and_due_dates() {
+        let ctrl = KeyModifiers::CONTROL;
+        let ctrl_shift = KeyModifiers::CONTROL | KeyModifiers::SHIFT;
+        for (bracket, shifted, brace, tag, change) in [
+            ('[', '[', '{', DateTag::Start, DateChange::Earlier),
+            (']', ']', '}', DateTag::Start, DateChange::Later),
+            ('{', '[', '{', DateTag::Due, DateChange::Earlier),
+            ('}', ']', '}', DateTag::Due, DateChange::Later),
+        ] {
+            let expected = Some(Message::ChangeDate {
+                tag,
+                change,
+                today: TODAY,
+            });
+            check(KeyCode::Char(bracket), ctrl, expected.as_ref());
+            if bracket == brace {
+                check(KeyCode::Char(shifted), ctrl_shift, expected.as_ref());
+                check(KeyCode::Char(brace), ctrl_shift, expected.as_ref());
+            }
+            assert_eq!(
+                messages(&format!("m{bracket}"), CONTEXT),
+                [None, expected],
+                "m{bracket}"
+            );
+            check_editing(KeyCode::Char(bracket), ctrl, None);
+        }
+        check(KeyCode::Char('5'), ctrl, None);
+        check(
+            KeyCode::Esc,
+            KeyModifiers::NONE,
+            Some(&Message::Select(SelectionChange::Clear)),
         );
     }
 
@@ -2355,9 +2408,13 @@ mod tests {
                 "ctrl+'",
                 "ctrl+,",
                 "ctrl+.",
+                "ctrl+[",
+                "ctrl+]",
                 "ctrl+enter",
                 "ctrl+m",
+                "ctrl+{",
                 "ctrl+|",
+                "ctrl+}",
                 "menu",
                 "shift+enter"
             ]
@@ -4656,11 +4713,12 @@ mod tests {
         );
     }
 
-    // FR-UI-03, FR-OPS-02, FR-NAV-04, keybindings.md §2 and §3, D-151, D-152: in navigate mode
-    // `Tab` and `Shift+Tab` move to the pane on the right and left and `>`/`<` go forward and
-    // back, so only edit mode's `Tab` and `Shift+Tab` indent and outdent.
+    // FR-UI-03, FR-OPS-02, FR-NAV-04, keybindings.md §2 and §3, D-151, D-152, D-159: in navigate
+    // mode `Tab` and `Shift+Tab` move to the pane on the right and left, `>`/`<` go forward and
+    // back and `]`/`[` indent and outdent, which edit mode's `Tab` and `Shift+Tab` do; the brackets
+    // are plain characters, so both key reportings send them alike, and edit mode types them.
     #[test]
-    fn tab_and_shift_tab_move_between_panes_in_navigate_mode_and_indent_in_edit_mode() {
+    fn tab_moves_between_panes_and_brackets_indent_in_navigate_mode_and_tab_indents_in_edit_mode() {
         let none = KeyModifiers::NONE;
         let shift = KeyModifiers::SHIFT;
         let right = Message::Pane(PaneChange::FocusRight);
@@ -4669,11 +4727,18 @@ mod tests {
         check(KeyCode::BackTab, shift, Some(&left));
         check(KeyCode::Char('>'), none, Some(&Message::Forward));
         check(KeyCode::Char('<'), none, Some(&Message::Back));
+        check(KeyCode::Char(']'), none, Some(&Message::Indent));
+        check(KeyCode::Char('['), none, Some(&Message::Outdent));
         check_editing(KeyCode::Tab, none, Some(&Message::Indent));
         check_editing(KeyCode::BackTab, shift, Some(&Message::Outdent));
+        check_editing(
+            KeyCode::Char('['),
+            none,
+            Some(&Message::Text(TextEdit::Insert('['))),
+        );
         let keymap = Keymap::default();
-        assert_eq!(keymap.bindings(Command::Indent, true), "");
-        assert_eq!(keymap.bindings(Command::Outdent, true), "");
+        assert_eq!(keymap.bindings(Command::Indent, true), "]");
+        assert_eq!(keymap.bindings(Command::Outdent, true), "[");
         assert_eq!(keymap.bindings(Command::Back, true), "<, H, Alt+←");
         assert_eq!(keymap.bindings(Command::Forward, true), ">, L, Alt+→");
     }

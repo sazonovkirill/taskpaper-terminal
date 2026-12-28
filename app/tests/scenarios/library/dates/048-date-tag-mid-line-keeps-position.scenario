@@ -5,7 +5,7 @@ Home:
 Note text
 - Email me@example.com
 END
-keys } j T j t j W
+keys m } j T j t j W
 quit
 saved <<END
 - Call @due({today+1}) Bob

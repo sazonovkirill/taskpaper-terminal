@@ -1,11 +1,11 @@
-# { on an Overdue entry moves it to an older date group, ahead of the others, keeping the focus on it.
+# m{ on an Overdue entry moves it to an older date group, ahead of the others, keeping the focus on it.
 file <<END
 - Alpha @due({today-2})
 - Beta @due({today-1})
 END
 keys gO j
 see ▌ - Beta
-keys {{ j
+keys m { m { j
 see ▌ - Alpha
 quit
 saved <<END

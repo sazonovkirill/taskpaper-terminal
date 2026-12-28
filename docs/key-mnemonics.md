@@ -34,6 +34,8 @@ The logic behind the default key bindings, as an aid to memorizing them. [keybin
 | `gg` first block | `G` last block | vim |
 | `,` zoom out | `<` (Shift+`,`) back | the `,<` key goes out or back (D-152) |
 | `.` zoom in | `>` (Shift+`.`) forward | the `.>` key goes in or forward, like a browser's arrows (D-152) |
+| `[` outdent | `{` (Shift+`[`) previous sibling | left = out, or a step back along the level (D-159) |
+| `]` indent | `}` (Shift+`]`) next sibling | right = in, or a step forward along the level (D-159) |
 
 ## 3. Creating blocks: *where*
 
@@ -75,11 +77,11 @@ The key says **where**: `o`/`O` **o**pen a line below/above · `i`/`I` **i**nsid
 - `c` adds a **c**omment from a prompt at the bottom, as `a` adds one in the attachments panel (D-149).
 - `x` or `Space` toggles done, as in a `[x]` checkbox you tick.
 - `t` = **t**oday, `w` = **w**ait a day. Lower = start, upper = due.
-- `[`/`]` start date a day earlier/later, `{`/`}` the same for due. Left = earlier, right = later.
+- `Ctrl+[`/`Ctrl+]` start date a day earlier/later, `Ctrl+{`/`Ctrl+}` the same for due. Left = earlier, right = later; braces, the bigger brackets, for the bigger date, as `T` is to `t`. In terminals without the kitty protocol, `m[`, `m]`, `m{` and `m}` do the same (D-159).
 
 ## 7. Modifier keys
 
-- **Ctrl = standard app shortcuts.** `Ctrl+C/X/V` copy/cut/paste, `Ctrl+Z/Y` undo/redo, `Ctrl+A` all, `Ctrl+Q` quit, `Ctrl+K` the Navigator, as the quick switchers of other apps (D-151), `Ctrl+P` command palette (D-72), `Ctrl+T` convert the **t**ype (as in edit mode; Choose Theme is in the palette), `Ctrl+R` redo (vim), `Ctrl+↑/↓` jump between siblings (`gk`/`gj` too).
+- **Ctrl = standard app shortcuts.** `Ctrl+C/X/V` copy/cut/paste, `Ctrl+Z/Y` undo/redo, `Ctrl+A` all, `Ctrl+Q` quit, `Ctrl+K` the Navigator, as the quick switchers of other apps (D-151), `Ctrl+P` command palette (D-72), `Ctrl+T` convert the **t**ype (as in edit mode; Choose Theme is in the palette), `Ctrl+R` redo (vim), `Ctrl+↑/↓` jump between siblings (`{`/`}` and `gk`/`gj` too).
 - **Alt = carry the block, or a second route.** `Alt+k/j` (`Alt+↑/↓`) move the block up/down, `Alt+Shift+h/l` narrow/widen the pane, `Alt+←/→` back/forward (as in a browser), `Alt+z` wrap (as in VS Code), `Alt+1…9` panes. Every Alt key also has a route without Alt (a `g` key, a letter, `Ctrl+W`, or the command palette), because macOS needs a terminal setting for Alt.
 
 ## 8. Panes: `Ctrl+W` then a vim letter
@@ -96,6 +98,8 @@ Every kitty-only key has a classic twin that works in any terminal. Learn the tw
 |---|---|
 | `Ctrl+Enter` next block, while editing | `Alt+Enter` |
 | `Ctrl+'` home | `gh` |
+| `Ctrl+[` / `Ctrl+]` start date earlier / later | `m[` / `m]` |
+| `Ctrl+{` / `Ctrl+}` due date earlier / later | `m{` / `m}` |
 | `Ctrl+Shift+\`, Menu key | `M` (`Ctrl+R` in the Navigator), `Shift+F10` |
 
 ## 10. Odds and ends
@@ -105,7 +109,7 @@ Every kitty-only key has a classic twin that works in any terminal. Learn the tw
 - `\` (or `&`) opens the attachments panel, the note and comments of the block, in its pane at half width; pressed again in the panel it takes the whole pane, then closes.
 - `?` shortcuts panel; `(`/`)` page it.
 - `Enter` edits, and `Enter` again finishes, as in the app's dialogs; `Ctrl+Enter` or `Alt+Enter` finishes and starts the next block (D-157). `Esc` clears the selection.
-- `Tab`/`Shift+Tab` go to the next/previous pane in navigate mode, as in a browser's tabs, and indent/outdent in edit mode, as in a text editor; navigate mode has no indent key, so press `Enter` then `Tab`, or use the context menu for a selection (D-151, D-152).
+- `Tab`/`Shift+Tab` go to the next/previous pane in navigate mode, as in a browser's tabs, and indent/outdent in edit mode, as in a text editor; in navigate mode `]`/`[` indent and outdent (D-151, D-159).
 - The **Navigator** (`Ctrl+K` or `|`, a side bar) is a place finder: letters type into its filter, so its keys are arrows and `Ctrl` keys, as in fzf. `↑`/`↓` or `Ctrl+N`/`Ctrl+P` move, `←`/`→` fold, `Enter` goes, `Ctrl+\`, `Alt+Enter`, `Ctrl+V` or `Ctrl+T` opens in a new pane, `Backspace` erases, `Ctrl+Shift+\`, `Ctrl+R`, `Shift+F10` or the Menu key opens the context menu, `Esc`, `Ctrl+K` or `|` closes, `Ctrl+Q` quits.
 - **Edit mode** uses normal text-editor keys, plus `/` command menu, `Ctrl+T` cycle **t**ype, `Ctrl+B` **b**old, `Ctrl+G` inline code (or `` Alt+` ``; `Ctrl+A`/`Ctrl+E` go to the ends of the text as in readline), `↑`/`↓` edit the neighbor block.
 

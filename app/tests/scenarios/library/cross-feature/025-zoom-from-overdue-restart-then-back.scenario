@@ -11,7 +11,7 @@ restart
 see 󰋜 › Work
 keys H
 see 󰨱 Overdue
-keys G }
+keys G m }
 quit
 saved <<END
 INBOX: @inbox

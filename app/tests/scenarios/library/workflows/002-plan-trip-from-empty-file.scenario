@@ -35,7 +35,7 @@ see Due date
 type +14d
 keys <Enter>
 see in 14 days
-keys j W } j <A-k>
+keys j W m } j <A-k>
 see ▌   - Day 3 Osaka
 keys gg j y G p
 see ▌   Before we go

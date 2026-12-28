@@ -11,8 +11,8 @@ Typing `@` at the start of a word, while editing, does nothing but say "Tags are
 | Tag | Means | Set with |
 |---|---|---|
 | `@done(DATE)` | Done, on that day. Any `@done`, with or without a date, counts. | `x` |
-| `@start(DATE)` | Start date | `t`, `w`, `[`, `]`, `ms` |
-| `@due(DATE)` | Due date | `T`, `W`, `{`, `}`, `md` |
+| `@start(DATE)` | Start date | `t`, `w`, `Ctrl+[`, `Ctrl+]`, `m[`, `m]`, `ms` |
+| `@due(DATE)` | Due date | `T`, `W`, `Ctrl+{`, `Ctrl+}`, `m{`, `m}`, `md` |
 | `@red` `@yellow` `@green` `@blue` | Color, at most one | `mc`, `C`, Cycle Color |
 | `@star` | Starred | `s` |
 | `@flag` | Flagged | `!` |
@@ -62,11 +62,11 @@ A due date before today is **overdue**: its chip gets its own icon and is bold a
 |---|---|
 | `t` / `w` | Start today / tomorrow |
 | `T` / `W` | Due today / tomorrow |
-| `[` / `]` | Start one day earlier / later |
-| `{` / `}` | Due one day earlier / later |
+| `Ctrl+[` / `Ctrl+]`, `m[` / `m]` | Start one day earlier / later |
+| `Ctrl+{` / `Ctrl+}`, `m{` / `m}` | Due one day earlier / later |
 | `ms` / `md` | Open the date prompt for the start / due date |
 
-Moving a date a day works from today when the block has none, so `]` on an undated block starts it tomorrow. **Clear Start Date** and **Clear Due Date** have no key: run them from [Go to Command](@/reference/navigator.md#go-to-command), the context menu or the edit-mode [command menu](@/reference/modes.md#the-command-menu), or empty the date prompt.
+Moving a date a day works from today when the block has none, so `Ctrl+]` on an undated block starts it tomorrow. The `Ctrl` keys need a terminal with the kitty keyboard protocol; `m[`, `m]`, `m{` and `m}` work in any terminal. **Clear Start Date** and **Clear Due Date** have no key: run them from [Go to Command](@/reference/navigator.md#go-to-command), the context menu or the edit-mode [command menu](@/reference/modes.md#the-command-menu), or empty the date prompt.
 
 ### The date prompt
 

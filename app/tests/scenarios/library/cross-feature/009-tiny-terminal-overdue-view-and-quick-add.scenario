@@ -8,7 +8,7 @@ Home:
 END
 keys gO
 see Overdue
-keys j }
+keys j m }
 keys q
 see Quick Add
 type Buy milk

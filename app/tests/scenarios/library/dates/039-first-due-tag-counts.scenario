@@ -1,10 +1,10 @@
-# With two @due tags the first is the block's date, and } changes only that one.
+# With two @due tags the first is the block's date, and m} changes only that one.
 file <<END
 - Dup @due({today}) @due({today+20})
 END
 keys gt
 see - Dup
-keys }
+keys m }
 hide - Dup
 quit
 saved <<END

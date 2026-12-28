@@ -6,16 +6,16 @@ Chores:
 	- Taxes @due({today+10})
 	- Vacuum
 END
-keys j } } }
+keys j m } m } m }
 see 󱙬 tomorrow
 keys j T
 see 󱙬 today
-keys j {
+keys j m {
 keys md
 see Due date
 type +3d
 keys <Enter>
-keys j w ] [ [
+keys j w m ] m [ m [
 keys k md
 see Due date
 keys <BS> <Enter>

@@ -14,7 +14,7 @@ Go to "Reply to Sam about Saturday" in the INBOX and press <kbd>T</kbd>. A red c
 - On "Look up tram pass prices", press <kbd>t</kbd>: a green chip, starting **today**.
 - On "Call the dentist", under "Home", press <kbd>w</kbd>: starting **tomorrow**.
 
-Lowercase sets the start date, uppercase the due date. <kbd>]</kbd> and <kbd>[</kbd> move the start date a day later or earlier, <kbd>}</kbd> and <kbd>{</kbd> the due date. Chips name dates as you'd say them, like `tomorrow` or `Fri`, and a past due date turns into a bold overdue chip.
+Lowercase sets the start date, uppercase the due date. <kbd>Ctrl+]</kbd> and <kbd>Ctrl+[</kbd> move the start date a day later or earlier, <kbd>Ctrl+}</kbd> and <kbd>Ctrl+{</kbd> the due date. If your terminal doesn't speak the kitty keyboard protocol, press <kbd>m</kbd> and then the bracket instead. Chips name dates as you'd say them, like `tomorrow` or `Fri`, and a past due date turns into a bold overdue chip.
 
 ## Any date
 

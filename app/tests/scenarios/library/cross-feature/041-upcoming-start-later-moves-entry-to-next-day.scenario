@@ -1,4 +1,4 @@
-# In Upcoming, ] on an entry starting tomorrow moves it to the next day's group with the focus, and } on it later leaves the start date alone.
+# In Upcoming, m] on an entry starting tomorrow moves it to the next day's group with the focus, and m} on it later leaves the start date alone.
 file <<END
 Work:
 	- Review PRs @start({today+1})
@@ -6,9 +6,9 @@ Work:
 END
 keys gU
 see Tomorrow · 
-keys ]
+keys m ]
 hide Tomorrow · 
-keys }
+keys m }
 quit
 saved <<END
 Work:

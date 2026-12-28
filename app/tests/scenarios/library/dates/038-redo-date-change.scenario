@@ -2,7 +2,7 @@
 file <<END
 - Report @due({today})
 END
-keys }
+keys m }
 see tomorrow
 keys z
 see today

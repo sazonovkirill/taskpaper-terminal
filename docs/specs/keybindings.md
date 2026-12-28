@@ -5,7 +5,7 @@ Covers FR-KEY, FR-MODE-01 and N-PORT-03. Navigate mode is vi-inspired with arrow
 ## 1. Terminal constraints
 
 - **No Cmd/Super** (FR-KEY-03). Bindings use `Ctrl`, `Shift` and `Alt` only.
-- **Legacy key reporting** cannot distinguish `Ctrl+Enter`, `Shift+Enter`, `Ctrl+Shift+<letter>`, `Ctrl+I` vs `Tab`, `Ctrl+M` vs `Enter`, or `Ctrl+[` vs `Esc`. The app asks for the kitty keyboard protocol on start (crossterm `PushKeyboardEnhancementFlags` with `DISAMBIGUATE_ESCAPE_CODES`) and gives it back on exit; terminals without it ignore the request and keep legacy reporting.
+- **Legacy key reporting** cannot distinguish `Ctrl+Enter`, `Shift+Enter`, `Ctrl+Shift+<letter>`, `Ctrl+I` vs `Tab`, `Ctrl+M` vs `Enter`, `Ctrl+[` vs `Esc`, or `Ctrl+]` vs `Ctrl+}` (both the byte `0x1d`, which crossterm reports as `Ctrl+5` and the keymap leaves unbound). The app asks for the kitty keyboard protocol on start (crossterm `PushKeyboardEnhancementFlags` with `DISAMBIGUATE_ESCAPE_CODES`) and gives it back on exit; terminals without it ignore the request and keep legacy reporting.
 - **Two variants per binding** (D-42). Every command bound to a key has a classic variant, which legacy reporting delivers, and a kitty variant, which the kitty protocol delivers; both stay bound. A key both deliver the same way (letters, digits, punctuation, arrows, `Enter`, `Esc`, `Tab`, `Shift+Tab`, function keys, `Ctrl+<letter>` other than `Ctrl+H`, `Ctrl+I`, `Ctrl+M` and `Ctrl+[`, and their `Alt` and `Shift` forms with named keys) is both variants at once. A key only the kitty protocol reports is a kitty variant and needs a classic variant beside it. The classic variant is not an `Alt` key alone, since `Alt` needs a setting on macOS (below). Under the kitty protocol a letter with `Ctrl` or `Alt` and `Shift` arrives as the lowercase letter plus `Shift`; the keymap matches it as the uppercase letter, as other reportings send it. The kitty-only keys and their classic variants:
 
   | Kitty variant | Command | Classic variant |
@@ -15,8 +15,10 @@ Covers FR-KEY, FR-MODE-01 and N-PORT-03. Navigate mode is vi-inspired with arrow
   | `Ctrl+'` | Go home | `gh` (legacy sends a plain `'`, which toggles the fold) |
   | `Ctrl+M` | Move to… | `gm` (legacy sends `Enter`, which edits; D-131) |
   | `Ctrl+,` / `Ctrl+.` | Focus the pane left / right | `Ctrl+W ←` / `Ctrl+W →` (legacy sends a plain `,` or `.`, which zoom out and in, or nothing; D-147) |
+  | `Ctrl+[` / `Ctrl+]` | Start date one day earlier / later | `m[` / `m]` (legacy sends `Ctrl+[` as `Esc`, which clears the selection, and `Ctrl+]` as `Ctrl+5`, which does nothing; D-159) |
+  | `Ctrl+{` / `Ctrl+}` (`Ctrl+Shift+[` / `Ctrl+Shift+]`) | Due date one day earlier / later | `m{` / `m}` (legacy sends them as `Esc` and `Ctrl+5`, as above; D-159) |
   | `Ctrl+Shift+\` (written `ctrl+\|`), Menu key | Context menu | `M` (`Ctrl+R` in the Navigator), `Shift+F10` (legacy sends `Ctrl+Shift+\` as `Ctrl+\`, which opens a new pane; D-151) |
-- **`Ctrl+\`** reaches the app with both reportings (D-145): legacy reporting sends it as the byte `0x1c`, which crossterm reports as `Ctrl+4`, and the keymap reads `Ctrl+4` as `Ctrl+\`, so `Ctrl+4` under the kitty protocol does the same. The kitty protocol sends `Ctrl+Shift+\` as `\` with `Ctrl+Shift`, and the keymap reads it as `Ctrl+|`, the shifted key, which the config file writes `ctrl+|` and the panels show as `Ctrl+|` (D-151).
+- **`Ctrl+\`** reaches the app with both reportings (D-145): legacy reporting sends it as the byte `0x1c`, which crossterm reports as `Ctrl+4`, and the keymap reads `Ctrl+4` as `Ctrl+\`, so `Ctrl+4` under the kitty protocol does the same. The kitty protocol sends `Ctrl+Shift+\` as `\` with `Ctrl+Shift`, and the keymap reads it as `Ctrl+|`, the shifted key, which the config file writes `ctrl+|` and the panels show as `Ctrl+|` (D-151). In the same way it sends `Ctrl+Shift+[` and `Ctrl+Shift+]` as `[` and `]` with `Ctrl+Shift`, which the keymap reads as `Ctrl+{` and `Ctrl+}`, written `ctrl+{` and `ctrl+}` (D-159).
 - **`Alt` on macOS** requires "Use Option as Meta" (Terminal.app) or "Option sends Esc+" (iTerm2); Ghostty, kitty and WezTerm have equivalents. The `?` panel says so when no `Alt` key has been seen. Every `Alt` binding also has a non-`Alt` route (a vi-style key, or the command palette).
 - **iTerm2's Natural Text Editing** preset turns the Mac's text keys into readline keys, which the text keys take (D-144): `Option+←/→` sends `Alt+B`/`Alt+F`, `Cmd+←/→` `Ctrl+A`/`Ctrl+E`, `Option+Backspace` `Alt+Backspace`, `Cmd+Backspace` `Ctrl+U`, `Delete` `Ctrl+D` and `Option+Delete` `Alt+D`. `Shift+Option+←/→` arrive as `Alt+Shift+←/→`. `Shift+Cmd+←/→` are iTerm2's Move Tab Left/Right and never reach the app; a profile key mapping that sends the escape sequences `[1;2H` and `[1;2F` (`Shift+Home`/`Shift+End`) makes them select to the ends. The mappings send the same bytes with and without the kitty protocol.
 - **`Alt+[`** is ambiguous with the CSI prefix in legacy mode and is not used.
@@ -35,7 +37,7 @@ The owner's bindings of 2026-10-04 (D-26) are the base of this section, with vim
 | Next / previous visible block | `j` / `k`, `↓` / `↑` |
 | Collapse, or go to parent if already collapsed or a leaf | `h`, `←` |
 | Expand, or go to first child if already expanded | `l`, `→` |
-| Next / previous sibling | `Ctrl+↓` / `Ctrl+↑`, `gj` / `gk` (D-90, §6; `}` / `{` now shift the due date) |
+| Next / previous sibling | `}` / `{` (D-159), `Ctrl+↓` / `Ctrl+↑`, `gj` / `gk` (D-90, §6) |
 | First / last sibling (D-118) | `^` / `$` |
 | Parent | `#` (was `gp`, D-118) |
 | Last child | command palette (was `gl`, D-118) |
@@ -96,7 +98,7 @@ The creation keys act at once (D-136): `o`, `O`, `i`, `I`, `a` and `A` add a blo
 
 | Command | Keys |
 |---|---|
-| Indent / outdent | none in navigate mode (D-152): edit mode's `Tab` / `Shift+Tab` (§3), or the context menu and Go to Command for a selection (`>` / `<` from D-139, `Tab` / `Shift+Tab` until D-151) |
+| Indent / outdent | `]` / `[` (D-159; none from D-152 to D-159, `>` / `<` from D-139, `Tab` / `Shift+Tab` until D-151) |
 | Move up / down | `K` / `J` (D-139), `Alt+k` / `Alt+j`, `Alt+↑` / `Alt+↓`; in the Today view they reorder its entries (D-57) |
 | Group | command palette, context menu (was `gG`, D-139) |
 | Move to… | `Ctrl+M` (kitty keyboard protocol only, §1, D-131), `gm` (was `m`) |
@@ -108,15 +110,15 @@ The creation keys act at once (D-136): `o`, `O`, `i`, `I`, `a` and `A` add a blo
 
 ### Block metadata (FR-BLK-08, FR-TAG, FR-DONE-01)
 
-The `t` prefix of earlier drafts is gone because `t` now sets the start date. Commands that need a prompt or a picker use an `m` ("metadata") prefix instead; marks that toggle at once are single keys (`s`, `b`, `!`, D-139).
+The `t` prefix of earlier drafts is gone because `t` now sets the start date. Commands that need a prompt or a picker use an `m` ("metadata") prefix instead; marks that toggle at once are single keys (`s`, `b`, `!`, D-139). The exception is `m[`, `m]`, `m{` and `m}`, the classic variants of the `Ctrl` date keys, which move a date at once (D-159).
 
 | Command | Keys |
 |---|---|
 | Toggle done | `Space`, `x` (`Ctrl+Enter` is unbound in navigate mode, D-157) |
 | Start date today / tomorrow | `t` / `w` (`w` was `y`, D-53) |
 | Due date today / tomorrow | `T` / `W` (`W` was `Y`, D-53) |
-| Start date one day earlier / later | `[` / `]` |
-| Due date one day earlier / later | `{` / `}` |
+| Start date one day earlier / later | `Ctrl+[` / `Ctrl+]`, `m[` / `m]` (D-159; `[` / `]` until then) |
+| Due date one day earlier / later | `Ctrl+{` / `Ctrl+}`, `m{` / `m}` (D-159; `{` / `}` until then) |
 | Set start / due date with a prompt | `ms` / `md` |
 | Remove the color (D-48) | `C` |
 | Cycle color (none, red, yellow, green, blue, D-138) | none, in Go to Command (was `c` until D-149, and `cc`, with `c1` … `c6` setting each of six colors, D-48) |

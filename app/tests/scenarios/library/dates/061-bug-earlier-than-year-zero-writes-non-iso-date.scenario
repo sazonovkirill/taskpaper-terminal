@@ -1,9 +1,9 @@
-# { on a task due 0000-01-01 changes nothing, since the day before cannot be written as YYYY-MM-DD.
+# m{ on a task due 0000-01-01 changes nothing, since the day before cannot be written as YYYY-MM-DD.
 file <<END
 - Ancient @due(0000-01-01)
 END
 see - Ancient
-keys {
+keys m {
 quit
 saved <<END
 - Ancient @due(0000-01-01)

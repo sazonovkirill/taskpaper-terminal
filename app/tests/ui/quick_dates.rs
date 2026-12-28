@@ -84,25 +84,53 @@ fn t_w_and_shift_t_set_start_and_due_to_today_or_tomorrow() {
     );
 }
 
-// FR-TAG-06, D-26, editing.md §5
+// FR-TAG-06, D-26, D-159, editing.md §5: the kitty protocol sends `Ctrl+{` and `Ctrl+}` as `[`
+// and `]` with `Ctrl+Shift`; `m[`, `m]`, `m{` and `m}` are the classic variants.
 #[test]
-fn brackets_and_braces_move_the_start_and_due_dates_a_day() {
+fn ctrl_brackets_and_ctrl_braces_move_the_start_and_due_dates_a_day() {
+    let ctrl = KeyModifiers::CONTROL;
+    let ctrl_shift = KeyModifiers::CONTROL | KeyModifiers::SHIFT;
     let mut app = Harness::with_text("- a @start(2026-10-09) @due(2026-10-31)\n", 40, 4);
-    app.type_keys("]]");
-    app.type_keys("{");
+    app.press(KeyCode::Char(']'), ctrl);
+    app.type_keys("m]");
+    app.press(KeyCode::Char('['), ctrl_shift);
     assert_eq!(
         outline_rows(&mut app)[0],
         with_chips("- a", &format!("{START} Sun {DUE} in 25 days"))
     );
-    app.type_keys("[}}");
+    app.press(KeyCode::Char('['), ctrl);
+    app.press(KeyCode::Char(']'), ctrl_shift);
+    app.type_keys("m}");
     assert_eq!(saved(&mut app), "- a @start(2026-10-10) @due(2026-11-01)\n");
+    app.type_keys("m[m{");
+    assert_eq!(saved(&mut app), "- a @start(2026-10-09) @due(2026-10-31)\n");
+}
+
+// D-159: `[` and `]` outdent and indent, and `{` and `}` focus the previous and next sibling.
+#[test]
+fn brackets_outdent_and_indent_and_braces_focus_the_siblings() {
+    let mut app = Harness::with_text("- a\n- b\n- c\n", 40, 5);
+    app.type_keys("j]");
+    assert_eq!(saved(&mut app), "- a\n\t- b\n- c\n");
+    app.type_keys("k}");
+    app.type_keys("[");
+    assert_eq!(
+        saved(&mut app),
+        "- a\n\t- b\n- c\n",
+        "c is already at the top"
+    );
+    app.type_keys("{");
+    app.type_keys("]");
+    assert_eq!(saved(&mut app), "- a\n\t- b\n- c\n", "a is a first sibling");
+    app.type_keys("j[");
+    assert_eq!(saved(&mut app), "- a\n- b\n- c\n");
 }
 
 // D-6: dates are stored as YYYY-MM-DD, which has no day before 0000-01-01.
 #[test]
 fn a_date_does_not_move_before_the_first_day_yyyy_mm_dd_can_write() {
     let mut app = Harness::with_text("- a @due(0000-01-02)\n", 40, 4);
-    app.type_keys("{{{");
+    app.type_keys("m{m{m{");
     assert_eq!(saved(&mut app), "- a @due(0000-01-01)\n");
 }
 
@@ -110,11 +138,12 @@ fn a_date_does_not_move_before_the_first_day_yyyy_mm_dd_can_write() {
 #[test]
 fn moving_a_missing_date_counts_from_today() {
     let mut app = Harness::with_text("- a\n", 50, 4);
-    app.type_keys("[}");
+    app.type_keys("m[m}");
     assert_eq!(saved(&mut app), "- a @start(2026-10-04) @due(2026-10-06)\n");
 }
 
-// D-42: under the kitty keyboard protocol a shifted letter may arrive lowercase with `Shift`.
+// D-42: under the kitty keyboard protocol a shifted letter may arrive lowercase with `Shift`, and
+// a shifted bracket with `Ctrl` as the brace with `Ctrl+Shift`.
 #[test]
 fn shifted_date_keys_work_in_both_key_reportings() {
     let mut app = Harness::with_text("- a\n", 40, 4);
@@ -124,7 +153,10 @@ fn shifted_date_keys_work_in_both_key_reportings() {
         with_chips("- a", &format!("{DUE} tomorrow"))
     );
     app.press(KeyCode::Char('t'), KeyModifiers::SHIFT);
-    app.press(KeyCode::Char('{'), KeyModifiers::SHIFT);
+    app.press(
+        KeyCode::Char('{'),
+        KeyModifiers::CONTROL | KeyModifiers::SHIFT,
+    );
     assert_eq!(
         outline_rows(&mut app)[0],
         with_chips("- a", &format!("{OVERDUE} yesterday"))

@@ -1,0 +1,22 @@
+# ] indents and [ outdents in navigate mode; } and { move to the next and previous sibling, skipping children.
+file <<END
+Sprint:
+	- Design
+	- Build
+	- Test
+END
+keys j j ]
+see ▌     - Build
+keys [ [
+see ▌ - Build
+keys {
+see ▌ Sprint:
+keys }
+see ▌ - Build
+quit
+saved <<END
+Sprint:
+	- Design
+	- Test
+- Build
+END

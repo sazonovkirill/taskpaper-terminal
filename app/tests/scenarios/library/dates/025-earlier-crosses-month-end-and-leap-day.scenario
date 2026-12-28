@@ -1,11 +1,11 @@
-# { and [ step back over a month end: 1 March goes to 28 February, or 29 in a leap year.
+# m{ and m[ step back over a month end: 1 March goes to 28 February, or 29 in a leap year.
 file <<END
 - Plain year @due(2027-03-01)
 - Leap year @start(2028-03-01)
 END
-keys {
+keys m {
 see Plain year
-keys j [
+keys j m [
 quit
 saved <<END
 - Plain year @due(2027-02-28)

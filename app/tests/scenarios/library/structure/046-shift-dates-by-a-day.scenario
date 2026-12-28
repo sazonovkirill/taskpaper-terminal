@@ -1,10 +1,10 @@
-# ] and } push the start and due dates a day later, [ and { a day earlier; a missing date counts from today.
+# m] and m} push the start and due dates a day later, m[ and m{ a day earlier; a missing date counts from today.
 file <<END
 Launch:
 	- Write announcement @start(2026-11-10)
 	- Update docs
 END
-keys j ] ] [ j { {
+keys j m ] m ] m [ j m { m {
 quit
 saved <<END
 Launch:

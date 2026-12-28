@@ -28,6 +28,8 @@ Every command has at least one key that works with classic reporting. A few comm
 | `Shift+Enter` | Toggle Note | `n`, or `Ctrl+N` while editing |
 | `Ctrl+'` | Go Home | `gh` |
 | `Ctrl+M` | Move To | `gm` |
+| `Ctrl+[` / `Ctrl+]` | Start one day earlier / later | `m[` / `m]` |
+| `Ctrl+{` / `Ctrl+}` | Due one day earlier / later | `m{` / `m}` |
 | `Ctrl+,` / `Ctrl+.` | Focus Pane Left / Right | `Ctrl+W ←` / `Ctrl+W →` |
 | `Ctrl+Shift+\` (shown as `Ctrl+\|`), `Menu` | Context Menu | `M` (`Ctrl+R` in the Navigator), `Shift+F10` |
 

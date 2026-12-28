@@ -11,7 +11,7 @@ In navigate mode each pane has one **focused block**, marked by a bar in the gut
 `j` and `k` (or `↓` and `↑`) move to the next and previous visible row, whatever its depth. The other motions follow the outline's structure:
 
 - `h` collapses the focused block. On a block that is already collapsed, or has no children, it moves to the parent instead. `l` expands the block, and on an expanded block it moves to its first child. So `h` and `l` walk up and down the tree as well as folding it.
-- `Ctrl+↓` / `Ctrl+↑`, or `gj` / `gk`, jump to the next and previous sibling, skipping the children between.
+- `}` / `{`, `Ctrl+↓` / `Ctrl+↑`, or `gj` / `gk`, jump to the next and previous sibling, skipping the children between.
 - `^` and `$` go to the first and last sibling, and `#` to the parent.
 - `gg` / `Home` and `G` / `End` go to the first and last visible row.
 - `Ctrl+D` / `PgDn` and `Ctrl+U` / `PgUp` move a page, as many rows as fill the pane. With word wrap on, a page never skips a line the pane did not show.
