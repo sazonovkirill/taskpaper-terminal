@@ -2580,6 +2580,29 @@
    ]
   },
   {
+   "id": "navigate-cycle-type",
+   "name": "Cycle Type",
+   "config": "cycle_type",
+   "mode": "navigate",
+   "group": "Block Metadata",
+   "topic": "tags",
+   "panel": false,
+   "menu_only": false,
+   "keys": [
+    {
+     "label": "Ctrl+T",
+     "presses": [
+      [
+       "Ctrl",
+       "T"
+      ]
+     ],
+     "kitty": false,
+     "alt": false
+    }
+   ]
+  },
+  {
    "id": "navigate-convert-type",
    "name": "Convert Type",
    "config": "convert_type",
@@ -2597,17 +2620,6 @@
       ],
       [
        "y"
-      ]
-     ],
-     "kitty": false,
-     "alt": false
-    },
-    {
-     "label": "Ctrl+T",
-     "presses": [
-      [
-       "Ctrl",
-       "T"
       ]
      ],
      "kitty": false,
@@ -8311,6 +8323,24 @@
       "typed": []
      },
      {
+      "label": "Cycle Type",
+      "panel": false,
+      "keys": [
+       {
+        "label": "Ctrl+T",
+        "presses": [
+         [
+          "Ctrl",
+          "T"
+         ]
+        ],
+        "kitty": false,
+        "alt": false
+       }
+      ],
+      "typed": []
+     },
+     {
       "label": "Convert Type",
       "panel": false,
       "keys": [
@@ -8322,17 +8352,6 @@
          ],
          [
           "y"
-         ]
-        ],
-        "kitty": false,
-        "alt": false
-       },
-       {
-        "label": "Ctrl+T",
-        "presses": [
-         [
-          "Ctrl",
-          "T"
          ]
         ],
         "kitty": false,

@@ -29,7 +29,7 @@ use super::{
 };
 use crate::{
     app::{
-        Access, Command, CommandMenuView, Conversion, DatePromptView, DiffLine, Editor, MenuRow,
+        Access, Command, CommandMenuView, DatePromptView, DiffLine, Editor, MenuRow,
         NavigatorInput, Notice, PickerView, Row, SaveState, SettingsProblems, SpecialView,
         ViewGroup, commands::Group,
     },
@@ -873,18 +873,18 @@ impl Popup {
         }
     }
 
-    /// The type picker, titled "Node type:", each type after its icon (FR-BLK-08).
+    /// The type picker, titled "Node type:", each type after its icon; it lists no section
+    /// (FR-BLK-08, D-167).
     #[must_use]
-    pub fn block_types(picker: &PickerView<Conversion>, icons: IconSet) -> Self {
+    pub fn block_types(picker: &PickerView<Typed>, icons: IconSet) -> Self {
         let names: Vec<String> = picker
             .entries
             .iter()
-            .map(|&(conversion, name)| {
-                let icon = match conversion {
-                    Conversion::To(Typed::Project) => Icon::Project,
-                    Conversion::To(Typed::Task) => Icon::Task,
-                    Conversion::To(Typed::Text) | Conversion::Section(false) => Icon::Note,
-                    Conversion::To(Typed::Section) | Conversion::Section(true) => Icon::Section,
+            .map(|&(typed, name)| {
+                let icon = match typed {
+                    Typed::Project => Icon::Project,
+                    Typed::Task => Icon::Task,
+                    Typed::Text | Typed::Section => Icon::Note,
                 };
                 format!("{} {name}", icon.glyph(icons))
             })
@@ -2342,40 +2342,34 @@ mod tests {
         }
     }
 
-    // FR-BLK-08, keybindings.md §4
+    // FR-BLK-08, keybindings.md §4, D-167
     #[test]
-    fn the_type_picker_lists_the_types_and_the_section_entries_after_their_icons() {
+    fn the_type_picker_lists_the_three_types_after_their_icons() {
         let mut state = State::new(format::parse("a"), None);
         state.update(Message::OpenTypePicker);
         let popup = Popup::block_types(&state.type_picker().unwrap(), ICONS);
-        assert_eq!(popup.size(), (20, 7));
-        let mut buf = Buffer::empty(Rect::new(0, 0, 20, 7));
+        assert_eq!(popup.size(), (13, 5));
+        let mut buf = Buffer::empty(Rect::new(0, 0, 13, 5));
         popup.render(buf.area, &mut buf);
         let mut expected = Buffer::with_lines([
-            "┌Node type:────────┐",
-            "│ ▸ Project        │",
-            "│ ☐ Task           │",
-            "│ ¶ Note           │",
-            "│ § Make Section   │",
-            "│ ¶ Remove Section │",
-            "└──────────────────┘",
+            "┌Node type:─┐",
+            "│ ▸ Project │",
+            "│ ☐ Task    │",
+            "│ ¶ Note    │",
+            "└───────────┘",
         ]);
-        expected.set_style(Rect::new(1, 3, 18, 1), Style::new().reversed());
+        expected.set_style(Rect::new(1, 3, 11, 1), Style::new().reversed());
         assert_eq!(buf, expected);
-        for c in "rem".chars() {
+        for c in "ta".chars() {
             state.update(Message::Menu(
                 Menu::TypePicker,
                 crate::app::MenuInput::Type(c),
             ));
         }
-        let mut buf = Buffer::empty(Rect::new(0, 0, 20, 3));
+        let mut buf = Buffer::empty(Rect::new(0, 0, 13, 3));
         Popup::block_types(&state.type_picker().unwrap(), ICONS).render(buf.area, &mut buf);
-        let mut expected = Buffer::with_lines([
-            "┌Node type:────────┐",
-            "│ ¶ Remove Section │",
-            "└rem───────────────┘",
-        ]);
-        expected.set_style(Rect::new(1, 1, 18, 1), Style::new().reversed());
+        let mut expected = Buffer::with_lines(["┌Node type:─┐", "│ ☐ Task    │", "└ta─────────┘"]);
+        expected.set_style(Rect::new(1, 1, 11, 1), Style::new().reversed());
         assert_eq!(buf, expected);
     }
 

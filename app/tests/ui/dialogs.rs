@@ -47,7 +47,6 @@ fn every_dialog_dims_the_screen_behind_it() {
         ("Go to Symbol", Open::Keys("gs")),
         ("Go to Project", Open::Keys("gP")),
         ("Move to", Open::Keys("jgm")),
-        ("theme chooser", Open::Control('t')),
         ("settings", Open::Keys("g,")),
         ("context menu", Open::Keys("R")),
         ("edit node", Open::Keys("e")),

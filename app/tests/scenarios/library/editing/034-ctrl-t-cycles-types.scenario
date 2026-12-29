@@ -1,4 +1,4 @@
-# Ctrl+T cycles the edited note through project, section and task, keeping its color tag.
+# Ctrl+T cycles the edited note through project and task and back to a note, keeping its color tag; it never makes a section.
 file <<END
 Packing list @blue
 END
@@ -6,11 +6,11 @@ see Packing list
 keys <Enter> <C-t>
 see Packing list:
 keys <C-t>
-hide Packing list:
-keys <C-t>
 see - Packing list
+keys <C-t>
+hide - Packing list
 keys <Esc>
 quit
 saved <<END
-- Packing list @blue
+Packing list @blue
 END

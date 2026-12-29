@@ -126,7 +126,8 @@ The `t` prefix of earlier drafts is gone because `t` now sets the start date. Co
 | Toggle star (`@star`, D-88; was Toggle today, `mt`) | `s` (was `*`, D-130) |
 | Toggle bookmark | `b` (was `mb`, D-139) |
 | Toggle flag (D-91) | `!` (`mf` is gone, D-139) |
-| Convert block type | `my`, `Ctrl+T` (as `Ctrl+T` changes the type in edit mode and the Edit Node dialog, D-139) |
+| Convert block type: a picker of project, task and note ([editing.md §5](editing.md#5-block-commands)) | `my` (`Ctrl+T` too from D-139 until D-167) |
+| Cycle block type: project, task, note and back, a section counting as a note, never making one (D-167) | `Ctrl+T`, as in edit mode and the Edit Node dialog |
 | Toggle section: make the selected text blocks sections, or plain text when every one is (D-52, D-130) | `S` (was Make Section, with `s` Remove Section; both now in Go to Command only) |
 | Edit Node: every property and tag of the focused block ([editing.md §7](editing.md#7-edit-node-dialog-fr-mode-09), D-103) | `e` (`mi` is gone, D-132) |
 | Open Attachments: the attachments panel on the focused block, its note selected ([attachments.md §3](attachments.md#3-attachments-panel-fr-att-03), D-106, D-134) | `\`, `&` (was Open Note `n` and Open Comments `N`; `\` since D-145) |
@@ -160,7 +161,7 @@ The `t` prefix of earlier drafts is gone because `t` now sets the start date. Co
 | Count blocks and words | command palette |
 | Save As (FR-DOC-06) | command palette |
 | Start Weather Animation (FR-UI-12, D-129) | command palette |
-| Choose Theme (FR-UI-06, D-62) | command palette (`Ctrl+T` converts the type since D-139) |
+| Choose Theme (FR-UI-06, D-62) | command palette (`Ctrl+T` converts the type since D-139 and cycles it since D-167) |
 | Quit | `Ctrl+Q` (`ZZ` is gone, `Z` is redo) |
 
 ## 3. Edit mode
@@ -175,7 +176,7 @@ Standard text keys as listed in [editing.md §2](editing.md#2-edit-mode), plus:
 | End editing and edit the previous / next visible block, at the same column (D-43) | `↑` / `↓` |
 | Select to the start / end of the text | `Shift+↑` / `Shift+↓` |
 | Open the command menu of the block's commands (D-50, [editing.md §2.3](editing.md#23-command-menu)) | `/` |
-| Cycle the block's type: project, section, task, note (D-50, [editing.md §2.4](editing.md#24-cycling-the-type)) | `Ctrl+T` |
+| Cycle the block's type: project, task, note, a section counting as a note (D-50, D-167, [editing.md §2.4](editing.md#24-cycling-the-type)) | `Ctrl+T` |
 | Make a task text again / a project text again (OQ-27, [editing.md §2](editing.md#2-edit-mode)) | `Backspace` at the start of the text / delete its `:` like any character (`End`, `Backspace`) |
 | Indent / outdent block | `Tab` / `Shift+Tab` |
 | Bold / inline code (FR-FMT-02) | `Ctrl+B` / `` Alt+` ``, `Ctrl+G` (the non-`Alt` route of §1; `Ctrl+E` goes to the end of the text, D-144) |
@@ -189,7 +190,7 @@ The setting `enter_finishes_editing` (Enter finishes editing, on by default, [ui
 
 - **Command menu** ([editing.md §2.3](editing.md#23-command-menu)): characters filter by the starts of the labels' words, in order (`/date`, `/due`, `/color r`); `↑`/`↓` or `Ctrl+P`/`Ctrl+N` move, skipping the lines between groups, `Enter` runs the highlighted entry (the first by default), `Esc` closes and types `/` and the filter, `Backspace` on an empty filter closes. There are no instant letters (D-50): `/p` then `Enter` makes a project. The menu shows the labels only.
 - **Color picker** (`mc`, [editing.md §5](editing.md#5-block-commands)): a picker as below that lists each color with its number and none with 0; typing `1` to `4` chooses that color at once and `0` none (D-48, D-138, D-162), and other characters filter by name.
-- **Type picker** (`my`, `Ctrl+T`, [editing.md §5](editing.md#5-block-commands)): a picker as below; it has no letter shortcuts, so `my` then typing `make` and `Enter` makes a section (D-52).
+- **Type picker** (`my`, [editing.md §5](editing.md#5-block-commands)): a picker as below listing Project, Task and Note; it has no letter shortcuts and no section entries, `S` being the key that makes a section (D-52, D-167).
 - **Edit Node dialog** (`e`, [editing.md §7](editing.md#7-edit-node-dialog-fr-mode-09)): `Tab`/`↓` and `Shift+Tab`/`↑` move between rows, `Ctrl+T` cycles the type, `Enter` saves and `Esc` cancels; on a row, `Space` acts, a character starts its field, `←`/`→` step its value and `Backspace`/`Delete` remove it; `p`/`t`/`n` on Type, `x` on Done, `s` on Starred and `!` on Flagged as in navigate mode, and `*` on Starred too, its navigate-mode key before D-130. An open field takes the standard text keys, `Enter` and `Esc`; the parent finder the keys of pickers. `Ctrl+Q` still quits.
 - **Attachments panel** (`\` or `&`, [attachments.md §3](attachments.md#3-attachments-panel-fr-att-03), D-106, D-107, D-108, D-109): `j`/`k` or `↓`/`↑` scroll a line and `Ctrl+D`/`Ctrl+U` or `Page Down`/`Page Up` a page through the selected item, the note or a comment, while it goes past the panel's edge, and otherwise select the next or previous item; `gg`/`Home` and `G`/`End` go to the top with the first item and the bottom with the last. `e` or `Enter` edits the selected item, `a` adds a comment, `d` or `Delete` deletes the selected comment, `\` or `&` widens the panel from half its pane to the whole pane and then closes it (D-146), `Esc` closes, `Ctrl+Q` quits; other keys do nothing. While the note is edited, `Enter` breaks the line, continuing a bullet list (D-148), `↑`/`↓` move between lines, the text keys of edit mode edit the line, `Ctrl+V` pastes and `Esc` saves. While a comment is typed, `Enter` adds or saves it, `Esc` cancels, the text keys of edit mode edit it and `Ctrl+V` pastes.
 - **Context menu:** opens on the focused block or selection, or on the focused Navigator entry, crumb or pane header; `↑`/`↓` move, typing filters, `Enter` runs, `Esc` closes. `Ctrl+M`, `Ctrl+Shift+\`, `Shift+F10` and the Menu key open it in every navigate context, the Navigator included (D-145, D-151, D-164), and so does `R`, which the Navigator's filter takes, so `Ctrl+R` stands in for it there.

@@ -124,7 +124,7 @@ A type change is part of the editing session. Any other entry runs its command, 
 ### Changing the type while editing
 
 - Typing `- ` at the start makes a task. A `:` at the end makes a project, and so does a typed one. Deleting the dash or the colon makes the block text again.
-- `Ctrl+T` cycles the block through project, section, task and note, keeping the text and caret.
+- `Ctrl+T` cycles the block through project, task and note, keeping the text and caret. A section counts as a note; `Ctrl+T` never makes one.
 - The command menu's Type group sets one directly.
 
 Changing the type keeps every tag but `@section`.

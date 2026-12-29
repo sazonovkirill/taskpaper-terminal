@@ -18,7 +18,7 @@ A line's type is read the way TaskPaper reads it. A line starting with `- ` is a
 
 A **section** is a text block tagged `@section`. It is drawn as a bold italic header in the theme's headers color, and the blocks indented under it are its children. `S` makes the selected text blocks sections, or plain text again when every one already is a section. Tasks and projects can't be sections: `S` leaves them as they are, and the status line says how many it skipped ("Only text can be a section: 1 skipped"). An `@section` tag on a task or project is kept but does nothing.
 
-You can also add a section with the [creation commands](@/reference/modes.md#creating-blocks) in Go to Command (**New Section Below**, …), from the command menu while editing, and with `Ctrl+T` while editing.
+You can also add a section with the [creation commands](@/reference/modes.md#creating-blocks) in Go to Command (**New Section Below**, …), and from the command menu while editing.
 
 ## Dividers
 
@@ -46,7 +46,7 @@ Every tag, `@due(…)`, `@done`, `@context(phone)` alike, is hidden from the blo
 
 ## Changing a block's type
 
-`my` opens the type picker, titled "Node type:", with Project, Task, Note, Make Section and Remove Section. The choice applies to every selected block, else the focused one, as one undo step. Changing the type rewrites only the line's syntax: it adds or removes the task's `- ` or the project's `:`, and drops `@section`. Every other tag stays, `@url` included. A divider stays a divider.
+`my` opens the type picker, titled "Node type:", with Project, Task and Note. `Ctrl+T` cycles the same three without a picker: project, task, note and back to project, a section counting as a note. Either applies to every selected block, else the focused one, as one undo step. Changing the type rewrites only the line's syntax: it adds or removes the task's `- ` or the project's `:`, and drops `@section`. Every other tag stays, `@url` included. A divider stays a divider.
 
 While you edit, you change the type by typing: `- ` at the start makes a task, a `:` at the end makes a project, and deleting them makes text again. `Ctrl+T` and the command menu change it too. See [Navigate and edit mode](@/reference/modes.md#changing-the-type-while-editing).
 

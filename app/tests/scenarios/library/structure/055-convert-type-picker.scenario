@@ -1,4 +1,4 @@
-# my opens the Node type picker; choosing Task, Project and Make Section converts three blocks.
+# my opens the Node type picker; choosing Task and Project converts two blocks, it lists no section, and S makes the third a section.
 file <<END
 Packing:
 	Clothes
@@ -14,7 +14,8 @@ type proj
 keys <Enter>
 keys j my
 type make
-keys <Enter>
+hide Make Section
+keys <Esc> S
 quit
 saved <<END
 Packing:

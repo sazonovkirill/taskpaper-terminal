@@ -402,12 +402,11 @@ fn typing_as_editing_starts_on_a_project_adds_to_its_name() {
     assert_eq!(saved(&mut app), "Inboxes: @home\n");
 }
 
-// D-50, editing.md §2.4
+// D-50, D-167, editing.md §2.4
 #[test]
 fn ctrl_t_on_a_project_being_edited_leaves_no_colon_behind() {
     let mut app = Harness::with_text("Inbox: @home\n", 40, 6);
     press(&mut app, KeyCode::Enter, 1);
-    app.press(KeyCode::Char('t'), KeyModifiers::CONTROL);
     app.press(KeyCode::Char('t'), KeyModifiers::CONTROL);
     app.press(KeyCode::Char('t'), KeyModifiers::CONTROL);
     app.press(KeyCode::Char('t'), KeyModifiers::CONTROL);
@@ -420,8 +419,8 @@ fn ctrl_t_on_a_project_being_edited_leaves_no_colon_behind() {
     press(&mut app, KeyCode::Enter, 1);
     app.press(KeyCode::Char('t'), KeyModifiers::CONTROL);
     press(&mut app, KeyCode::Esc, 1);
-    assert_eq!(outline_rows(&mut app)[0], "Inbox");
-    assert_eq!(saved(&mut app), "Inbox @home @section\n");
+    assert_eq!(outline_rows(&mut app)[0], "- Inbox");
+    assert_eq!(saved(&mut app), "- Inbox @home\n");
 }
 
 // FR-MODE-02, F-FILE-03

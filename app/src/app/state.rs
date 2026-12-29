@@ -35,11 +35,11 @@ use super::{
     settings,
     special_view::{EntriesKey, Heading, SpecialView},
     today_order::TodayOrder,
-    type_picker::Conversion,
     walks::Walks,
 };
 use crate::document::{
     Attachment, Block, BlockKind, Document, Item, ItemId, Stamp, TagColor, attachments, blocks,
+    format,
 };
 
 /// How long a status-line notice stays.
@@ -85,7 +85,7 @@ pub struct State {
     /// Quick Comment, while it is open (FR-ATT-07).
     pub(super) quick_comment: Option<QuickComment>,
     /// The type picker over the focused block, while it is open (FR-BLK-08).
-    pub(super) type_picker: Option<Picker<Conversion>>,
+    pub(super) type_picker: Option<Picker<format::Typed>>,
     /// The Edit Node dialog, while it is open (FR-MODE-09).
     pub(super) node_editor: Option<NodeEditor>,
     /// The kinds of attachment turned on, in order (attachments.md §6).

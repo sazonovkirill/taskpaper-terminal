@@ -1,0 +1,19 @@
+# Ctrl+T in navigate mode cycles the focused block through project, task and note, a section counting as a note, each press undone on its own.
+file <<END
+Errands @section
+- Post office
+END
+keys <C-t>
+see Errands:
+keys <C-t>
+see - Errands
+keys <C-t> j <C-t>
+see Post office
+hide - Post office
+keys z
+see - Post office
+quit
+saved <<END
+Errands
+- Post office
+END

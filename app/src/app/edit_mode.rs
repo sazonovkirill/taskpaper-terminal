@@ -18,7 +18,7 @@ use super::{
     text_field::{TextEdit, TextField},
 };
 use crate::document::{
-    Block, BlockKind, Document, ItemId, ItemKind, Op, Transaction, blocks,
+    Block, Document, ItemId, ItemKind, Op, Transaction, blocks,
     format::{self, LineParts, Typed, canonical, tags},
 };
 
@@ -465,23 +465,18 @@ impl State {
         Vec::new()
     }
 
-    /// `Ctrl+T` in edit mode: gives the block the next type of project, section, task and note,
-    /// and a note the first, as a change of the session with the caret kept (D-50).
+    /// `Ctrl+T`: gives the block the next type of project, task and note, and a note the first,
+    /// a section counting as a note; in edit mode as a change of the session with the caret kept,
+    /// in navigate mode to the selected blocks, else the focused block (D-50, D-167).
     pub(super) fn cycle_type(&mut self) {
-        let Some((session, block)) = self.edit.as_mut().and_then(|session| {
-            let block = blocks::block(&self.document, session.id)?;
-            Some((session, block))
-        }) else {
+        let Some(session) = self.edit.as_mut() else {
+            self.cycle_targets_type();
             return;
         };
-        let next = match block.kind() {
-            BlockKind::Project => Typed::Section,
-            BlockKind::Text if block.section() => Typed::Task,
-            BlockKind::Task => Typed::Text,
-            BlockKind::Text => Typed::Project,
-        };
-        session.retype(next);
-        self.write(false);
+        if let Some(block) = blocks::block(&self.document, session.id) {
+            session.retype(Typed::from(block.kind()).cycled());
+            self.write(false);
+        }
     }
 
     /// Ends the edit session, if any, so that a command runs as a step of its own, keeping where
@@ -780,7 +775,7 @@ mod tests {
             ConflictInput, DateInput, Disk, DocumentText, Effect, Menu, MenuRow, Message, Motion,
             Version,
         },
-        document::format,
+        document::{BlockKind, format},
     };
 
     /// Each line's text.
@@ -1986,12 +1981,12 @@ Site @url(https://x.y)",
         );
     }
 
-    // D-50
+    // D-50, D-167
     #[test]
-    fn ctrl_t_cycles_project_section_task_and_note_keeping_text_and_caret() {
+    fn ctrl_t_cycles_project_task_and_note_keeping_text_and_caret() {
         let mut state = editing_before_last_word("Call Ana @x\n- t");
         let mut seen = Vec::new();
-        for _ in 0..4 {
+        for _ in 0..3 {
             state.update(Message::CycleType);
             let row = &state.rows()[0];
             seen.push((
@@ -2009,12 +2004,6 @@ Site @url(https://x.y)",
                     BlockKind::Project,
                     false,
                     "Call |Ana:".to_owned()
-                ),
-                (
-                    "Call Ana @x @section".to_owned(),
-                    BlockKind::Text,
-                    true,
-                    "Call |Ana".to_owned()
                 ),
                 (
                     "- Call Ana @x".to_owned(),
@@ -2035,7 +2024,17 @@ Site @url(https://x.y)",
         state.update(Message::StopEditing);
         state.update(Message::Undo);
         assert_eq!(texts(&state)[0], "Call Ana @x");
+    }
+
+    // D-167
+    #[test]
+    fn ctrl_t_takes_a_section_being_edited_to_project_never_to_a_section() {
+        let mut state = editing_before_last_word("Call Ana @section @x\n- t");
         state.update(Message::CycleType);
-        assert_eq!(texts(&state)[0], "Call Ana @x", "only while editing");
+        assert_eq!(texts(&state)[0], "Call Ana: @x");
+        for _ in 0..3 {
+            state.update(Message::CycleType);
+            assert!(!state.rows()[0].section);
+        }
     }
 }

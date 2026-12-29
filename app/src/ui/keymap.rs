@@ -3596,7 +3596,7 @@ mod tests {
         check(KeyCode::Char(','), none, Some(&Message::ZoomOut));
         check(KeyCode::Char('.'), none, Some(&Message::ZoomIn));
         check(KeyCode::Char('i'), ctrl, None);
-        check(KeyCode::Char('t'), ctrl, Some(&Message::OpenTypePicker));
+        check(KeyCode::Char('t'), ctrl, Some(&Message::CycleType));
         assert_eq!(Keymap::default().bindings(Command::ChooseTheme, true), "");
         let w = key(KeyCode::Char('w'), ctrl);
         for (c, expected) in [
@@ -4056,9 +4056,9 @@ mod tests {
         );
     }
 
-    // FR-UI-06, D-62
+    // FR-UI-06, D-62, D-167
     #[test]
-    fn choose_theme_opens_the_theme_picker_from_go_to_command_and_ctrl_t_converts_the_type() {
+    fn choose_theme_opens_the_theme_picker_from_go_to_command_and_ctrl_t_cycles_the_type() {
         assert_eq!(
             action(Command::ChooseTheme, CONTEXT),
             Some(KeyAction::ChooseTheme)
@@ -4067,7 +4067,7 @@ mod tests {
         let ctrl_t = key(KeyCode::Char('t'), KeyModifiers::CONTROL);
         assert_eq!(
             keymap.action_for(&ctrl_t, ms(0), CONTEXT),
-            Some(KeyAction::Send(Message::OpenTypePicker))
+            Some(KeyAction::Send(Message::CycleType))
         );
     }
 

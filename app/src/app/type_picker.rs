@@ -1,7 +1,7 @@
-//! The type picker that `my` opens: the three block types and making sections, and what choosing
-//! one does to the selected or focused blocks, with `S`, which toggles sections
+//! The type picker that `my` opens and `Ctrl+T`, which cycles the type, with what they do to the
+//! selected or focused blocks, and `S`, which toggles sections, the only key that makes one
 //! ([editing.md §5](../../../docs/specs/editing.md#5-block-commands), FR-BLK-04, FR-BLK-08,
-//! D-52, D-130).
+//! D-52, D-130, D-167).
 
 use super::{
     Access, MenuInput, Notice, State,
@@ -9,43 +9,26 @@ use super::{
 };
 use crate::document::{Block, BlockKind, format::Typed, metadata};
 
-/// What the type picker gives the blocks.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Conversion {
-    /// This type.
-    To(Typed),
-    /// `@section` to a text block, or with `false` taken off it (D-52).
-    Section(bool),
-}
-
-/// Every entry of the picker with its name, in the order it lists them: the command menu's
-/// types (D-52).
-const ENTRIES: [(Conversion, &str); 5] = [
-    (Conversion::To(Typed::Project), "Project"),
-    (Conversion::To(Typed::Task), "Task"),
-    (Conversion::To(Typed::Text), "Note"),
-    (Conversion::Section(true), "Make Section"),
-    (Conversion::Section(false), "Remove Section"),
+/// Every entry of the picker with its name, in the order it lists them: the three block types,
+/// no sections (D-167).
+const ENTRIES: [(Typed, &str); 3] = [
+    (Typed::Project, "Project"),
+    (Typed::Task, "Task"),
+    (Typed::Text, "Note"),
 ];
 
 impl State {
     /// The type picker, while it is open.
     #[must_use]
-    pub fn type_picker(&self) -> Option<PickerView<'_, Conversion>> {
+    pub fn type_picker(&self) -> Option<PickerView<'_, Typed>> {
         self.type_picker.as_ref().map(Picker::view)
     }
 
-    /// `my`: opens the type picker on the focused block, its type highlighted, Make Section for a
-    /// section (FR-BLK-08).
+    /// `my`: opens the type picker on the focused block, its type highlighted, Note for a section
+    /// (FR-BLK-08).
     pub(super) fn open_type_picker(&mut self) {
         if let Some((block, _)) = self.focused() {
-            let current = match block.kind() {
-                BlockKind::Project => Conversion::To(Typed::Project),
-                BlockKind::Task => Conversion::To(Typed::Task),
-                BlockKind::Text if block.section() => Conversion::Section(true),
-                BlockKind::Text => Conversion::To(Typed::Text),
-            };
-            self.type_picker = Some(Picker::new(&ENTRIES, current));
+            self.type_picker = Some(Picker::new(&ENTRIES, Typed::from(block.kind())));
         }
     }
 
@@ -60,10 +43,16 @@ impl State {
             return;
         };
         self.type_picker = None;
-        match closed {
-            Picked::Chosen(Conversion::To(typed)) => self.convert_type(typed),
-            Picked::Chosen(Conversion::Section(on)) => self.set_section(Some(on)),
-            Picked::Cancelled => {}
+        if let Picked::Chosen(typed) = closed {
+            self.convert_type(typed);
+        }
+    }
+
+    /// `Ctrl+T` in navigate mode: gives the selected blocks, else the focused block, the type
+    /// after the focused block's, as one step (D-167).
+    pub(super) fn cycle_targets_type(&mut self) {
+        if let Some((block, _)) = self.focused() {
+            self.convert_type(Typed::from(block.kind()).cycled());
         }
     }
 
@@ -137,40 +126,76 @@ mod tests {
         )
     }
 
-    // FR-BLK-08, D-44
+    // FR-BLK-08, D-44, D-167
     #[test]
     fn the_picker_opens_on_the_blocks_type_and_converts_to_the_chosen_one() {
-        let mut state = State::new(format::parse("- a @x\nb"), None);
+        let mut state = State::new(format::parse("- a @x\nb\nc @section"), None);
         state.update(Message::OpenTypePicker);
-        assert_eq!(
-            listed(&state),
-            (
-                vec!["Project", "Task", "Note", "Make Section", "Remove Section"],
-                1
-            )
-        );
+        assert_eq!(listed(&state), (vec!["Project", "Task", "Note"], 1));
         pick(&mut state, MenuInput::Next);
         pick(&mut state, MenuInput::Choose);
         assert_eq!(state.type_picker(), None);
-        assert_eq!(texts(&state), ["a @x", "b"]);
+        assert_eq!(texts(&state), ["a @x", "b", "c @section"]);
         assert_eq!(state.rows()[0].kind, BlockKind::Text);
         state.update(Message::Undo);
-        assert_eq!(texts(&state), ["- a @x", "b"]);
+        assert_eq!(texts(&state), ["- a @x", "b", "c @section"]);
         state.update(Message::FocusNext);
         state.update(Message::OpenTypePicker);
         assert_eq!(listed(&state).1, 2, "a text block highlights Note");
+        pick(&mut state, MenuInput::Dismiss);
+        state.update(Message::FocusNext);
+        state.update(Message::OpenTypePicker);
+        assert_eq!(listed(&state).1, 2, "so does a section");
         for c in "sec".chars() {
             pick(&mut state, MenuInput::Type(c));
         }
-        assert_eq!(listed(&state), (vec!["Make Section", "Remove Section"], 0));
-        pick(&mut state, MenuInput::Choose);
-        assert_eq!(texts(&state), ["- a @x", "b @section"]);
-        assert!(state.rows()[1].section);
-        state.update(Message::OpenTypePicker);
-        assert_eq!(listed(&state).1, 3, "a section highlights Make Section");
-        pick(&mut state, MenuInput::Next);
-        pick(&mut state, MenuInput::Choose);
-        assert_eq!(texts(&state), ["- a @x", "b"]);
+        assert_eq!(listed(&state).0, Vec::<&str>::new(), "no section entries");
+    }
+
+    // D-167
+    #[test]
+    fn ctrl_t_cycles_the_focused_block_through_project_task_and_note() {
+        let mut state = State::new(format::parse("a @x\n- t"), None);
+        let mut seen = Vec::new();
+        for _ in 0..3 {
+            state.update(Message::CycleType);
+            seen.push(texts(&state)[0].clone());
+        }
+        assert_eq!(seen, ["a: @x", "- a @x", "a @x"]);
+        assert_eq!(state.editor(), None, "navigate mode stays");
+        state.update(Message::Undo);
+        assert_eq!(texts(&state)[0], "- a @x", "each press is a step");
+    }
+
+    // D-167
+    #[test]
+    fn ctrl_t_takes_a_section_to_project_and_the_selection_to_the_focused_blocks_next_type() {
+        let mut state = State::new(format::parse("s @section\n- t\nP:"), None);
+        state.update(Message::CycleType);
+        assert_eq!(texts(&state), ["s:", "- t", "P:"]);
+        state.update(Message::Undo);
+        for _ in 0..2 {
+            state.update(Message::Select(SelectionChange::ExtendDown));
+        }
+        state.update(Message::CycleType);
+        assert_eq!(texts(&state), ["- s", "- t", "- P"], "P: is focused");
+        state.update(Message::Undo);
+        assert_eq!(texts(&state), ["s @section", "- t", "P:"], "as one step");
+    }
+
+    #[test]
+    fn ctrl_t_needs_a_focused_block_and_a_writable_file() {
+        let mut empty = State::new(Document::default(), None);
+        empty.update(Message::CycleType);
+        assert_eq!(empty.document().revision(), 0);
+        let mut state = State::new(
+            format::parse("- a"),
+            Some(PathBuf::from("/notes/todo.taskpaper")),
+        )
+        .with_access(Access::ReadOnly);
+        state.update(Message::CycleType);
+        assert_eq!(texts(&state), ["- a"]);
+        assert_eq!(state.notice(), Some(&Notice::ReadOnly));
     }
 
     // FR-BLK-08, D-45
@@ -331,20 +356,6 @@ P:
         assert_eq!(texts(&state), ["- t", "P:"]);
         assert_eq!(notice, Some(Notice::NotSections { skipped: 2 }));
         assert_eq!(state.document().revision(), 0);
-    }
-
-    // FR-BLK-08, D-52
-    #[test]
-    fn the_pickers_section_entries_act_as_make_and_remove_section() {
-        let mut state = State::new(format::parse("a\n- t"), None);
-        state.update(Message::Select(SelectionChange::ExtendDown));
-        state.update(Message::OpenTypePicker);
-        for c in "make".chars() {
-            pick(&mut state, MenuInput::Type(c));
-        }
-        pick(&mut state, MenuInput::Choose);
-        assert_eq!(texts(&state), ["a @section", "- t"]);
-        assert_eq!(state.notice(), Some(&Notice::NotSections { skipped: 1 }));
     }
 
     // file-io.md §1

@@ -3,7 +3,7 @@
 //! OQ-24, OQ-27).
 
 use super::{canonical::PLACEHOLDER, display_text, kind, tags};
-use crate::document::ItemKind;
+use crate::document::{BlockKind, ItemKind};
 
 /// A type the user gives a block: when adding it (FR-MODE-06, D-26) or from the command menu
 /// (D-44).
@@ -17,6 +17,29 @@ pub enum Typed {
     Task,
     /// Text.
     Text,
+}
+
+impl Typed {
+    /// The type `Ctrl+T` gives after this one: project, task, text and back to project; a
+    /// section counts as text, so cycling never makes one (D-167).
+    #[must_use]
+    pub const fn cycled(self) -> Self {
+        match self {
+            Self::Project => Self::Task,
+            Self::Task => Self::Text,
+            Self::Section | Self::Text => Self::Project,
+        }
+    }
+}
+
+impl From<BlockKind> for Typed {
+    fn from(kind: BlockKind) -> Self {
+        match kind {
+            BlockKind::Project => Self::Project,
+            BlockKind::Task => Self::Task,
+            BlockKind::Text => Self::Text,
+        }
+    }
 }
 
 /// The tag that gives a line its type, which a type change takes off unless it makes a section
@@ -278,6 +301,18 @@ mod tests {
         let (parts, text) = LineParts::split(line);
         let (parts, text) = parts.retyped(typed, &text);
         parts.line(&text)
+    }
+
+    // editing.md §2.4, D-167
+    #[test]
+    fn cycling_goes_project_task_text_and_takes_a_section_as_text() {
+        let cycled = [Typed::Project, Typed::Task, Typed::Text, Typed::Section].map(Typed::cycled);
+        assert_eq!(
+            cycled,
+            [Typed::Task, Typed::Text, Typed::Project, Typed::Project]
+        );
+        let kinds = [BlockKind::Project, BlockKind::Task, BlockKind::Text].map(Typed::from);
+        assert_eq!(kinds, [Typed::Project, Typed::Task, Typed::Text]);
     }
 
     // editing.md §5, D-44

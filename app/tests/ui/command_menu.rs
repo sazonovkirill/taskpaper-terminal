@@ -250,7 +250,7 @@ fn the_demo_has_a_text_line_to_make_a_task_from_the_menu() {
     assert!(saved(&mut app).contains("\t\t- Prefer a room with a view of the river.\n"));
 }
 
-// D-50, D-42
+// D-50, D-42, D-167
 #[test]
 fn ctrl_t_cycles_the_edited_blocks_type() {
     let mut app = Harness::with_text("Milk\n", 30, 8);
@@ -258,11 +258,11 @@ fn ctrl_t_cycles_the_edited_blocks_type() {
     press(&mut app, KeyCode::Enter);
     press(&mut app, KeyCode::Left);
     let mut seen = Vec::new();
-    for _ in 0..4 {
+    for _ in 0..3 {
         app.press(KeyCode::Char('t'), KeyModifiers::CONTROL);
         seen.push(outline_rows(&mut app)[0].clone());
     }
-    assert_eq!(seen, ["Milk:", "Milk", "- Milk", "Milk"]);
+    assert_eq!(seen, ["Milk:", "- Milk", "Milk"]);
     app.press(KeyCode::Char('t'), KeyModifiers::CONTROL);
     app.type_keys("!");
     press(&mut app, KeyCode::Esc);

@@ -1,4 +1,4 @@
-# Planning a trip from an empty file: project, a section cycled with Ctrl+T, tasks made with the type picker, an itinerary with dates, a reorder and a copied checklist.
+# Planning a trip from an empty file: project, a section made with S, tasks made with the type picker, an itinerary with dates, a reorder and a copied checklist.
 # The file holds only a line break, as an editor leaves a new file, so the save keeps one.
 file <<END
 
@@ -7,7 +7,7 @@ keys <Enter>
 type Trip to Japan:
 keys <A-Enter> <Tab>
 type Before we go
-keys <C-t> <C-t> <A-Enter>
+keys <Esc> S <Enter> <A-Enter>
 type Book flights
 keys <A-Enter>
 type Get a JR pass

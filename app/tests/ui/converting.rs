@@ -27,34 +27,32 @@ fn screen(app: &mut Harness) -> Vec<String> {
         .collect()
 }
 
-// FR-BLK-08, FR-BLK-04, keybindings.md §4, FR-OPS-08, D-52
+// FR-BLK-08, keybindings.md §4, FR-OPS-08, D-52, D-167
 #[test]
-fn m_y_turns_a_text_block_into_a_section_and_z_undoes_it() {
+fn m_y_lists_only_the_three_types_and_z_undoes_the_conversion() {
     let mut app = Harness::with_text("Groceries @x\n\t- Milk\n", 30, 14);
     app.type_keys("my");
     assert_eq!(
-        screen(&mut app)[2..12],
+        screen(&mut app)[2..10],
         [
             "▌ Groceries",
             "    - Milk",
-            "     ┌Node type:────────┐",
-            "     │ ▸ Project        │",
-            "     │ ☐ Task           │",
-            "     │ ¶ Note           │",
-            "     │ § Make Section   │",
-            "     │ ¶ Remove Section │",
-            "     └──────────────────┘",
             "",
+            "         ┌Node type:─┐",
+            "         │ ▸ Project │",
+            "         │ ☐ Task    │",
+            "         │ ¶ Note    │",
+            "         └───────────┘",
         ]
     );
-    app.type_keys("make");
+    app.type_keys("proj");
     press(&mut app, KeyCode::Enter);
     assert!(
         !screen(&mut app)
             .iter()
             .any(|row| row.contains("Node type:"))
     );
-    assert_eq!(saved(&mut app), "Groceries @x @section\n\t- Milk\n");
+    assert_eq!(saved(&mut app), "Groceries: @x\n\t- Milk\n");
     app.type_keys("z");
     assert_eq!(saved(&mut app), "Groceries @x\n\t- Milk\n");
 }

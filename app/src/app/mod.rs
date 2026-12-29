@@ -83,6 +83,5 @@ pub use special_view::{Heading, SpecialView, ViewGroup};
 pub use state::{Access, Location, Notice, Origin, Row, SettingsProblems, State};
 pub use structure::NewBlock;
 pub use text_field::{Motion, TextEdit};
-pub use type_picker::Conversion;
 pub use update::{Configuration, Disk, Effect, Menu, Message, Sibling};
 pub use view_state::ViewState;
