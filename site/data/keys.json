@@ -2771,6 +2771,17 @@
    "menu_only": false,
    "keys": [
     {
+     "label": "Ctrl+O",
+     "presses": [
+      [
+       "Ctrl",
+       "O"
+      ]
+     ],
+     "kitty": false,
+     "alt": false
+    },
+    {
      "label": "gc",
      "presses": [
       [
@@ -8457,6 +8468,17 @@
       "label": "Show/Hide Completed",
       "panel": true,
       "keys": [
+       {
+        "label": "Ctrl+O",
+        "presses": [
+         [
+          "Ctrl",
+          "O"
+         ]
+        ],
+        "kitty": false,
+        "alt": false
+       },
        {
         "label": "gc",
         "presses": [

@@ -2267,10 +2267,15 @@ mod tests {
         );
     }
 
-    // FR-DONE-02, D-139, D-152: `<` goes back, and `gc` alone shows completed blocks.
+    // FR-DONE-02, D-152, D-166: `<` goes back, and `Ctrl+O` or `gc` shows completed blocks.
     #[test]
-    fn g_c_shows_or_hides_completed_blocks() {
+    fn ctrl_o_and_g_c_show_or_hide_completed_blocks() {
         check(KeyCode::Char('<'), KeyModifiers::NONE, Some(&Message::Back));
+        check(
+            KeyCode::Char('o'),
+            KeyModifiers::CONTROL,
+            Some(&Message::ToggleShowDone),
+        );
         assert_eq!(
             messages("gc", CONTEXT),
             [None, Some(Message::ToggleShowDone)]
@@ -3590,7 +3595,6 @@ mod tests {
         );
         check(KeyCode::Char(','), none, Some(&Message::ZoomOut));
         check(KeyCode::Char('.'), none, Some(&Message::ZoomIn));
-        check(KeyCode::Char('o'), ctrl, None);
         check(KeyCode::Char('i'), ctrl, None);
         check(KeyCode::Char('t'), ctrl, Some(&Message::OpenTypePicker));
         assert_eq!(Keymap::default().bindings(Command::ChooseTheme, true), "");

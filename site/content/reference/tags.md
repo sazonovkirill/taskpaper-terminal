@@ -34,7 +34,7 @@ There is no archive. An `Archive:` project is an ordinary project.
 
 ### Showing completed blocks
 
-`gc` hides the completed blocks in the focused pane, each with everything inside it, and shows them again. Each pane has its own setting, which starts on showing them and is saved with the [pane layout](@/reference/files.md#pane-layout). A new pane takes the setting of the pane it opened from.
+`Ctrl+O` or `gc` hides the completed blocks in the focused pane, each with everything inside it, and shows them again. Each pane has its own setting, which starts on showing them and is saved with the [pane layout](@/reference/files.md#pane-layout). A new pane takes the setting of the pane it opened from.
 
 {{ keys(topic="tags", group="View and Panels") }}
 

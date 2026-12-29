@@ -137,7 +137,7 @@ The `t` prefix of earlier drafts is gone because `t` now sets the start date. Co
 
 | Command | Keys |
 |---|---|
-| Show/hide completed in this pane (FR-DONE-02) | `gc` (`Ctrl+O` went back from D-139 until D-152) |
+| Show/hide completed in this pane (FR-DONE-02, D-166) | `Ctrl+O`, `gc` (`Ctrl+O` was Back from D-139 until D-152) |
 | Toggle word wrap (FR-UI-05) | `Alt+z`, `gw` |
 | Open Navigator: the window of places to go, on the entry of where the pane is, else the first (FR-UI-01, D-68, D-79); one control key in both key reportings (D-42) | `Ctrl+K` (was `Ctrl+G` until D-151), `\|` (D-132) |
 | Shortcuts panel (FR-KEY-04) | `?` |

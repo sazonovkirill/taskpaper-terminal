@@ -404,7 +404,7 @@ pub const REGISTRY: &[Entry] = &[
     entry!(Command::OpenAttachments, Mode::Navigate, &["\\", "&"]),
     entry!(Command::QuickComment, Mode::Navigate, &["c"]),
     entry!(Command::OpenUrl, Mode::Navigate, &["g x"]),
-    entry!(Command::ToggleShowDone, Mode::Navigate, &["g c"]),
+    entry!(Command::ToggleShowDone, Mode::Navigate, &["ctrl+o", "g c"]),
     entry!(Command::ToggleWrap, Mode::Navigate, &["alt+z", "g w"]),
     entry!(Command::ChooseTheme, Mode::Navigate, &[]),
     entry!(Command::OpenSettings, Mode::Navigate, &["g ,"]),
