@@ -1,15 +1,15 @@
-//! `Shift+Enter`: moving the focus between a project or task and its first plain text child,
-//! added when there is none, as Workflowy moves between a node and its note
-//! ([editing.md §3.1](../../../docs/specs/editing.md#31-text-child-d-158), D-158).
+//! `Shift+Enter`: moving the focus between a project, task or section and its first plain text
+//! child, added when there is none, as Workflowy moves between a node and its note
+//! ([editing.md §3.1](../../../docs/specs/editing.md#31-text-child-d-158), D-158, D-163).
 
 use super::{State, structure::NewBlock};
 use crate::document::{Block, BlockKind, blocks, format::Typed};
 
 impl State {
-    /// On a project or task, focuses its first plain text child, unfolding it, or adds one as its
-    /// first child and edits it; on that child, focuses the parent again, taking the child out
-    /// when it was added for this and is still empty. Editing goes on on the block it lands on;
-    /// anywhere else nothing happens (D-158).
+    /// On a project, task or section, focuses its first plain text child, unfolding it, or adds
+    /// one as its first child and edits it; on that child, focuses the parent again, taking the
+    /// child out when it was added for this and is still empty. Editing goes on on the block it
+    /// lands on; anywhere else nothing happens (D-158, D-163).
     pub(super) fn toggle_text_child(&mut self) {
         let Some((block, title)) = self.focused() else {
             return;
@@ -56,9 +56,11 @@ impl State {
     }
 }
 
-/// Whether `block` is a project or a task, the blocks whose text child `Shift+Enter` focuses.
+/// Whether `block` is a project, a task or a section, the blocks whose text child `Shift+Enter`
+/// focuses; a divider carrying `@section` has no children (FR-BLK-07).
 fn takes_text_child(block: &Block) -> bool {
     matches!(block.kind(), BlockKind::Project | BlockKind::Task)
+        || block.section() && !block.divider()
 }
 
 #[cfg(test)]
@@ -125,7 +127,7 @@ mod tests {
     // D-158
     #[test]
     fn does_nothing_on_other_text_blocks() {
-        let outline = "- t\n\tfirst\n\tsecond\n\t\tdeep\nP:\n\tS @section\nloose\n\tunder text";
+        let outline = "- t\n\tfirst\n\tsecond\n\t\tdeep\nP:\n\t--- @section\nloose\n\tunder text";
         for index in [2, 3, 5, 6, 7] {
             let mut state = open(outline, index);
             let before = focused(&state);
@@ -133,6 +135,34 @@ mod tests {
             assert_eq!(focused(&state), before, "row {index}");
             assert_eq!(lines(&state).join("\n"), outline, "row {index}");
         }
+    }
+
+    // D-163, FR-BLK-04
+    #[test]
+    fn a_section_takes_a_text_child_too() {
+        let mut state = open("S @section\n\t- a\n\tnote\n- t\n\tT @section", 0);
+        toggle(&mut state);
+        assert_eq!(focused(&state), "note");
+        toggle(&mut state);
+        assert_eq!(focused(&state), "S @section");
+        state.update(Message::FocusLast);
+        assert_eq!(focused(&state), "T @section");
+        toggle(&mut state);
+        assert_eq!(
+            lines(&state),
+            [
+                "S @section",
+                "\t- a",
+                "\tnote",
+                "- t",
+                "\tT @section",
+                "\t\t"
+            ],
+            "the section's child, not the task's"
+        );
+        toggle(&mut state);
+        assert_eq!(focused(&state), "T @section");
+        assert_eq!(lines(&state).len(), 5, "the empty child went");
     }
 
     // D-158

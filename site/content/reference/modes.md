@@ -91,7 +91,7 @@ A block is always one line: no key breaks it. Pasting text of several lines ends
 |---|---|
 | `Enter` | Stop editing, as `Esc` does |
 | `Ctrl+Enter`, `Alt+Enter` | Stop editing and add the next block, as a first child when the block has visible children |
-| `Shift+Enter`, `Ctrl+N` | On a project or task, edit its first text child, adding one when there is none; on that child, edit the parent again |
+| `Shift+Enter`, `Ctrl+N` | On a project, task or section, edit its first text child, adding one when there is none; on that child, edit the parent again |
 | `↑` / `↓` | Stop editing and edit the previous / next visible block, at the same column |
 | `Tab` / `Shift+Tab` | Indent / outdent the block and keep editing |
 | `Backspace` in an empty block | Delete it and edit the previous block, unless it has children or is the first row |

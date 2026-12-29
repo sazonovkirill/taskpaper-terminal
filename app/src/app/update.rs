@@ -304,8 +304,8 @@ pub enum Message {
     /// Stop editing and add the next block: a first child when the block shows children, else
     /// a block below it (editing.md §3).
     NewNext,
-    /// Focus the first plain text child of the focused project or task, adding one when there is
-    /// none, or from that child its parent again, going on editing where editing (D-158).
+    /// Focus the first plain text child of the focused project, task or section, adding one when
+    /// there is none, or from that child its parent again, going on editing where editing (D-158).
     ToggleTextChild,
     /// Stop editing and edit the visible block below, with `down`, else above, keeping the caret's
     /// column where it can (editing.md §2).

@@ -1,0 +1,16 @@
+# n works on a section as on a task: it adds a text child to type into, and Ctrl+N goes back (D-163).
+file <<END
+Trip:
+	Packing @section
+		- Passport
+END
+keys j n
+type check the weather
+keys <C-n> <Esc>
+quit
+saved <<END
+Trip:
+	Packing @section
+		check the weather
+		- Passport
+END

@@ -55,7 +55,7 @@ To edit a line that's already there, move to it and press <kbd>Enter</kbd>. The 
 
 ## A line of text under a task
 
-Every task and project can hold plain text under it, the way a Workflowy item holds a note. On "Water the plants", press <kbd>Shift+Enter</kbd> (or <kbd>n</kbd>): a new line of text opens under it, ready for typing. <kbd>Shift+Enter</kbd> again (<kbd>Ctrl+N</kbd> while editing, if your terminal doesn't send <kbd>Shift+Enter</kbd>) takes you back to the task. You typed nothing, so the empty line goes away. When the text is there, the same keys jump to it and back.
+Every task, project and section can hold plain text under it, the way a Workflowy item holds a note. On "Water the plants", press <kbd>Shift+Enter</kbd> (or <kbd>n</kbd>): a new line of text opens under it, ready for typing. <kbd>Shift+Enter</kbd> again (<kbd>Ctrl+N</kbd> while editing, if your terminal doesn't send <kbd>Shift+Enter</kbd>) takes you back to the task. You typed nothing, so the empty line goes away. When the text is there, the same keys jump to it and back.
 
 ## Undo, and saving
 

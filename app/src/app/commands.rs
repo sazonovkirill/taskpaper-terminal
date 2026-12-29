@@ -205,7 +205,7 @@ pub enum Command {
     OpenCommandMenu,
     /// Stop editing and add the next block.
     NewNext,
-    /// Toggle the focus between a project or task and its first text child (D-158).
+    /// Toggle the focus between a project, task or section and its first text child (D-158).
     ToggleTextChild,
     /// Cycle the edited block's type.
     CycleType,
