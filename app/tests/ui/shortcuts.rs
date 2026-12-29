@@ -265,7 +265,7 @@ fn parentheses_scroll_the_list_a_page_at_a_time_and_more_lines_say_what_is_hidde
         [
             "│ ↑ more                      (",
             "│  Open Settings             g,",
-            "│  … Ctrl+|, M, Shift+F10, Menu",
+            "│  , Ctrl+|, R, Shift+F10, Menu",
             "│  Open in Ne… Ctrl+\\, Ctrl+W v",
             "│  Close Pa… Ctrl+W c, Ctrl+W q",
             "│  Quit                  Ctrl+Q",

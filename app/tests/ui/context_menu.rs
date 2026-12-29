@@ -238,7 +238,7 @@ fn the_shortcuts_panel_lists_it() {
     assert!(rows[at + 1].ends_with("  Keymap                g?, F1"));
     assert!(rows[at + 2].ends_with("  Open Settings             g,"));
     assert!(
-        rows[at + 3].ends_with("  … Ctrl+|, M, Shift+F10, Menu"),
+        rows[at + 3].ends_with(", Ctrl+|, R, Shift+F10, Menu"),
         "{}",
         rows[at + 3]
     );

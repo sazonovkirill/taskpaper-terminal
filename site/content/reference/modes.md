@@ -27,11 +27,10 @@ Every command has at least one key that works with classic reporting. A few comm
 | `Ctrl+Enter` while editing | Add Next Block | `Alt+Enter` |
 | `Shift+Enter` | Toggle Note | `n`, or `Ctrl+N` while editing |
 | `Ctrl+'` | Go Home | `gh` |
-| `Ctrl+M` | Move To | `gm` |
 | `Ctrl+[` / `Ctrl+]` | Start one day earlier / later | `m[` / `m]` |
 | `Ctrl+{` / `Ctrl+}` | Due one day earlier / later | `m{` / `m}` |
 | `Ctrl+,` / `Ctrl+.` | Focus Pane Left / Right | `Ctrl+W ←` / `Ctrl+W →` |
-| `Ctrl+Shift+\` (shown as `Ctrl+\|`), `Menu` | Context Menu | `M` (`Ctrl+R` in the Navigator), `Shift+F10` |
+| `Ctrl+M`, `Ctrl+Shift+\` (shown as `Ctrl+\|`), `Menu` | Context Menu | `R` (`Ctrl+R` in the Navigator), `Shift+F10` |
 
 ### Alt on macOS
 
@@ -53,7 +52,7 @@ Some terminals and desktops keep certain keys for themselves. Each such key has 
 | `Ctrl+Shift+←` / `Ctrl+Shift+→` | kitty, WezTerm | `Ctrl+W ←` / `Ctrl+W →`, `Ctrl+W h` / `Ctrl+W l` |
 | `Alt` with arrows | Windows Terminal | `H` / `L`, `K` / `J` |
 | `Alt+1` … `Alt+9` | GNOME Terminal and Ghostty on Linux | `g1` … `g9` |
-| `Shift+F10` | GNOME Terminal | `M`, or `Ctrl+R` in the Navigator |
+| `Shift+F10` | GNOME Terminal | `R`, or `Ctrl+R` in the Navigator |
 | `Ctrl+B` while editing | tmux | press `Ctrl+B` twice |
 
 ## Creating blocks

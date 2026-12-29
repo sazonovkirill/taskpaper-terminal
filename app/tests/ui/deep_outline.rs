@@ -61,7 +61,7 @@ fn an_outline_thousands_of_levels_deep_opens_shows_edits_and_saves() {
             app.render();
             // Copies the whole chain and pastes it below its last block, as the report did.
             keys(&mut app, "ggyGp");
-            keys(&mut app, "Mindent");
+            keys(&mut app, "Rindent");
             press(&mut app, KeyCode::Enter);
             assert_eq!(saved(&mut app), chain(true));
             keys(&mut app, "gs");
@@ -80,9 +80,9 @@ fn an_outline_thousands_of_levels_deep_opens_shows_edits_and_saves() {
             press(&mut app, KeyCode::Esc);
             keys(&mut app, "gg.gh_+--==\"\"");
             keys(&mut app, "G");
-            keys(&mut app, "Moutdent");
+            keys(&mut app, "Routdent");
             press(&mut app, KeyCode::Enter);
-            keys(&mut app, "Mindent");
+            keys(&mut app, "Rindent");
             press(&mut app, KeyCode::Enter);
             press(&mut app, KeyCode::Enter);
             keys(&mut app, "!");

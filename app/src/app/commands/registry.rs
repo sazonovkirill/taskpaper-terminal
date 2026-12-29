@@ -301,7 +301,7 @@ pub const REGISTRY: &[Entry] = &[
         &["J", "alt+j", "alt+down"]
     ),
     entry!(Command::Group, Mode::Navigate, &[]),
-    entry!(Command::MoveTo, Mode::Navigate, &["ctrl+m", "g m"]),
+    entry!(Command::MoveTo, Mode::Navigate, &["M", "g m"]),
     entry!(Command::Delete, Mode::Navigate, &["delete"]),
     entry!(Command::Duplicate, Mode::Navigate, &["D"]),
     entry!(Command::Copy, Mode::Navigate, &["y", "ctrl+c"]),
@@ -426,7 +426,7 @@ pub const REGISTRY: &[Entry] = &[
     entry!(
         Command::ContextMenu,
         Mode::Navigate,
-        &["ctrl+|", "M", "shift+f10", "menu"],
+        &["ctrl+m", "ctrl+|", "R", "shift+f10", "menu"],
     ),
     entry!(
         Command::Pane(PaneChange::Open),
@@ -589,7 +589,7 @@ pub const NAVIGATOR: &[(Command, &[&str])] = &[
     (Command::Navigator(NavigatorInput::Leave), &["esc"]),
     (
         Command::ContextMenu,
-        &["ctrl+|", "ctrl+r", "shift+f10", "menu"],
+        &["ctrl+m", "ctrl+|", "ctrl+r", "shift+f10", "menu"],
     ),
     (Command::ToggleNavigator, &["ctrl+k", "|"]),
     (Command::Quit, &["ctrl+q"]),
@@ -1038,7 +1038,7 @@ mod tests {
                 entry
                     .keys
                     .iter()
-                    .map(|&keys| if keys == "M" { "ctrl+r" } else { keys })
+                    .map(|&keys| if keys == "R" { "ctrl+r" } else { keys })
                     .collect::<Vec<_>>()
             });
         assert_eq!(
@@ -1047,7 +1047,7 @@ mod tests {
                 .find(|(command, _)| *command == Command::ContextMenu)
                 .map(|&(_, keys)| keys.to_vec()),
             context_menu,
-            "the context menu opens with the same keys everywhere, but for `Ctrl+R` in place of `M`, which the filter takes (D-151)"
+            "the context menu opens with the same keys everywhere, but for `Ctrl+R` in place of `R`, which the filter takes (D-151, D-164)"
         );
     }
 

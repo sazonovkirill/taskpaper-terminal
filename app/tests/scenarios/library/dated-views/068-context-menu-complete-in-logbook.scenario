@@ -3,7 +3,7 @@ file <<END
 - Shipped @done({today})
 - Earlier @done({today-1})
 END
-keys gL M
+keys gL R
 see Commands:
 type uncomplete
 keys <Enter>

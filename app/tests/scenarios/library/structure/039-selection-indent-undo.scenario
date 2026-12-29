@@ -6,7 +6,7 @@ Plan:
 	- C
 	- D
 END
-keys j j <S-Down> Mindent <Enter>
+keys j j <S-Down> Rindent <Enter>
 see ▌     - C
 keys z
 see ▌   - C

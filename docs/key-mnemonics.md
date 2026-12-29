@@ -56,7 +56,7 @@ The key says **where**: `o`/`O` **o**pen a line below/above · `i`/`I` **i**nsid
 | `gi` | **i**nbox, the project tagged `@inbox` (`i` alone adds a last child; after `g` it goes there) |
 | `gs` | **s**ymbol (= `/`) |
 | `gP` | **P**roject: Go to Symbol over projects only, a list of places, so a capital |
-| `gm` | **m**ove block to… |
+| `gm` | **m**ove block to… (also `M`) |
 | `gx` | open link (vim's `gx`) |
 | `gc` / `gw` | show **c**ompleted / word **w**rap |
 | `g1`…`g9` | pane N (numbers = places, like `Alt+1` tabs) |
@@ -100,12 +100,12 @@ Every kitty-only key has a classic twin that works in any terminal. Learn the tw
 | `Ctrl+'` home | `gh` |
 | `Ctrl+[` / `Ctrl+]` start date earlier / later | `m[` / `m]` |
 | `Ctrl+{` / `Ctrl+}` due date earlier / later | `m{` / `m}` |
-| `Ctrl+Shift+\`, Menu key | `M` (`Ctrl+R` in the Navigator), `Shift+F10` |
+| `Ctrl+M`, `Ctrl+Shift+\`, Menu key | `R` (`Ctrl+R` in the Navigator), `Shift+F10` |
 
 ## 10. Odds and ends
 
 - `'` folds, `"` folds the subtree.
-- `Ctrl+\` opens the block in a new pane (as `Ctrl+W v`), and `Ctrl+Shift+\`, `Ctrl+|`, is the "right-click": the context menu, also `M` for **m**enu (`Ctrl+R`, **r**ight-click, in the Navigator, whose filter takes letters).
+- `Ctrl+\` opens the block in a new pane (as `Ctrl+W v`), and `Ctrl+Shift+\`, `Ctrl+|`, is the "right-click": the context menu, also `Ctrl+M` for **m**enu and `R` for **r**ight-click (`Ctrl+R` in the Navigator, whose filter takes letters). `M` **m**oves the block to… (D-164).
 - `\` (or `&`) opens the attachments panel, the note and comments of the block, in its pane at half width; pressed again in the panel it takes the whole pane, then closes.
 - `?` shortcuts panel; `(`/`)` page it.
 - `Enter` edits, and `Enter` again finishes, as in the app's dialogs; `Ctrl+Enter` or `Alt+Enter` finishes and starts the next block (D-157); the setting Enter finishes editing swaps them (D-160). `Space` adds a block below, as `o` does (D-160). `Esc` clears the selection.

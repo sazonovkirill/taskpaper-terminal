@@ -1,0 +1,22 @@
+# M opens the Move to picker (D-164), and R, no longer M, opens the context menu.
+file <<END
+Shopping:
+	- Milk
+Chores:
+	- Sweep
+END
+keys G M
+see Move to
+type shop
+keys <Enter>
+see ▌   - Sweep
+keys R
+see Commands:
+keys <Esc>
+quit
+saved <<END
+Shopping:
+	- Milk
+	- Sweep
+Chores:
+END

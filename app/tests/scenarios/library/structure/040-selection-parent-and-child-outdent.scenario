@@ -5,7 +5,7 @@ A:
 		- a1x
 	- a2
 END
-keys j <S-Down> Moutdent <Enter>
+keys j <S-Down> Routdent <Enter>
 quit
 saved <<END
 A:

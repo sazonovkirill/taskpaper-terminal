@@ -1,4 +1,4 @@
-# \ opens the attachments panel of the focused block, M its context menu, and Ctrl+\ opens the block zoomed in a new pane.
+# \ opens the attachments panel of the focused block, R its context menu, and Ctrl+\ opens the block zoomed in a new pane.
 file <<END
 Trip:
 	- Book hotel
@@ -7,7 +7,7 @@ END
 keys j \
 see No note
 see No comments
-keys <Esc> M
+keys <Esc> R
 see Commands:
 keys <Esc> <C-\>
 see │  󰋜 › Trip › Book hotel

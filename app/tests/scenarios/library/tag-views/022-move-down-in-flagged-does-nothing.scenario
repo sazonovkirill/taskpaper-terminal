@@ -5,7 +5,7 @@ Shop:
 	- Milk @flag
 	- Eggs @flag
 END
-keys gF <A-j> M
+keys gF <A-j> R
 see Commands:
 hide Move Down
 keys <Esc>

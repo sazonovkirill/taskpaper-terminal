@@ -552,7 +552,7 @@ fn focus_landing_on_a_block_another_pane_highlights_tints_it_no_more_than_either
     wait(&mut landed, 100);
     let faded = background(&mut landed, 4);
     let mut app = start();
-    app.type_keys("Mindent");
+    app.type_keys("Rindent");
     app.press(KeyCode::Enter, KeyModifiers::NONE);
     let indented = app.render().buffer().clone();
     assert!(

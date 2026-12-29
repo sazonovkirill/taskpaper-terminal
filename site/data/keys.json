@@ -1784,14 +1784,13 @@
    "menu_only": false,
    "keys": [
     {
-     "label": "Ctrl+M",
+     "label": "M",
      "presses": [
       [
-       "Ctrl",
        "M"
       ]
      ],
-     "kitty": true,
+     "kitty": false,
      "alt": false
     },
     {
@@ -3151,6 +3150,17 @@
    "menu_only": false,
    "keys": [
     {
+     "label": "Ctrl+M",
+     "presses": [
+      [
+       "Ctrl",
+       "M"
+      ]
+     ],
+     "kitty": true,
+     "alt": false
+    },
+    {
      "label": "Ctrl+|",
      "presses": [
       [
@@ -3162,10 +3172,10 @@
      "alt": false
     },
     {
-     "label": "M",
+     "label": "R",
      "presses": [
       [
-       "M"
+       "R"
       ]
      ],
      "kitty": false,
@@ -4665,6 +4675,17 @@
    "panel": false,
    "menu_only": false,
    "keys": [
+    {
+     "label": "Ctrl+M",
+     "presses": [
+      [
+       "Ctrl",
+       "M"
+      ]
+     ],
+     "kitty": true,
+     "alt": false
+    },
     {
      "label": "Ctrl+|",
      "presses": [
@@ -7672,14 +7693,13 @@
       "panel": false,
       "keys": [
        {
-        "label": "Ctrl+M",
+        "label": "M",
         "presses": [
          [
-          "Ctrl",
           "M"
          ]
         ],
-        "kitty": true,
+        "kitty": false,
         "alt": false
        },
        {
@@ -8685,6 +8705,17 @@
       "panel": true,
       "keys": [
        {
+        "label": "Ctrl+M",
+        "presses": [
+         [
+          "Ctrl",
+          "M"
+         ]
+        ],
+        "kitty": true,
+        "alt": false
+       },
+       {
         "label": "Ctrl+|",
         "presses": [
          [
@@ -8696,10 +8727,10 @@
         "alt": false
        },
        {
-        "label": "M",
+        "label": "R",
         "presses": [
          [
-          "M"
+          "R"
          ]
         ],
         "kitty": false,
@@ -9716,6 +9747,17 @@
       "label": "Context Menu",
       "panel": false,
       "keys": [
+       {
+        "label": "Ctrl+M",
+        "presses": [
+         [
+          "Ctrl",
+          "M"
+         ]
+        ],
+        "kitty": true,
+        "alt": false
+       },
        {
         "label": "Ctrl+|",
         "presses": [

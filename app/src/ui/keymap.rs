@@ -4528,20 +4528,22 @@ mod tests {
         assert_eq!(label("fx"), None, "only a number makes a function key");
     }
 
-    // FR-KEY-06, keybindings.md §1, §2 and §4, D-42, D-139, D-151: in the Navigator too, where
-    // `\` and `M` are typed into the filter and `Ctrl+R` stands in for `M`, which redoes outside
-    // it, as in vim. The kitty protocol sends `Ctrl+Shift+\` as `\` with `Ctrl+Shift`, which the
-    // keymap reads as `Ctrl+|`, as other reportings may send it.
+    // FR-KEY-06, keybindings.md §1, §2 and §4, D-42, D-139, D-151, D-164: in the Navigator too,
+    // where `\` and `R` are typed into the filter and `Ctrl+R` stands in for `R`, which redoes
+    // outside it, as in vim. The kitty protocol sends `Ctrl+M` as `m` with `Ctrl`, and
+    // `Ctrl+Shift+\` as `\` with `Ctrl+Shift`, which the keymap reads as `Ctrl+|`, as other
+    // reportings may send it.
     #[test]
-    fn ctrl_shift_backslash_shift_f10_and_the_menu_key_open_the_context_menu_in_the_navigator_too()
-    {
+    fn ctrl_m_ctrl_shift_backslash_shift_f10_and_the_menu_key_open_the_context_menu_in_the_navigator_too()
+     {
         let open = Some(&Message::OpenContextMenu);
         let ctrl_shift = KeyModifiers::CONTROL | KeyModifiers::SHIFT;
+        check(KeyCode::Char('m'), KeyModifiers::CONTROL, open);
         check(KeyCode::Char('\\'), ctrl_shift, open);
         check(KeyCode::Char('|'), ctrl_shift, open);
         check(KeyCode::Char('|'), KeyModifiers::CONTROL, open);
-        check(KeyCode::Char('M'), KeyModifiers::NONE, open);
-        check(KeyCode::Char('m'), KeyModifiers::SHIFT, open);
+        check(KeyCode::Char('R'), KeyModifiers::NONE, open);
+        check(KeyCode::Char('r'), KeyModifiers::SHIFT, open);
         check(
             KeyCode::Char('\\'),
             KeyModifiers::NONE,
@@ -4561,6 +4563,7 @@ mod tests {
             ..*CONTEXT
         };
         for (at, (code, modifiers)) in [
+            (KeyCode::Char('m'), KeyModifiers::CONTROL),
             (KeyCode::Char('\\'), ctrl_shift),
             (KeyCode::Char('|'), KeyModifiers::CONTROL),
             (KeyCode::Char('r'), KeyModifiers::CONTROL),
@@ -4630,11 +4633,11 @@ mod tests {
         let bindings = |command, navigator| keymap.bindings(command, navigator);
         assert_eq!(
             bindings(Command::ContextMenu, false),
-            "Ctrl+|, M, Shift+F10, Menu"
+            "Ctrl+M, Ctrl+|, R, Shift+F10, Menu"
         );
         assert_eq!(
             bindings(Command::ContextMenu, true),
-            "Ctrl+|, Ctrl+R, Shift+F10, Menu"
+            "Ctrl+M, Ctrl+|, Ctrl+R, Shift+F10, Menu"
         );
         assert_eq!(bindings(Command::Count, false), "");
         assert_eq!(
@@ -5042,9 +5045,19 @@ mod tests {
         }
     }
 
-    // FR-OPS-05, keybindings.md §2 and §4
+    // FR-OPS-05, D-164, keybindings.md §2 and §4
     #[test]
-    fn g_m_opens_move_to_which_takes_the_keys_of_pickers() {
+    fn m_and_g_m_open_move_to_which_takes_the_keys_of_pickers() {
+        check(
+            KeyCode::Char('M'),
+            KeyModifiers::NONE,
+            Some(&Message::OpenMoveTo),
+        );
+        check(
+            KeyCode::Char('m'),
+            KeyModifiers::SHIFT,
+            Some(&Message::OpenMoveTo),
+        );
         let mut keymap = Keymap::default();
         let char = |c| key(KeyCode::Char(c), KeyModifiers::NONE);
         assert_eq!(keymap.message_for(&char('g'), ms(0), CONTEXT), None);
@@ -5066,13 +5079,13 @@ mod tests {
         );
     }
 
-    // FR-OPS-05, D-131, keybindings.md §1 and §2: the kitty protocol sends `Ctrl+M` as `m` with
-    // `Ctrl`, which opens Move To; legacy reporting sends it as `Enter`, which still edits. Edit
-    // mode leaves `Ctrl+M` unbound.
+    // FR-KEY-06, D-164, keybindings.md §1 and §2: the kitty protocol sends `Ctrl+M` as `m` with
+    // `Ctrl`, which opens the context menu; legacy reporting sends it as `Enter`, which still
+    // edits. Edit mode leaves `Ctrl+M` unbound.
     #[test]
-    fn ctrl_m_opens_move_to_under_the_kitty_protocol_and_enter_still_edits() {
+    fn ctrl_m_opens_the_context_menu_under_the_kitty_protocol_and_enter_still_edits() {
         let ctrl = KeyModifiers::CONTROL;
-        check(KeyCode::Char('m'), ctrl, Some(&Message::OpenMoveTo));
+        check(KeyCode::Char('m'), ctrl, Some(&Message::OpenContextMenu));
         check(
             KeyCode::Enter,
             KeyModifiers::NONE,
