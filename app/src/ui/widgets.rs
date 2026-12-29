@@ -851,7 +851,7 @@ impl Popup {
     }
 
     /// The color picker, titled "Color:", each color's name in that color after its icon and
-    /// its number, which chooses it (D-48).
+    /// its number, which chooses it, none's 0 (D-48, D-162).
     #[must_use]
     pub fn colors(picker: &PickerView<Option<TagColor>>, icons: IconSet, theme: &Theme) -> Self {
         let names: Vec<(String, Style)> = picker
@@ -859,8 +859,7 @@ impl Popup {
             .iter()
             .map(|&(color, name)| {
                 let (icon, style) = command_icon(Command::SetColor(color), theme);
-                let number =
-                    color.map_or_else(|| " ".to_owned(), |color| color.number().to_string());
+                let number = color.map_or(0, TagColor::number);
                 (format!("{} {number} {name}", icon.glyph(icons)), style)
             })
             .collect();
@@ -2380,7 +2379,7 @@ mod tests {
         assert_eq!(buf, expected);
     }
 
-    // FR-TAG-05, keybindings.md §4, D-48
+    // FR-TAG-05, keybindings.md §4, D-48, D-162
     #[test]
     fn the_color_picker_names_each_color_in_it_after_its_icon_and_number() {
         let mut state = State::new(format::parse("- a @blue"), None);
@@ -2396,7 +2395,7 @@ mod tests {
             "│ ● 2 Yellow │",
             "│ ● 3 Green  │",
             "│ ● 4 Blue   │",
-            "│ ●   None   │",
+            "│ ● 0 None   │",
             "└────────────┘",
         ]);
         for (y, color) in [Color::Red, Color::Yellow, Color::Green, Color::Blue]

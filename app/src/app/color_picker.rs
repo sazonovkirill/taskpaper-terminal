@@ -17,12 +17,17 @@ const ENTRIES: [(Option<TagColor>, &str); 5] = [
     (None, "None"),
 ];
 
-/// The color whose number `typed` is (D-48).
-fn numbered(typed: char) -> Option<TagColor> {
-    let number = typed.to_digit(10)?;
-    TagColor::ALL
-        .into_iter()
-        .find(|color| color.number() == number)
+/// Choosing the entry whose number `typed` is: a color's, 1 to 4 (D-48), or 0 for none (D-162).
+fn numbered(typed: char) -> Option<Picked<Option<TagColor>>> {
+    let color = match typed.to_digit(10)? {
+        0 => None,
+        number => Some(
+            TagColor::ALL
+                .into_iter()
+                .find(|color| color.number() == number)?,
+        ),
+    };
+    Some(Picked::Chosen(color))
 }
 
 impl State {
@@ -41,13 +46,13 @@ impl State {
 
     /// Applies `input` to the open color picker, and once a color or none is chosen, gives it to
     /// the selected blocks, else the focused block. Typing a color's number, 1 to 4 in the
-    /// picker's order, chooses it at once (D-48).
+    /// picker's order, or 0 for none chooses it at once (D-48, D-162).
     pub(super) fn color_picker_input(&mut self, input: MenuInput) {
         let Some(picker) = self.color_picker.as_mut() else {
             return;
         };
         let closed = match input {
-            MenuInput::Type(typed) => numbered(typed).map(|color| Picked::Chosen(Some(color))),
+            MenuInput::Type(typed) => numbered(typed),
             _ => None,
         }
         .or_else(|| picker.input(input));
@@ -185,9 +190,9 @@ mod tests {
         assert_eq!(state.document().revision(), revision, "c is blue already");
     }
 
-    // FR-TAG-05, D-48
+    // FR-TAG-05, D-48, D-162
     #[test]
-    fn a_digit_in_the_picker_chooses_its_color_at_once() {
+    fn a_digit_in_the_picker_chooses_its_color_or_none_at_once() {
         for (digit, color) in ('1'..='4').zip(TagColor::ALL) {
             let mut state = State::new(format::parse("- a @x"), None);
             state.update(Message::OpenColorPicker);
@@ -195,7 +200,12 @@ mod tests {
             assert_eq!(state.color_picker(), None, "{digit}");
             assert_eq!(text(&state), format!("- a @x @{}", color.tag()));
         }
-        for other in ['0', '5', '9'] {
+        let mut state = State::new(format::parse("- a @x @blue"), None);
+        state.update(Message::OpenColorPicker);
+        pick(&mut state, MenuInput::Type('0'));
+        assert_eq!(state.color_picker(), None, "0");
+        assert_eq!(text(&state), "- a @x");
+        for other in ['5', '9'] {
             let mut state = State::new(format::parse("- a @red"), None);
             state.update(Message::OpenColorPicker);
             pick(&mut state, MenuInput::Type(other));

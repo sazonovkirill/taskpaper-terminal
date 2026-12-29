@@ -119,7 +119,7 @@ fn cycle_color_and_shift_c_color_every_selected_block_in_one_step() {
     assert_eq!(saved(&mut app), "- Milk @blue\n- Bread @red\n- Eggs\n");
 }
 
-// FR-TAG-05, D-48, keybindings.md §4, ui.md §1
+// FR-TAG-05, D-48, D-162, keybindings.md §4, ui.md §1
 #[test]
 fn m_c_opens_the_color_picker_and_enter_gives_the_highlighted_color() {
     let mut app = Harness::with_text("- Milk @yellow @x\n", 30, 14);
@@ -134,7 +134,7 @@ fn m_c_opens_the_color_picker_and_enter_gives_the_highlighted_color() {
             "        │ ● 2 Yellow │",
             "        │ ● 3 Green  │",
             "        │ ● 4 Blue   │",
-            "        │ ●   None   │",
+            "        │ ● 0 None   │",
             "        └────────────┘",
         ]
     );
@@ -156,6 +156,9 @@ fn m_c_opens_the_color_picker_and_enter_gives_the_highlighted_color() {
         "- Milk @x @blue\n",
         "a number chooses at once"
     );
+    app.type_keys("mc0");
+    assert!(!screen(&mut app).iter().any(|row| row.contains("Color:")));
+    assert_eq!(saved(&mut app), "- Milk @x\n", "0 chooses none at once");
 }
 
 // FR-TAG-05, keybindings.md §4
@@ -165,7 +168,7 @@ fn typing_in_the_picker_filters_it_and_esc_closes_it_unchanged() {
     app.type_keys("mcno");
     let rows = screen(&mut app);
     assert!(
-        rows.contains(&"         │ ●   None │".to_owned()),
+        rows.contains(&"         │ ● 0 None │".to_owned()),
         "{rows:#?}"
     );
     assert!(
