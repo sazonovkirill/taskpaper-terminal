@@ -1,0 +1,19 @@
+# } and { jump between siblings over the empty lines that separate them, and x on the block reached marks it done.
+file <<END
+- Plan
+
+- Book
+
+- Pack
+END
+keys } }
+see ▌ - Pack
+keys { x
+quit
+saved <<END
+- Plan
+
+- Book @done({today})
+
+- Pack
+END

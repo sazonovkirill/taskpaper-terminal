@@ -15,7 +15,8 @@ use super::{
     structure::NewBlock,
 };
 use crate::document::{
-    Attachment, Block, DateChange, DateTag, Flag, Item, ItemId, TagColor, blocks, format::Typed,
+    Attachment, Block, DateChange, DateTag, Flag, Item, ItemId, TagColor, blocks,
+    format::{Typed, canonical},
     structure::Shift,
 };
 
@@ -939,13 +940,22 @@ impl State {
         }
     }
 
-    /// Focuses the focused block's sibling `to` among those shown, if there is one.
+    /// Focuses the focused block's sibling `to` among those shown, if there is one. The next and
+    /// previous sibling pass over empty lines (D-161).
     fn move_to_sibling(&mut self, to: Sibling) {
         let Some(id) = self.focused_block().map(|block| block.id()) else {
             return;
         };
+        let step = matches!(to, Sibling::Next | Sibling::Previous);
+        let empty = |sibling: &Block| {
+            self.document()
+                .get(sibling.id())
+                .is_some_and(|item| canonical::is_empty(item.text()))
+        };
         let mut siblings = self.siblings(id);
-        siblings.retain(|sibling| self.shows(sibling));
+        siblings.retain(|sibling| {
+            self.shows(sibling) && (sibling.id() == id || !(step && empty(sibling)))
+        });
         if let Some(at) = siblings.iter().position(|block| block.id() == id)
             && let Some(sibling) = match to {
                 Sibling::Next => at.checked_add(1),
@@ -1585,6 +1595,42 @@ mod tests {
         assert_eq!(focus_text(&state), "A");
         state.update(Message::FocusSibling(Sibling::Next));
         assert_eq!(focus_text(&state), "e");
+    }
+
+    // FR-NAV-01, D-161: the next and previous sibling pass over empty lines, whitespace-only ones
+    // too, but not over an empty task; the first and last sibling and `j` do not.
+    #[test]
+    fn next_and_previous_sibling_pass_over_empty_lines() {
+        let at = |state: &State| {
+            state
+                .rows()
+                .iter()
+                .position(|row| Some(row.id) == state.focus())
+        };
+        // Rows: a, empty, whitespace only, b, its child c, empty, an empty task, empty.
+        let mut state = open("- a\n\n \n- b\n\t- c\n\n- \n\n- d", 0);
+        let mut moves = |to, expected, why| {
+            state.update(Message::FocusSibling(to));
+            assert_eq!(at(&state), Some(expected), "{why}");
+        };
+        moves(Sibling::Next, 3, "b");
+        moves(Sibling::Next, 6, "the empty task");
+        moves(Sibling::Next, 8, "d");
+        moves(Sibling::Previous, 6, "the empty task");
+        moves(Sibling::Previous, 3, "b");
+        moves(Sibling::Previous, 0, "a");
+        moves(Sibling::Previous, 0, "already the first");
+        state.update(Message::FocusNext);
+        assert_eq!(at(&state), Some(1), "j stops on an empty line");
+        state.update(Message::FocusSibling(Sibling::Next));
+        assert_eq!(at(&state), Some(3), "from an empty line too");
+        let mut last = open("- a\n- b\n\n", 0);
+        last.update(Message::FocusSibling(Sibling::Last));
+        assert_eq!(at(&last), Some(2), "the last sibling can be an empty line");
+        last.update(Message::FocusSibling(Sibling::Previous));
+        assert_eq!(at(&last), Some(1));
+        last.update(Message::FocusSibling(Sibling::Next));
+        assert_eq!(at(&last), Some(1), "nothing after b but an empty line");
     }
 
     // FR-NAV-01, D-118

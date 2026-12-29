@@ -37,7 +37,7 @@ The owner's bindings of 2026-10-04 (D-26) are the base of this section, with vim
 | Next / previous visible block | `j` / `k`, `↓` / `↑` |
 | Collapse, or go to parent if already collapsed or a leaf | `h`, `←` |
 | Expand, or go to first child if already expanded | `l`, `→` |
-| Next / previous sibling | `}` / `{` (D-159), `Ctrl+↓` / `Ctrl+↑`, `gj` / `gk` (D-90, §6) |
+| Next / previous sibling, passing over empty lines (D-161) | `}` / `{` (D-159), `Ctrl+↓` / `Ctrl+↑`, `gj` / `gk` (D-90, §6) |
 | First / last sibling (D-118) | `^` / `$` |
 | Parent | `#` (was `gp`, D-118) |
 | Last child | command palette (was `gl`, D-118) |
