@@ -8,7 +8,7 @@ use std::{borrow::Cow, slice};
 
 use super::Command;
 use crate::{
-    app::{NewBlock, Paste},
+    app::{CopyAs, NewBlock, Paste},
     document::{Attachment, Block, BlockKind, DateChange, DateTag, Flag, TagColor, format::Typed},
 };
 
@@ -128,7 +128,8 @@ pub(in crate::app) fn context_commands(
             Command::New(NewBlock::LastChild, None),
         ]))
         .chain([
-            Command::Copy,
+            Command::Copy(CopyAs::TaskPaper),
+            Command::Copy(CopyAs::Markdown),
             Command::Cut,
             Command::Paste(Paste::Below),
             Command::Paste(Paste::Above),
@@ -490,7 +491,7 @@ mod tests {
             context("- a\n", Some(ALONE)),
             [
                 "Edit, Edit Node, Open Attachments, Add Comment, New Block Below, \
-                 New Block Above, New Block as Last Child, Copy, Cut, Paste Below, Paste Above, \
+                 New Block Above, New Block as Last Child, Copy, Copy As Markdown, Cut, Paste Below, Paste Above, \
                  Duplicate, Delete",
                 "Indent, Outdent, Move Up, Move Down, Group, Move to…",
                 "Complete, Toggle Star, Toggle Flag, Bookmark",
@@ -538,7 +539,7 @@ mod tests {
         assert_eq!(
             groups,
             [
-                "Copy, Cut, Paste Below, Paste Above, Duplicate, Delete",
+                "Copy, Copy As Markdown, Cut, Paste Below, Paste Above, Duplicate, Delete",
                 "Indent, Outdent, Move Up, Move Down, Group, Move to…",
                 "Complete, Toggle Star, Toggle Flag, Bookmark",
                 "Set Start Date, Set Due Date, Start Today, Start Tomorrow, Due Today, \

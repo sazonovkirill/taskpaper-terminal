@@ -1614,8 +1614,8 @@ mod tests {
     use super::*;
     use crate::{
         app::{
-            Location, NavigatorInput, NewBlock, PaneChange, SelectionChange, Sibling, SpecialView,
-            Symbols,
+            CopyAs, Location, NavigatorInput, NewBlock, PaneChange, SelectionChange, Sibling,
+            SpecialView, Symbols,
         },
         document::{DateChange, DateTag, Flag, format::Typed, inline::Marker},
     };
@@ -2162,7 +2162,7 @@ mod tests {
         assert!(keymap.replay());
         assert_eq!(
             keymap.message_for(&y, ms(2_000), CONTEXT),
-            Some(Message::Copy)
+            Some(Message::Copy(CopyAs::TaskPaper))
         );
         assert!(!keymap.replay());
     }
@@ -3790,7 +3790,10 @@ mod tests {
             let message = |code, modifiers| {
                 Keymap::default().message_for(&key(code, modifiers), ms(0), context)
             };
-            assert_eq!(message(KeyCode::Char('c'), ctrl), Some(Message::Copy));
+            assert_eq!(
+                message(KeyCode::Char('c'), ctrl),
+                Some(Message::Copy(CopyAs::TaskPaper))
+            );
             assert_eq!(message(KeyCode::Char('x'), ctrl), Some(Message::Cut));
             assert_eq!(message(KeyCode::Char('v'), ctrl), Some(below.clone()));
         }
@@ -3805,7 +3808,11 @@ mod tests {
     #[test]
     fn y_copies_and_p_pastes_below_and_shift_p_above_in_navigate_mode() {
         let none = KeyModifiers::NONE;
-        check(KeyCode::Char('y'), none, Some(&Message::Copy));
+        check(
+            KeyCode::Char('y'),
+            none,
+            Some(&Message::Copy(CopyAs::TaskPaper)),
+        );
         check(
             KeyCode::Char('p'),
             none,

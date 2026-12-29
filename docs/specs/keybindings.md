@@ -104,6 +104,7 @@ The creation keys act at once (D-136): `o`, `O`, `i`, `I`, `a` and `A` add a blo
 | Delete | `Delete` |
 | Duplicate | `D` (was `yd`) |
 | Copy / cut | `y`, `Ctrl+C` / `dd`, `Ctrl+X` (D-53; `dd` cut, as vim's `dd` keeps what it deletes, D-139) |
+| Copy as Markdown | command palette, context menu (D-165) |
 | Paste below / above | `p`, `Ctrl+V` / `P`, `Alt+V` (D-53); text pasted into the terminal goes below |
 | Undo / redo | `z` / `Z`, `u` / `Ctrl+R` (as in vim, D-139), `Ctrl+Z` / `Ctrl+Y` (`Ctrl+Shift+Z` is gone, D-132) |
 

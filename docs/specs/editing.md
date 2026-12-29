@@ -148,9 +148,34 @@ No move or indent puts a block under an empty line, which would then need the `�
 | `delete` (FR-OPS-06) | Remove the blocks with their subtrees; focus moves to the next visible block after the last of them, else the previous one. |
 | `duplicate` | Deep copy of each block, inserted after the original's subtree; the focus moves to the copy of the last one. |
 | `copy` / `cut` / `paste_below` / `paste_above` | Copy puts TaskPaper text on the clipboard: the selected blocks' lines, tags and special nodes included, tab-indented relative to the shallowest block, `\n` line endings. Paste parses the clipboard with the TaskPaper parser and inserts the blocks after (or before) the focused block at its depth, keeping relative structure, as one undo step that focuses the last top-level block pasted; on the zoom title they become its first children. A single line of plain text pastes as one text block. In edit mode, copy and cut take the selected text (§2). |
+| `copy_as_markdown` (FR-OPS-11) | Puts the blocks with their subtrees on the clipboard as Markdown for other apps (§4.1); nothing on the zoom title. It has no key (D-165): Go to Command and the context menu offer it. |
 | `count` (FR-OPS-09) | Status message: number of blocks and words under the focused block, a divider's title words but not its dashes (D-76), (or the pane's zoom root); in the Today view, under the focused entry, and none when the view is empty. |
 
 Clipboard backend: the system clipboard via `arboard` when a display server is reachable; otherwise OSC 52 for copy (works over SSH, and in tmux with `set-clipboard on`), and for paste the terminal's bracketed paste, which pastes below the focused block or into the text being edited, while `Ctrl+V` and `Alt+V` paste the text the app copied last. A system copy that fails switches the session to this fallback, so a subsequent paste uses the text just copied rather than stale system text.
+
+### 4.1 Copy As Markdown (FR-OPS-11, D-165)
+
+Copy As Markdown writes what the blocks hold, their attachments included, as Markdown that GitHub, Obsidian and other CommonMark readers show much as the outline does. Each line ends with `\n`.
+
+- **Headings.** A project or a section at the top of the copy is a heading, `#` for the first level; one directly under such a heading is a heading one level deeper, down to `######`. Anything else starts a list there.
+- **Lists.** A task is a task list item, `- [ ] text`, or `- [x] text` when done, wherever it is; a project or section inside a list is an item in bold, and a text block an item. Children are items nested two spaces deeper. Consecutive items at the top or under a heading form one list.
+- **Paragraphs.** A text block at the top or under a heading is a paragraph, its children a list after it; a divider there is a rule, `---`, its title after it in bold. Inside a list a divider is the item `---`, or `--- Title ---`. Blocks outside lists are separated by blank lines.
+- **Blank lines.** A block with no text, children or attachment is left out.
+- **Text.** The text as typed, its inline Markdown kept (§2.2). A done project or text block is struck through (`~~text~~`); a done task shows it by its box. A title with an `@url` address is a link to it (FR-BLK-06).
+- **Tags.** Star, flag and dates follow the text as the Obsidian Tasks plugin writes them: `⭐`, `🚩`, `🛫 start`, `📅 due` and `✅ done date`, in that order. Tags the app shows otherwise (colors, bookmark, inbox, section) are left out, and every other tag, or a date tag whose value is no date, stays as written.
+- **Attachments.** The block's note and comments, those turned on ([attachments.md §6](attachments.md#6-settings-fr-att-06)), are one block quote right under its heading, paragraph or item: the note's lines as written, then **Comments** and one list item per comment, its timestamp in italics, in the order the file keeps them. Other special nodes are left out.
+
+```markdown
+# Trip
+
+> Book early
+
+- [x] Book flights ✅ 2026-12-01
+- [ ] Pack 📅 2027-01-02
+  > **Comments**
+  > - *2026-12-20 09:15* Check the weather
+  - Passport
+```
 
 ## 5. Block commands
 

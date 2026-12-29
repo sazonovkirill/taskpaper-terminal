@@ -1886,6 +1886,17 @@
    ]
   },
   {
+   "id": "navigate-copy-as-markdown",
+   "name": "Copy As Markdown",
+   "config": "copy_as_markdown",
+   "mode": "navigate",
+   "group": "Structure",
+   "topic": "structure",
+   "panel": false,
+   "menu_only": false,
+   "keys": []
+  },
+  {
    "id": "navigate-cut",
    "name": "Cut",
    "config": "cut",
@@ -9883,6 +9894,7 @@
    "Select Inbox Project",
    "Reset Inbox Project",
    "Group",
+   "Copy As Markdown",
    "Clear Start Date",
    "Clear Due Date",
    "Color: Red",

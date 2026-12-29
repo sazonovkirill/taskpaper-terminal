@@ -5,7 +5,9 @@
 
 use super::{Animations, Command};
 use crate::{
-    app::{Mode, NavigatorInput, NewBlock, PaneChange, Paste, SelectionChange, SpecialView},
+    app::{
+        CopyAs, Mode, NavigatorInput, NewBlock, PaneChange, Paste, SelectionChange, SpecialView,
+    },
     document::{DateChange, DateTag, Flag, TagColor, format::Typed, inline::Marker},
 };
 
@@ -304,7 +306,12 @@ pub const REGISTRY: &[Entry] = &[
     entry!(Command::MoveTo, Mode::Navigate, &["M", "g m"]),
     entry!(Command::Delete, Mode::Navigate, &["delete"]),
     entry!(Command::Duplicate, Mode::Navigate, &["D"]),
-    entry!(Command::Copy, Mode::Navigate, &["y", "ctrl+c"]),
+    entry!(
+        Command::Copy(CopyAs::TaskPaper),
+        Mode::Navigate,
+        &["y", "ctrl+c"]
+    ),
+    entry!(Command::Copy(CopyAs::Markdown), Mode::Navigate, &[]),
     entry!(Command::Cut, Mode::Navigate, &["d d", "ctrl+x"]),
     entry!(
         Command::Paste(Paste::Below),
@@ -560,7 +567,7 @@ pub const REGISTRY: &[Entry] = &[
     ),
     entry!(Command::Undo, Mode::Edit, &["ctrl+z"]),
     entry!(Command::Redo, Mode::Edit, &["ctrl+y"]),
-    entry!(Command::Copy, Mode::Edit, &["ctrl+c"]),
+    entry!(Command::Copy(CopyAs::TaskPaper), Mode::Edit, &["ctrl+c"]),
     entry!(Command::Cut, Mode::Edit, &["ctrl+x"]),
     entry!(Command::Paste(Paste::Below), Mode::Edit, &["ctrl+v"]),
 ];
@@ -732,7 +739,7 @@ const SHORTCUTS: &[(Mode, Group, &[Command])] = &[
             Command::MoveUp,
             Command::MoveDown,
             Command::Cut,
-            Command::Copy,
+            Command::Copy(CopyAs::TaskPaper),
             Command::Paste(Paste::Below),
             Command::Undo,
             Command::Redo,
@@ -794,7 +801,7 @@ const SHORTCUTS: &[(Mode, Group, &[Command])] = &[
             Command::Outdent,
             Command::Undo,
             Command::Redo,
-            Command::Copy,
+            Command::Copy(CopyAs::TaskPaper),
             Command::Paste(Paste::Below),
         ],
     ),

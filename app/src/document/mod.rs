@@ -4,6 +4,7 @@ pub mod attachments;
 pub mod blocks;
 pub mod comments;
 pub mod dates;
+pub mod export;
 pub mod format;
 pub mod inline;
 pub mod markdown;

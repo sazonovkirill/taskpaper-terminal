@@ -254,7 +254,10 @@ impl State {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{app::Message, document::format};
+    use crate::{
+        app::{CopyAs, Message},
+        document::format,
+    };
 
     /// Four tasks under a project: P, a, b, c, then d.
     const LIST: &str = "P:\n\t- a\n\t- b\n\t- c\n- d";
@@ -521,7 +524,7 @@ mod tests {
     // FR-OPS-01, D-135
     #[test]
     fn a_command_that_changes_the_document_or_copies_ends_visual_mode_on_the_selection() {
-        for command in [Message::Indent, Message::Copy] {
+        for command in [Message::Indent, Message::Copy(CopyAs::TaskPaper)] {
             let mut state = open(LIST, 2);
             send(
                 &mut state,

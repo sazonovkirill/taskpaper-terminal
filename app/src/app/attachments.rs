@@ -704,8 +704,8 @@ mod tests {
     use super::super::text_field::Motion;
     use crate::{
         app::{
-            Access, Configuration, Menu, MenuInput, Message, Mode, NodeInput, Notice, Paste,
-            SelectionChange,
+            Access, Configuration, CopyAs, Menu, MenuInput, Message, Mode, NodeInput, Notice,
+            Paste, SelectionChange,
         },
         document::format,
     };
@@ -1285,7 +1285,7 @@ mod tests {
             format::parse("- Milk @due(2026-10-12)\n\tNOTE @hidden\n\t\tFull fat\n- Eggs\n"),
             None,
         );
-        state.update(Message::Copy);
+        state.update(Message::Copy(CopyAs::TaskPaper));
         keys(
             &mut state,
             &[AttachmentsInput::Open, AttachmentsInput::Edit],
@@ -1307,7 +1307,7 @@ mod tests {
         let mut state = State::new(format::parse("- Milk\n\t- Skim\n- Eggs\n- Bread\n"), None);
         state.update(Message::Select(SelectionChange::ExtendDown));
         state.update(Message::Select(SelectionChange::ExtendDown));
-        state.update(Message::Copy);
+        state.update(Message::Copy(CopyAs::TaskPaper));
         state.update(Message::FocusLast);
         keys(
             &mut state,
@@ -1684,7 +1684,7 @@ mod tests {
     #[test]
     fn a_paste_into_a_comment_takes_its_line_breaks_as_spaces() {
         let mut state = state();
-        state.update(Message::Copy);
+        state.update(Message::Copy(CopyAs::TaskPaper));
         keys(
             &mut state,
             &[

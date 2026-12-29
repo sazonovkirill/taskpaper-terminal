@@ -719,7 +719,7 @@ mod tests {
 
     use super::*;
     use crate::{
-        app::{Access, Message, Paste},
+        app::{Access, CopyAs, Message, Paste},
         document::{Document, format},
     };
 
@@ -1329,7 +1329,7 @@ mod tests {
             });
         };
         let mut state = open("- x @star\n- a", 0);
-        state.update(Message::Copy);
+        state.update(Message::Copy(CopyAs::TaskPaper));
         state.update(Message::FocusNext);
         input(&mut state, NodeInput::Open);
         paste(&mut state, "- x @star\n");

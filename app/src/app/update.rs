@@ -6,9 +6,10 @@ use std::{collections::HashSet, path::PathBuf, time::Duration};
 use jiff::civil::Date;
 
 use super::{
-    AttachmentsInput, Command, ConflictInput, DateInput, Location, MenuInput, NavigatorInput,
-    NodeInput, Notice, PaneChange, Paste, QuickAddInput, Row, SaveAs, SelectionChange,
-    SettingValue, SettingsInput, SettingsProblems, SpecialView, State, Symbols, TextEdit, Version,
+    AttachmentsInput, Command, ConflictInput, CopyAs, DateInput, Location, MenuInput,
+    NavigatorInput, NodeInput, Notice, PaneChange, Paste, QuickAddInput, Row, SaveAs,
+    SelectionChange, SettingValue, SettingsInput, SettingsProblems, SpecialView, State, Symbols,
+    TextEdit, Version,
     pane::{Pane, landing},
     rows::Rows,
     saving::{DocumentText, Ending},
@@ -316,9 +317,10 @@ pub enum Message {
     /// Delete the selected blocks, else the focused block, with their subtrees (FR-OPS-06).
     Delete,
     /// Copy the selected text in edit mode, else the selected blocks, else the focused block, to
-    /// the clipboard (FR-OPS-06).
-    Copy,
-    /// Copy as [`Message::Copy`] does, then delete what was copied (FR-OPS-06).
+    /// the clipboard as TaskPaper text (FR-OPS-06), or the blocks as Markdown, which ends editing
+    /// first (D-165).
+    Copy(CopyAs),
+    /// Copy as TaskPaper text, as [`Message::Copy`] does, then delete what was copied (FR-OPS-06).
     Cut,
     /// Paste what the clipboard holds; the frontend reads it for [`Effect::ReadClipboard`]
     /// (FR-OPS-06).
@@ -434,11 +436,11 @@ impl Message {
             | Self::CloseShortcuts
             | Self::Indent
             | Self::Outdent
-            | Self::Copy
             | Self::Cut
             | Self::Paste(_)
             | Self::Pasted { .. }
             | Self::ResizePane(_) => false,
+            Self::Copy(target) => *target == CopyAs::Markdown,
             Self::Quit
             | Self::Terminate
             | Self::FocusNext
@@ -629,7 +631,7 @@ impl State {
         }
         let landmarks = self.landmarks();
         let stamp = self.document.stamp();
-        let copies = message == Message::Copy;
+        let copies = matches!(message, Message::Copy(_));
         let mut effects = self.dispatch(message);
         // A command acted on the selection: it stays selected, but the focus moves alone again
         // (D-135).
@@ -750,7 +752,7 @@ impl State {
             Message::ToggleTextChild => self.toggle_text_child(),
             Message::Delete => self.delete_selected(),
             Message::Duplicate => self.duplicate(),
-            Message::Copy => effects = self.copy(),
+            Message::Copy(target) => effects = self.copy(target),
             Message::Cut => effects = self.cut(),
             Message::Paste(at) => effects.push(Effect::ReadClipboard(at)),
             Message::Pasted { text, at } => self.pasted(&text, at),

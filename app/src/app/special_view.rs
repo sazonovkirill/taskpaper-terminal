@@ -301,7 +301,7 @@ fn needs_the_tree(message: &Message) -> bool {
         | Message::CycleType
         | Message::EditAdjacent { .. }
         | Message::Delete
-        | Message::Copy
+        | Message::Copy(_)
         | Message::Cut
         | Message::Paste(_)
         | Message::Pasted { .. }

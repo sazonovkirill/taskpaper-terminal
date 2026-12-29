@@ -5,6 +5,7 @@ use jiff::civil::Date;
 
 use super::{
     format::tags,
+    inline,
     model::{Document, Item, ItemId, ItemKind},
 };
 
@@ -391,6 +392,18 @@ pub fn attachment(item: &Item) -> Option<Attachment> {
     Attachment::ALL
         .into_iter()
         .find(|kind| kind.label() == text)
+}
+
+/// The address the `@url` tag of the line `item` links its title to: the tag's value, trimmed,
+/// when it is a URL with a scheme (FR-BLK-06, D-45); `None` without one.
+#[must_use]
+pub fn url_tag(item: &Item) -> Option<&str> {
+    item.tags()
+        .iter()
+        .find(|tag| tag.name == "url")
+        .and_then(|tag| tag.value.as_deref())
+        .map(str::trim)
+        .filter(|value| inline::has_scheme(value))
 }
 
 /// The type of the line `item` (data-model §3).

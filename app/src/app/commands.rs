@@ -16,9 +16,9 @@ pub(super) use node::{Focused, NodeCommand, context_commands, node_commands};
 pub use registry::{Entry, Group, NAVIGATOR, REGISTRY, keymap, shortcuts};
 
 use super::{
-    AttachmentsInput, Location, Message, NavigatorInput, NewBlock, NodeInput, PaneChange, Paste,
-    QuickAddInput, QuickCommentInput, SaveAs, SelectionChange, Sibling, SpecialView, Symbols,
-    TextEdit,
+    AttachmentsInput, CopyAs, Location, Message, NavigatorInput, NewBlock, NodeInput, PaneChange,
+    Paste, QuickAddInput, QuickCommentInput, SaveAs, SelectionChange, Sibling, SpecialView,
+    Symbols, TextEdit,
 };
 use crate::document::{DateChange, DateTag, Flag, TagColor, format::Typed, inline::Marker};
 
@@ -179,8 +179,8 @@ pub enum Command {
     Delete,
     /// Duplicate.
     Duplicate,
-    /// Copy.
-    Copy,
+    /// Copy, as TaskPaper text or Markdown.
+    Copy(CopyAs),
     /// Cut.
     Cut,
     /// Paste.
@@ -325,7 +325,7 @@ impl Command {
             Self::Edit => "Edit".into(),
             Self::Delete => "Delete".into(),
             Self::Duplicate => "Duplicate".into(),
-            Self::Copy => "Copy".into(),
+            Self::Copy(target) => copy_name(target).into(),
             Self::Cut => "Cut".into(),
             Self::Paste(Paste::Below) => "Paste Below".into(),
             Self::Paste(Paste::Above) => "Paste Above".into(),
@@ -442,7 +442,7 @@ impl Command {
             Self::New(at, typed) => Message::New(at, typed),
             Self::Delete => Message::Delete,
             Self::Duplicate => Message::Duplicate,
-            Self::Copy => Message::Copy,
+            Self::Copy(target) => Message::Copy(target),
             Self::Cut => Message::Cut,
             Self::Paste(at) => Message::Paste(at),
             Self::Indent => Message::Indent,
@@ -461,6 +461,14 @@ impl Command {
             Self::ToggleMarker(marker) => Message::Text(TextEdit::Toggle(marker)),
             Self::Pane(change) => Message::Pane(change),
         })
+    }
+}
+
+/// The name of [`Command::Copy`] copying as `target`.
+fn copy_name(target: CopyAs) -> &'static str {
+    match target {
+        CopyAs::TaskPaper => "Copy",
+        CopyAs::Markdown => "Copy As Markdown",
     }
 }
 

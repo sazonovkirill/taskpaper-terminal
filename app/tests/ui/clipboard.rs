@@ -1,5 +1,5 @@
 //! Step 3.6: duplicating blocks with `D`, copying, cutting and pasting them with `Ctrl+C` or `y`,
-//! `Ctrl+X`, `Ctrl+V` or `p` and `Alt+V` or `P` (D-53), and pasting text into the terminal. No system clipboard is
+//! `Ctrl+X`, `Ctrl+V` or `p` and `Alt+V` or `P` (D-53), copying as Markdown (D-165), and pasting text into the terminal. No system clipboard is
 //! reachable here, so copying writes OSC 52 and `Ctrl+V` pastes what was copied last.
 
 use std::{fs, time::Duration};
@@ -212,4 +212,19 @@ fn several_lines_pasted_into_a_new_block_become_blocks_in_its_place() {
         saved(&mut app),
         "Shopping:\n\t- Milk\n\t- Eggs\n\t- Bread\n"
     );
+}
+
+// FR-OPS-11, D-165
+#[test]
+fn copy_as_markdown_from_go_to_command_copies_headings_tasks_and_the_note() {
+    let text = "Trip:\n\tNOTE @hidden\n\t\tBook early\n\t- Book flights @done(2026-12-01)\n\t- Pack @due(2027-01-02)\n";
+    let mut app = Harness::with_text(text, 50, 10);
+    ctrl(&mut app, 'p');
+    app.type_keys("copy as markdown");
+    app.press(KeyCode::Enter, KeyModifiers::NONE);
+    assert_eq!(
+        app.terminal_output.copied(),
+        ["# Trip\n\n> Book early\n\n- [x] Book flights ✅ 2026-12-01\n- [ ] Pack 📅 2027-01-02\n"]
+    );
+    assert_eq!(saved(&mut app), text, "the file is unchanged");
 }

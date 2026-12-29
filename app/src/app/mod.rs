@@ -54,7 +54,7 @@ mod view_state;
 mod walks;
 
 pub use attachments::{AttachmentsInput, AttachmentsView, CommentDraft, NoteCaret, PanelItem};
-pub use clipboard::Paste;
+pub use clipboard::{CopyAs, Paste};
 pub use command_menu::{CommandMenuView, MenuInput, MenuRow};
 pub use commands::{Animations, Command, Inputs};
 pub use date_prompt::{DateInput, DatePromptView};

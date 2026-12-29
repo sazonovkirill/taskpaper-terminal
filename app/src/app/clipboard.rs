@@ -5,7 +5,7 @@
 
 use super::{Access, Effect, Notice, State, TextEdit, text_field};
 use crate::document::{
-    Block, Item,
+    Block, Item, export,
     format::{self, breaks_line},
     structure::{self, Place},
 };
@@ -16,6 +16,15 @@ fn lines(text: &str) -> Vec<&str> {
         .split("\r\n")
         .flat_map(|line| line.split(breaks_line))
         .collect()
+}
+
+/// What blocks are copied as (editing.md §4).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CopyAs {
+    /// TaskPaper text, which pastes back as the same blocks (FR-OPS-06).
+    TaskPaper,
+    /// Markdown, for other apps (D-165).
+    Markdown,
 }
 
 /// Where pasted blocks go, relative to the focused block (editing.md §4).
@@ -31,8 +40,11 @@ impl State {
     /// `Ctrl+C`: copies the selected text in edit mode, else the selected blocks, else the
     /// focused block, with their subtrees as TaskPaper text; nothing when nothing is selected in
     /// edit mode or the focus is on the zoom title, which stands for the view's root. Blocks it
-    /// copies are kept for [`State::pasted`].
-    pub(super) fn copy(&mut self) -> Vec<Effect> {
+    /// copies are kept for [`State::pasted`]. As Markdown, see [`State::copy_as_markdown`].
+    pub(super) fn copy(&mut self, target: CopyAs) -> Vec<Effect> {
+        if target == CopyAs::Markdown {
+            return self.copy_as_markdown();
+        }
         let (text, blocks) = if let Some(editor) = self.editor() {
             let selected = editor
                 .selection
@@ -51,6 +63,17 @@ impl State {
         text.map(Effect::CopyToClipboard).into_iter().collect()
     }
 
+    /// Copy As Markdown: the selected blocks, else the focused block, with their subtrees and
+    /// the attachments turned on as Markdown; nothing on the zoom title (editing.md §4.1, D-165).
+    fn copy_as_markdown(&self) -> Vec<Effect> {
+        let tops: Vec<_> = self.roots().iter().map(Block::id).collect();
+        (!tops.is_empty())
+            .then(|| export::markdown(self.document(), &tops, self.attachments_shown()))
+            .map(Effect::CopyToClipboard)
+            .into_iter()
+            .collect()
+    }
+
     /// `Ctrl+X`: copies as [`State::copy`] does, then deletes what it copied. A read-only file
     /// refuses with a notice.
     pub(super) fn cut(&mut self) -> Vec<Effect> {
@@ -58,7 +81,7 @@ impl State {
             self.notify(Notice::ReadOnly);
             return Vec::new();
         }
-        let effects = self.copy();
+        let effects = self.copy(CopyAs::TaskPaper);
         if !effects.is_empty() {
             if self.edit.is_some() {
                 self.edit_text(TextEdit::DeleteBackward);
@@ -181,8 +204,8 @@ mod tests {
 
     use super::*;
     use crate::{
-        app::{Message, Mode, Motion, SelectionChange},
-        document::format,
+        app::{Configuration, Message, Mode, Motion, SelectionChange},
+        document::{Attachment, format},
     };
 
     /// Each line as a tab per depth and its text.
@@ -244,7 +267,10 @@ mod tests {
     #[test]
     fn copy_puts_the_focused_block_with_its_subtree_on_the_clipboard_as_taskpaper() {
         let mut state = open("P:\n\t- a @due(1)\n\t\tn\n\t- b", 1);
-        assert_eq!(state.update(Message::Copy), copied("- a @due(1)\n\tn\n"));
+        assert_eq!(
+            state.update(Message::Copy(CopyAs::TaskPaper)),
+            copied("- a @due(1)\n\tn\n")
+        );
         assert_eq!(state.document().revision(), 0, "nothing changes");
         assert_eq!(state.mode(), Mode::Navigate);
     }
@@ -255,11 +281,58 @@ mod tests {
         let mut state = open("P:\n\t- a\n\t\tn\n\t- b\nQ:", 1);
         state.update(Message::Select(SelectionChange::ExtendDown));
         state.update(Message::Select(SelectionChange::ExtendDown));
-        assert_eq!(state.update(Message::Copy), copied("- a\n\tn\n- b\n"));
+        assert_eq!(
+            state.update(Message::Copy(CopyAs::TaskPaper)),
+            copied("- a\n\tn\n- b\n")
+        );
         let mut zoomed = open("P:\n\t- a", 0);
         zoomed.update(Message::ZoomIn);
         zoomed.update(Message::FocusFirst);
-        assert_eq!(zoomed.update(Message::Copy), []);
+        assert_eq!(zoomed.update(Message::Copy(CopyAs::TaskPaper)), []);
+    }
+
+    // FR-OPS-11, D-165
+    #[test]
+    fn copy_as_markdown_puts_the_focused_or_selected_blocks_on_the_clipboard() {
+        let text = "P:\n\t- a @due(2027-01-02)\n\t\tNOTE @hidden\n\t\t\tn\n\t- b\nQ:";
+        let mut state = open(text, 0);
+        assert_eq!(
+            state.update(Message::Copy(CopyAs::Markdown)),
+            copied("# P\n\n- [ ] a 📅 2027-01-02\n  > n\n- [ ] b\n")
+        );
+        assert_eq!(state.document().revision(), 0, "nothing changes");
+        state.update(Message::FocusNext);
+        state.update(Message::Select(SelectionChange::ExtendDown));
+        assert_eq!(
+            state.update(Message::Copy(CopyAs::Markdown)),
+            copied("- [ ] a 📅 2027-01-02\n  > n\n- [ ] b\n")
+        );
+        state.update(Message::Configure(Configuration::Attachments(
+            Attachment::Note,
+            false,
+        )));
+        assert_eq!(
+            state.update(Message::Copy(CopyAs::Markdown)),
+            copied("- [ ] a 📅 2027-01-02\n- [ ] b\n"),
+            "a note turned off is left out"
+        );
+        let mut zoomed = open("P:\n\t- a", 0);
+        zoomed.update(Message::ZoomIn);
+        zoomed.update(Message::FocusFirst);
+        assert_eq!(zoomed.update(Message::Copy(CopyAs::Markdown)), []);
+    }
+
+    // FR-OPS-11, D-165
+    #[test]
+    fn copy_as_markdown_ends_editing_and_copies_what_was_typed() {
+        let mut state = open("- a", 0);
+        state.update(Message::EditAtEnd);
+        state.update(Message::Text(TextEdit::Insert('!')));
+        assert_eq!(
+            state.update(Message::Copy(CopyAs::Markdown)),
+            copied("- [ ] a!\n")
+        );
+        assert_eq!(state.mode(), Mode::Navigate);
     }
 
     // FR-OPS-06, FR-OPS-08
@@ -287,7 +360,10 @@ mod tests {
         paste(&mut state, "- b", Paste::Below);
         assert_eq!(state.notice(), Some(&Notice::ReadOnly));
         assert_eq!(lines(&state), ["- a"]);
-        assert_eq!(read_only().update(Message::Copy), copied("- a\n"));
+        assert_eq!(
+            read_only().update(Message::Copy(CopyAs::TaskPaper)),
+            copied("- a\n")
+        );
     }
 
     // FR-OPS-06
@@ -348,9 +424,16 @@ mod tests {
     fn in_edit_mode_copy_and_cut_take_the_selected_text() {
         let mut state = open("- buy milk @due(1)", 0);
         state.update(Message::EditAtEnd);
-        assert_eq!(state.update(Message::Copy), [], "nothing selected");
+        assert_eq!(
+            state.update(Message::Copy(CopyAs::TaskPaper)),
+            [],
+            "nothing selected"
+        );
         select_left(&mut state, 4);
-        assert_eq!(state.update(Message::Copy), copied("milk"));
+        assert_eq!(
+            state.update(Message::Copy(CopyAs::TaskPaper)),
+            copied("milk")
+        );
         assert_eq!(state.update(Message::Cut), copied("milk"));
         assert_eq!(shown(&state), "buy |");
         assert_eq!(state.mode(), Mode::Edit);
@@ -397,7 +480,10 @@ mod tests {
     fn a_block_copied_by_the_app_pastes_its_text_into_the_text_being_edited() {
         let mut state = open("A:\n\t- buy milk @due(1) @star\n\t- y", 1);
         let block = "- buy milk @due(1) @star\n";
-        assert_eq!(state.update(Message::Copy), copied(block));
+        assert_eq!(
+            state.update(Message::Copy(CopyAs::TaskPaper)),
+            copied(block)
+        );
         state.update(Message::FocusNext);
         state.update(Message::EditAtEnd);
         paste(&mut state, &block.replace('\n', "\r\n"), Paste::Below);
@@ -410,7 +496,7 @@ mod tests {
             "a line from elsewhere"
         );
         let mut project = open("A:\n- y", 0);
-        project.update(Message::Copy);
+        project.update(Message::Copy(CopyAs::TaskPaper));
         project.update(Message::FocusNext);
         project.update(Message::EditAtEnd);
         paste(&mut project, "A:", Paste::Below);
@@ -422,18 +508,25 @@ mod tests {
     fn text_copied_in_edit_mode_pastes_as_it_is_though_a_block_with_it_was_copied() {
         let editing = || {
             let mut state = open("- x\n- a - x", 0);
-            state.update(Message::Copy);
+            state.update(Message::Copy(CopyAs::TaskPaper));
             state.update(Message::FocusNext);
             state.update(Message::EditAtEnd);
             state
         };
         let mut state = editing();
         select_left(&mut state, 3);
-        assert_eq!(state.update(Message::Copy), copied("- x"));
+        assert_eq!(
+            state.update(Message::Copy(CopyAs::TaskPaper)),
+            copied("- x")
+        );
         paste(&mut state, "- x", Paste::Below);
         assert_eq!(shown(&state), "a - x|");
         let mut state = editing();
-        assert_eq!(state.update(Message::Copy), [], "nothing selected");
+        assert_eq!(
+            state.update(Message::Copy(CopyAs::TaskPaper)),
+            [],
+            "nothing selected"
+        );
         paste(&mut state, "- x", Paste::Below);
         assert_eq!(
             shown(&state),

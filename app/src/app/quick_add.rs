@@ -323,7 +323,7 @@ mod tests {
 
     use super::*;
     use crate::{
-        app::{Menu, Message, Motion, Notice},
+        app::{CopyAs, Menu, Message, Motion, Notice},
         document::format,
     };
 
@@ -567,7 +567,7 @@ mod tests {
         for _ in 0..3 {
             state.update(Message::Select(crate::app::SelectionChange::ExtendDown));
         }
-        state.update(Message::Copy);
+        state.update(Message::Copy(CopyAs::TaskPaper));
         let paste = |state: &mut State, text: &str| {
             let text = text.to_owned();
             let at = crate::app::Paste::Below;

@@ -33,18 +33,12 @@ impl State {
 /// else the first link in its text whose address is a URL (D-45, FR-FMT-03). A block with several
 /// opens the first until a picker can offer them all (editing.md §2.2).
 fn address(item: &Item, syntax: Syntax) -> Option<String> {
-    item.tags()
-        .iter()
-        .find(|tag| tag.name == "url")
-        .and_then(|tag| tag.value.clone())
-        .map(|value| value.trim().to_owned())
-        .filter(|value| inline::has_scheme(value))
-        .or_else(|| {
-            inline::urls(item.display_text(), syntax)
-                .into_iter()
-                .find(|url| inline::has_scheme(url))
-                .map(str::to_owned)
-        })
+    blocks::url_tag(item).map(str::to_owned).or_else(|| {
+        inline::urls(item.display_text(), syntax)
+            .into_iter()
+            .find(|url| inline::has_scheme(url))
+            .map(str::to_owned)
+    })
 }
 
 #[cfg(test)]
